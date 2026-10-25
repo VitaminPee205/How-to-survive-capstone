@@ -111,7 +111,7 @@ async function StandardContent({ params }: PageProps) {
               <Button asChild className="rounded-full">
                 <a href={doc.template} download>
                   <Download aria-hidden="true" className="size-4" />
-                  Download {doc.code} template
+                  Download {doc.code} example (PDF)
                 </a>
               </Button>
               <Button asChild variant="outline" className="rounded-full">
@@ -288,7 +288,7 @@ async function StandardContent({ params }: PageProps) {
 
           <div className="border-border bg-card rounded-2xl border p-4">
             <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              Template
+              PDF example
             </p>
             <a
               href={doc.template}
@@ -296,10 +296,11 @@ async function StandardContent({ params }: PageProps) {
               className="text-primary mt-2 flex items-start gap-2 text-sm font-medium hover:underline"
             >
               <FileText aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              Download {doc.code} (Markdown)
+              Download {doc.code} (PDF)
             </a>
             <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-              Fill it in, then adapt the headings to your school&apos;s format.
+              Use it as a structural reference, then adapt the headings to your
+              school&apos;s format.
             </p>
           </div>
 

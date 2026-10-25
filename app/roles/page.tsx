@@ -173,8 +173,8 @@ export default function RolesPage() {
             <p className="text-sm font-medium">Missing answers? Re-book the interview.</p>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
               Every interview should end with a follow-up question. If you missed a user,
-              a device, or a budget detail, schedule another conversation. Building on a
-              guessed requirement is how teams spend a semester on the wrong app.
+              a device, or a signing authority, schedule another conversation. Building on
+              a guessed requirement is how teams spend a semester on the wrong app.
             </p>
           </div>
         </div>

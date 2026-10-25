@@ -139,6 +139,16 @@ Do **not** draw individual use cases for "Add Product", "Edit Product", "Delete 
 
 Instead, define one unified use case: **`Manage Products`**. The specific actions (Create, Edit, Archive, View Reviews) become numbered steps and extension points inside Section 3.2.4 of your specification.
 
+The same rule applies to every ellipse: a use case should be the **highest-level feature that delivers a complete goal**, not the smallest interaction you can demo. If you catch yourself adding `Display Product`, stop and ask: is that a system goal, or is it one step inside a larger one? Display, add, edit, and archive are all part of `Manage Products`. A diagram full of minimum actions does not show more functionality; it shows that the team could not identify where one feature ends and another begins.
+
+A useful check: if a use case cannot stand alone as something a panel would evaluate, it probably belongs as a step inside a larger use case. Reserve ellipses for capabilities that do the real work of the system.
+
+<Callout type="tip" title="Further reading on use case diagrams">
+
+See [GeeksforGeeks: Use Case Diagram](https://www.geeksforgeeks.org/system-design/use-case-diagram/) for the notation, actor and association rules, and `<<include>>`/`<<extend>>` examples. Use it to check the structure of your diagram; keep the content specific to your own capstone.
+
+</Callout>
+
 ---
 
 ## 4. Transforming Diagram Ellipses into Section 3.2 Specifications
@@ -263,8 +273,8 @@ During the defense, panels love to interrogate the SRS because inconsistencies r
 - **Defense Strategy:** Never use subjective adjectives in Section 3.3 or 3.5. Write measurable ISO 25010 metrics: *"Response latency shall not exceed 2.0 seconds under 30 concurrent users"* or *"A first-time customer completes checkout in under 3 minutes with zero assistance during usability testing."*
 
 <TemplateCard
-  title="Saint Columban College Aligned SRS Template"
-  description="A complete markdown template featuring document control, Change History Log, 4-part use case specifications, and ISO 25010 attributes."
-  href="/templates/standards/srs.md"
-  cta="Download SRS template"
+  title="RAMSTONE SRS Example"
+  description="The 42-page SCC BSIT SRS as a PDF: document control, change history, use-case specifications, and ISO 25010 attributes."
+  href="/reference/scc/ramstone-srs.pdf"
+  cta="Open the SRS PDF"
 />

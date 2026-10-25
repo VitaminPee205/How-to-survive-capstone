@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Supabase data layer · Capstone Survival Guide</title>
+    <meta
+      name="description"
+      content="Diagram and reference for the profiles and bookmarks schema applied to the Capstone Survival Guide Supabase project."
+    />
+    <style>
+      :root {
+        --background: #fbf9f4;
+        --foreground: #1d1c19;
+        --card: #fffdf8;
+        --muted: #f1ece1;
+        --muted-foreground: #686255;
+        --border: #e3dccd;
+        --primary: #115e59;
+        --accent: #e7f2ef;
+        --ring: #0f766e;
+        --deny: #b91c1c;
+        --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+        --mono:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        color-scheme: light;
+      }
+
+      .dark {
+        --background: #14130f;
+        --foreground: #ece7dc;
+        --card: #1b1a15;
+        --muted: #24221b;
+        --muted-foreground: #a9a294;
+        --border: #332f26;
+        --primary: #5eead4;
+        --accent: #1d2f2b;
+        --ring: #5eead4;
+        --deny: #f87171;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+        border-color: var(--border);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: color-mix(in oklab, var(--primary) 22%, transparent);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .masthead {
+        padding: 48px 0 36px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .masthead-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .eyebrow {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--primary);
+      }
+
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--muted-foreground);
+        white-space: nowrap;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
+      }
+
+      .toggle {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--foreground);
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 7px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .toggle:hover {
+        background: var(--muted);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(2.5rem, 6vw, 4.4rem);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin: 26px 0 0;
+        max-width: 18ch;
+      }
+
+      .masthead-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 48px;
+        align-items: start;
+        margin-top: 28px;
+      }
+
+      .deck {
+        margin: 0;
+        max-width: 62ch;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--muted-foreground);
+      }
+
+      .meta {
+        margin: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .meta dt {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+      }
+
+      .meta dd {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+
+      .section {
+        padding: 48px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .section-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--primary);
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: 1.55rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin: 0;
+      }
+
+      .section-note {
+        margin-left: auto;
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+
+      .plate {
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--card);
+        overflow: hidden;
+      }
+
+      .plate-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 11px 18px;
+        border-bottom: 1px solid var(--border);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+      }
+
+      .plate-bar b {
+        color: var(--foreground);
+      }
+
+      .diagram {
+        overflow-x: auto;
+        padding: 10px 12px 4px;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+          transparent 0
+        );
+        background-size: 22px 22px;
+      }
+
+      .diagram svg {
+        display: block;
+        width: 100%;
+        min-width: 1000px;
+        height: auto;
+      }
+
+      .pan-hint {
+        display: none;
+        margin: 0;
+        padding: 10px 18px 14px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted-foreground);
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin: 14px 2px 0;
+        padding: 0;
+        list-style: none;
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+
+      .legend li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sw-line {
+        width: 26px;
+        height: 0;
+        border-top: 2px solid var(--primary);
+      }
+
+      .sw-dash {
+        width: 26px;
+        height: 0;
+        border-top: 1px dashed var(--muted-foreground);
+      }
+
+      .sw-key {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        font-weight: 700;
+        color: var(--primary);
+        background: var(--accent);
+        border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .sw-card {
+        width: 22px;
+        height: 14px;
+        border: 1px dashed var(--muted-foreground);
+        border-radius: 4px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--card);
+      }
+
+      .step {
+        padding: 18px 18px 20px;
+        border-right: 1px solid var(--border);
+      }
+
+      .step:last-child {
+        border-right: 0;
+      }
+
+      .step-n {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .step h3 {
+        font-family: var(--sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        margin: 6px 0 0;
+        letter-spacing: 0;
+      }
+
+      .step p {
+        margin: 6px 0 0;
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--muted-foreground);
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.86em;
+        background: var(--muted);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+        gap: 34px;
+        align-items: start;
+      }
+
+      .table-wrap {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        background: var(--card);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+
+      caption {
+        text-align: left;
+        padding: 12px 16px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        text-align: left;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+        padding: 9px 16px;
+        background: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 11px 16px;
+        border-top: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tbody tr:first-child td {
+        border-top: 0;
+      }
+
+      td.mono,
+      .mono {
+        font-family: var(--mono);
+        font-size: 11px;
+        background: none;
+      }
+
+      td.mono {
+        padding: 11px 16px;
+      }
+
+      .deny {
+        color: var(--deny);
+        font-weight: 600;
+      }
+
+      .table-note {
+        margin: 12px 2px 0;
+        font-size: 11.5px;
+        line-height: 1.6;
+        color: var(--muted-foreground);
+        max-width: 64ch;
+      }
+
+      .aside-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+        margin: 0 0 14px;
+      }
+
+      .wiring {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .wiring li {
+        padding-left: 14px;
+        border-left: 2px solid var(--border);
+      }
+
+      .wiring b {
+        display: block;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .wiring span {
+        display: block;
+        margin-top: 3px;
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+
+      .footer {
+        padding: 34px 0 56px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .footer p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted-foreground);
+        max-width: 64ch;
+      }
+
+      .advisor {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--muted);
+      }
+
+      .credit {
+        text-align: right;
+      }
+
+      /* SVG diagram */
+      .card-fill {
+        fill: var(--card);
+      }
+
+      .card-stroke {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 1;
+      }
+
+      .managed {
+        stroke-dasharray: 6 5;
+      }
+
+      .head-public {
+        fill: var(--accent);
+      }
+
+      .head-auth {
+        fill: var(--muted);
+      }
+
+      .divider {
+        stroke: var(--border);
+        stroke-width: 1;
+      }
+
+      .tname {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 600;
+        fill: var(--foreground);
+      }
+
+      .schema {
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        fill: var(--muted-foreground);
+      }
+
+      .col {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--foreground);
+      }
+
+      .type {
+        font-family: var(--mono);
+        font-size: 10px;
+        fill: var(--muted-foreground);
+      }
+
+      .note {
+        font-family: var(--sans);
+        font-size: 9.5px;
+        fill: var(--muted-foreground);
+      }
+
+      .note-mono {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        fill: var(--muted-foreground);
+      }
+
+      .keybadge {
+        fill: var(--accent);
+        stroke: color-mix(in oklab, var(--primary) 30%, transparent);
+        stroke-width: 1;
+      }
+
+      .keytext {
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        fill: var(--primary);
+      }
+
+      .rel {
+        fill: none;
+        stroke: var(--primary);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+
+      .rel-dash {
+        fill: none;
+        stroke: var(--muted-foreground);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+      }
+
+      .arrowhead {
+        fill: var(--primary);
+      }
+
+      .chip {
+        fill: var(--background);
+        stroke: var(--border);
+        stroke-width: 1;
+      }
+
+      .chiptext {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        font-weight: 600;
+        fill: var(--foreground);
+      }
+
+      .dot-auth {
+        fill: var(--muted-foreground);
+      }
+
+      .dot-public {
+        fill: var(--primary);
+      }
+
+      .eyebrow-svg {
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        fill: var(--primary);
+      }
+
+      .callout-name {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        fill: var(--foreground);
+      }
+
+      .callout-line {
+        font-family: var(--mono);
+        font-size: 10px;
+        fill: var(--muted-foreground);
+      }
+
+      .badge-svg {
+        fill: var(--accent);
+        stroke: color-mix(in oklab, var(--primary) 30%, transparent);
+        stroke-width: 1;
+      }
+
+      .badge-svg-text {
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        fill: var(--primary);
+      }
+
+      .panel-title {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 600;
+        fill: var(--foreground);
+      }
+
+      .metric-label {
+        font-family: var(--sans);
+        font-size: 11px;
+        fill: var(--muted-foreground);
+      }
+
+      .metric-value {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        fill: var(--foreground);
+      }
+
+      .accent-bar {
+        fill: var(--primary);
+      }
+
+      @media (max-width: 860px) {
+        .masthead-body,
+        .split {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+        }
+
+        .pan-hint {
+          display: block;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .step:last-child {
+          border-bottom: 0;
+        }
+
+        .section-head {
+          flex-wrap: wrap;
+        }
+
+        .section-note {
+          margin-left: 0;
+          flex-basis: 100%;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .stack-mobile {
+          min-width: 0;
+        }
+
+        .stack-mobile caption {
+          display: block;
+          width: 100%;
+        }
+
+        .stack-mobile thead {
+          display: none;
+        }
+
+        .stack-mobile,
+        .stack-mobile tbody,
+        .stack-mobile tr,
+        .stack-mobile td {
+          display: block;
+        }
+
+        .stack-mobile tr {
+          padding: 12px 16px;
+          border-top: 1px solid var(--border);
+        }
+
+        .stack-mobile tbody tr:first-child {
+          border-top: 0;
+        }
+
+        .stack-mobile td,
+        .stack-mobile td.mono {
+          border: 0;
+          padding: 3px 0;
+        }
+
+        .stack-mobile td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          width: calc(100% - 28px);
+        }
+
+        .plate-hint {
+          display: none;
+        }
+
+        .masthead {
+          padding-top: 32px;
+        }
+
+        .masthead-top {
+          align-items: flex-start;
+        }
+
+        .tools {
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 10px;
+        }
+
+        .footer {
+          padding-bottom: 40px;
+        }
+
+        .credit {
+          text-align: left;
+        }
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+
+        html,
+        html.dark {
+          --background: #fff;
+          --foreground: #000;
+          --card: #fff;
+          --muted: #f4f4f4;
+          --muted-foreground: #444;
+          --border: #ccc;
+          --primary: #0b5f59;
+          --accent: #eef7f5;
+          --deny: #8a1010;
+        }
+
+        body {
+          background: #fff;
+          color: #000;
+        }
+
+        .section,
+        .plate,
+        .steps,
+        .table-wrap {
+          break-inside: avoid;
+        }
+
+        .diagram {
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="masthead-top">
+          <span class="eyebrow">Capstone Survival Guide · Backend reference</span>
+          <div class="tools">
+            <span class="live"
+              ><span class="live-dot" aria-hidden="true"></span>Live project</span
+            >
+            <button
+              id="theme-toggle"
+              class="toggle no-print"
+              type="button"
+              aria-pressed="false"
+            >
+              Dark
+            </button>
+          </div>
+        </div>
+
+        <h1>Supabase, mapped</h1>
+
+        <div class="masthead-body">
+          <p class="deck">
+            The profiles and bookmarks layer as applied to the live project: two tables,
+            seven row policies, two triggers, and a migration ledger you can check line by
+            line.
+          </p>
+
+          <dl class="meta">
+            <div class="meta-row">
+              <dt>Project ref</dt>
+              <dd>ofqfdduglgiicuieyymg</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Database</dt>
+              <dd>Supabase Postgres</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Tables</dt>
+              <dd>2</dd>
+            </div>
+            <div class="meta-row">
+              <dt>RLS</dt>
+              <dd>2 / 2</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Migrations</dt>
+              <dd>2</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <main>
+        <section class="section" aria-labelledby="schema-heading">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2 id="schema-heading">Schema</h2>
+            <span class="section-note">Applied state · 25 Oct 2026</span>
+          </div>
+
+          <div class="plate">
+            <div class="plate-bar">
+              <span><b>Entity relationships</b></span>
+              <span class="plate-hint">solid = foreign key · dashed = trigger</span>
+            </div>
+
+            <div class="diagram">
+              <svg
+                viewBox="0 0 1200 710"
+                role="img"
+                aria-labelledby="erd-title erd-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="erd-title">
+                  Entity relationship diagram for the Supabase project
+                </title>
+                <desc id="erd-desc">
+                  auth.users, managed by Supabase Auth, relates one-to-one to
+                  public.profiles and one-to-many to public.bookmarks. An insert trigger
+                  on auth.users creates the matching profile row. A before-update trigger
+                  on profiles refreshes its updated_at column. Both tables have row level
+                  security enabled and expose only owner-scoped policies to the
+                  authenticated role.
+                </desc>
+
+                <defs>
+                  <clipPath id="clip-auth">
+                    <rect x="420" y="64" width="360" height="200" rx="14" />
+                  </clipPath>
+                  <clipPath id="clip-profiles">
+                    <rect x="64" y="430" width="370" height="252" rx="14" />
+                  </clipPath>
+                  <clipPath id="clip-bookmarks">
+                    <rect x="766" y="456" width="370" height="196" rx="14" />
+                  </clipPath>
+                  <marker
+                    id="arrow"
+                    viewBox="0 0 10 10"
+                    refX="9"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto-start-reverse"
+                  >
+                    <path class="arrowhead" d="M 0 0 L 10 5 L 0 10 z" />
+                  </marker>
+                </defs>
+
+                <!-- auth.users card -->
+                <g clip-path="url(#clip-auth)">
+                  <rect class="card-fill" x="420" y="64" width="360" height="200" />
+                  <rect class="head-auth" x="420" y="64" width="360" height="42" />
+                </g>
+                <rect
+                  class="card-stroke managed"
+                  x="420"
+                  y="64"
+                  width="360"
+                  height="200"
+                  rx="14"
+                />
+                <circle class="dot-auth" cx="438" cy="85" r="4" />
+                <text class="tname" x="452" y="90">auth.users</text>
+                <text class="schema" x="762" y="90" text-anchor="end">auth</text>
+                <line class="divider" x1="438" y1="106" x2="762" y2="106" />
+
+                <rect class="keybadge" x="438" y="125" width="22" height="15" rx="4" />
+                <text class="keytext" x="449" y="136" text-anchor="middle">PK</text>
+                <text class="col" x="496" y="136">id</text>
+                <text class="type" x="762" y="136" text-anchor="end">uuid</text>
+
+                <text class="col" x="496" y="162">email</text>
+                <text class="type" x="762" y="162" text-anchor="end">text</text>
+
+                <text class="col" x="496" y="188">raw_user_meta_data</text>
+                <text class="type" x="762" y="188" text-anchor="end">jsonb</text>
+
+                <text class="col" x="496" y="214">created_at</text>
+                <text class="type" x="762" y="214" text-anchor="end">timestamptz</text>
+
+                <text class="note" x="438" y="250">Managed by Supabase Auth</text>
+
+                <!-- profiles card -->
+                <g clip-path="url(#clip-profiles)">
+                  <rect class="card-fill" x="64" y="430" width="370" height="252" />
+                  <rect class="head-public" x="64" y="430" width="370" height="42" />
+                </g>
+                <rect
+                  class="card-stroke"
+                  x="64"
+                  y="430"
+                  width="370"
+                  height="252"
+                  rx="14"
+                />
+                <circle class="dot-public" cx="82" cy="451" r="4" />
+                <text class="tname" x="96" y="456">profiles</text>
+                <text class="schema" x="416" y="456" text-anchor="end">public</text>
+                <line class="divider" x1="82" y1="472" x2="416" y2="472" />
+
+                <rect class="keybadge" x="82" y="491" width="22" height="15" rx="4" />
+                <text class="keytext" x="93" y="502" text-anchor="middle">PK</text>
+                <rect class="keybadge" x="106" y="491" width="22" height="15" rx="4" />
+                <text class="keytext" x="117" y="502" text-anchor="middle">FK</text>
+                <text class="col" x="140" y="502">id</text>
+                <text class="type" x="416" y="502" text-anchor="end">uuid</text>
+
+                <text class="col" x="140" y="528">display_name</text>
+                <text class="type" x="416" y="528" text-anchor="end">text</text>
+
+                <text class="col" x="140" y="554">school_name</text>
+                <text class="type" x="416" y="554" text-anchor="end">text</text>
+
+                <text class="col" x="140" y="580">school_place</text>
+                <text class="type" x="416" y="580" text-anchor="end">text</text>
+
+                <text class="col" x="140" y="606">created_at</text>
+                <text class="type" x="416" y="606" text-anchor="end">timestamptz</text>
+
+                <text class="col" x="140" y="632">updated_at</text>
+                <text class="type" x="416" y="632" text-anchor="end">timestamptz</text>
+
+                <line class="divider" x1="82" y1="650" x2="416" y2="650" />
+                <text class="note-mono" x="82" y="668">
+                  id → auth.users.id · on delete cascade
+                </text>
+
+                <!-- bookmarks card -->
+                <g clip-path="url(#clip-bookmarks)">
+                  <rect class="card-fill" x="766" y="456" width="370" height="196" />
+                  <rect class="head-public" x="766" y="456" width="370" height="42" />
+                </g>
+                <rect
+                  class="card-stroke"
+                  x="766"
+                  y="456"
+                  width="370"
+                  height="196"
+                  rx="14"
+                />
+                <circle class="dot-public" cx="784" cy="477" r="4" />
+                <text class="tname" x="798" y="482">bookmarks</text>
+                <text class="schema" x="1118" y="482" text-anchor="end">public</text>
+                <line class="divider" x1="784" y1="498" x2="1118" y2="498" />
+
+                <rect class="keybadge" x="784" y="517" width="22" height="15" rx="4" />
+                <text class="keytext" x="795" y="528" text-anchor="middle">PK</text>
+                <rect class="keybadge" x="808" y="517" width="22" height="15" rx="4" />
+                <text class="keytext" x="819" y="528" text-anchor="middle">FK</text>
+                <text class="col" x="842" y="528">user_id</text>
+                <text class="type" x="1118" y="528" text-anchor="end">uuid</text>
+
+                <rect class="keybadge" x="784" y="543" width="22" height="15" rx="4" />
+                <text class="keytext" x="795" y="554" text-anchor="middle">PK</text>
+                <text class="col" x="842" y="554">guide_slug</text>
+                <text class="type" x="1118" y="554" text-anchor="end">text</text>
+
+                <text class="col" x="842" y="580">created_at</text>
+                <text class="type" x="1118" y="580" text-anchor="end">timestamptz</text>
+
+                <line class="divider" x1="784" y1="598" x2="1118" y2="598" />
+                <text class="note-mono" x="784" y="616">
+                  primary key (user_id, guide_slug)
+                </text>
+                <text class="note-mono" x="784" y="634">
+                  index (user_id, created_at desc)
+                </text>
+
+                <!-- relationships -->
+                <path
+                  class="rel"
+                  d="M 520 264 V 352 H 249 V 424"
+                  marker-end="url(#arrow)"
+                />
+                <path
+                  class="rel"
+                  d="M 680 264 V 352 H 951 V 450"
+                  marker-end="url(#arrow)"
+                />
+
+                <rect class="chip" x="356" y="342" width="56" height="20" rx="10" />
+                <text class="chiptext" x="384" y="356" text-anchor="middle">1 : 1</text>
+
+                <rect class="chip" x="788" y="342" width="56" height="20" rx="10" />
+                <text class="chiptext" x="816" y="356" text-anchor="middle">1 : N</text>
+
+                <!-- trigger callout: new user -->
+                <rect
+                  class="card-stroke"
+                  x="64"
+                  y="64"
+                  width="300"
+                  height="140"
+                  rx="12"
+                />
+                <rect class="accent-bar" x="78" y="80" width="3" height="108" rx="1.5" />
+                <text class="eyebrow-svg" x="92" y="94">TRIGGER</text>
+                <text class="callout-name" x="92" y="118">on_auth_user_created</text>
+                <text class="callout-line" x="92" y="138">
+                  AFTER INSERT ON auth.users
+                </text>
+                <text class="callout-line" x="92" y="158">
+                  → public.handle_new_user()
+                </text>
+                <rect class="badge-svg" x="92" y="168" width="122" height="18" rx="9" />
+                <text class="badge-svg-text" x="153" y="180.5" text-anchor="middle">
+                  SECURITY DEFINER
+                </text>
+
+                <path class="rel-dash" d="M 364 134 H 414" marker-end="url(#arrow)" />
+
+                <!-- trigger callout: updated_at -->
+                <rect
+                  class="card-stroke"
+                  x="474"
+                  y="490"
+                  width="268"
+                  height="104"
+                  rx="12"
+                />
+                <rect class="accent-bar" x="488" y="506" width="3" height="72" rx="1.5" />
+                <text class="eyebrow-svg" x="502" y="520">TRIGGER</text>
+                <text class="callout-name" x="502" y="544">profiles_set_updated_at</text>
+                <text class="callout-line" x="502" y="562">
+                  BEFORE UPDATE ON public.profiles
+                </text>
+                <text class="callout-line" x="502" y="580">
+                  → public.set_updated_at()
+                </text>
+
+                <path class="rel-dash" d="M 434 542 H 470" />
+
+                <!-- verified panel -->
+                <rect
+                  class="card-stroke"
+                  x="816"
+                  y="64"
+                  width="320"
+                  height="200"
+                  rx="14"
+                />
+                <text class="eyebrow-svg" x="834" y="94">VERIFIED</text>
+                <text class="panel-title" x="834" y="114">Live database</text>
+                <line class="divider" x1="834" y1="128" x2="1118" y2="128" />
+
+                <text class="metric-label" x="834" y="152">Tables under RLS</text>
+                <text class="metric-value" x="1118" y="152" text-anchor="end">2 / 2</text>
+
+                <text class="metric-label" x="834" y="176">Policies</text>
+                <text class="metric-value" x="1118" y="176" text-anchor="end">7</text>
+
+                <text class="metric-label" x="834" y="200">Orphan profiles</text>
+                <text class="metric-value" x="1118" y="200" text-anchor="end">0</text>
+
+                <text class="metric-label" x="834" y="224">Migrations</text>
+                <text class="metric-value" x="1118" y="224" text-anchor="end">2</text>
+
+                <text class="note" x="834" y="248">
+                  checked 25 Oct 2026 · via Supabase MCP
+                </text>
+              </svg>
+            </div>
+
+            <p class="pan-hint">The diagram pans sideways on narrow screens.</p>
+          </div>
+
+          <ul class="legend">
+            <li><span class="sw-line" aria-hidden="true"></span>foreign key</li>
+            <li><span class="sw-dash" aria-hidden="true"></span>trigger wiring</li>
+            <li><span class="sw-key" aria-hidden="true">PK</span>primary key</li>
+            <li><span class="sw-key" aria-hidden="true">FK</span>foreign key column</li>
+            <li>
+              <span class="sw-card" aria-hidden="true"></span>managed by Supabase Auth
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="lifecycle-heading">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2 id="lifecycle-heading">Row lifecycle</h2>
+            <span class="section-note">Sign-up to first read</span>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <span class="step-n">01</span>
+              <h3>Sign up</h3>
+              <p>
+                <code>register-form.tsx</code> calls
+                <code>supabase.auth.signUp()</code> with email and password.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-n">02</span>
+              <h3>Auth insert</h3>
+              <p>
+                Supabase Auth writes the new identity into <code>auth.users</code>, a
+                managed table the app never writes to directly.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-n">03</span>
+              <h3>Trigger</h3>
+              <p>
+                <code>on_auth_user_created</code> runs <code>handle_new_user()</code> as
+                definer and inserts the matching profile row.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-n">04</span>
+              <h3>First read</h3>
+              <p>
+                <code>/account</code> reads <code>profiles</code> and
+                <code>bookmarks</code>
+                with the cookie-bound server client.
+              </p>
+            </div>
+          </div>
+
+          <p class="table-note">
+            Step 3 takes <code>display_name</code> from sign-up metadata when it is
+            present, and falls back to the email prefix otherwise. The same trigger covers
+            users who signed up before the schema existed: migration 0001 backfilled them,
+            and the verification pass found no user without a profile.
+          </p>
+        </section>
+
+        <section class="section" aria-labelledby="access-heading">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2 id="access-heading">Access rules</h2>
+            <span class="section-note">Who can do what</span>
+          </div>
+
+          <div class="split">
+            <div>
+              <div class="table-wrap">
+                <table class="stack-mobile">
+                  <caption>
+                    Row level security, as applied
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Table</th>
+                      <th scope="col">Operation</th>
+                      <th scope="col">anon</th>
+                      <th scope="col">authenticated</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono" data-label="Table">profiles</td>
+                      <td data-label="Operation">select · insert · update</td>
+                      <td data-label="anon"><span class="deny">Denied</span></td>
+                      <td data-label="authenticated">
+                        Own row: <span class="mono">(select auth.uid()) = id</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="mono" data-label="Table">profiles</td>
+                      <td data-label="Operation">delete</td>
+                      <td data-label="anon"><span class="deny">Denied</span></td>
+                      <td data-label="authenticated">No policy, no grant</td>
+                    </tr>
+                    <tr>
+                      <td class="mono" data-label="Table">bookmarks</td>
+                      <td data-label="Operation">select · insert · update · delete</td>
+                      <td data-label="anon"><span class="deny">Denied</span></td>
+                      <td data-label="authenticated">
+                        Own rows: <span class="mono">(select auth.uid()) = user_id</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="table-note">
+                Policies target the <code>authenticated</code> role and wrap
+                <code>auth.uid()</code> in a subselect, so anonymous requests are rejected
+                before any row is checked. Migration 0002 removed Supabase's default
+                <code>ALL</code> grants; <code>anon</code> now holds zero privileges on
+                both tables, including <code>TRUNCATE</code>, which RLS cannot stop.
+              </p>
+            </div>
+
+            <aside aria-labelledby="wiring-heading">
+              <h3 id="wiring-heading" class="aside-title">Where the rules live</h3>
+              <ul class="wiring">
+                <li>
+                  <b>supabase/migrations/0001_profiles_and_bookmarks.sql</b>
+                  <span
+                    >Tables, RLS, policies, triggers, cascading foreign keys,
+                    backfill.</span
+                  >
+                </li>
+                <li>
+                  <b>supabase/migrations/0002_restrict_table_privileges.sql</b>
+                  <span>Default grants revoked, minimum privileges re-granted.</span>
+                </li>
+                <li>
+                  <b>lib/supabase/client.ts</b>
+                  <span>Browser client for sign-up, sign-in, and bookmark writes.</span>
+                </li>
+                <li>
+                  <b>lib/supabase/server.ts</b>
+                  <span>Cookie-bound client used by the account page.</span>
+                </li>
+                <li>
+                  <b>proxy.ts</b>
+                  <span>Refreshes the session and guards <code>/account</code>.</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="ledger-heading">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <h2 id="ledger-heading">Migration ledger</h2>
+            <span class="section-note">Recorded in the project</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="stack-mobile">
+              <caption>
+                supabase_migrations.schema_migrations
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono" data-label="Version">20261025085555</td>
+                  <td class="mono" data-label="Name">0001_profiles_and_bookmarks</td>
+                  <td data-label="Effect">
+                    Created both tables, enabled RLS, added 7 policies and 2 triggers.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono" data-label="Version">20261025085705</td>
+                  <td class="mono" data-label="Name">0002_restrict_table_privileges</td>
+                  <td data-label="Effect">
+                    Removed the default anon and authenticated grants, re-granted the
+                    minimum.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-note">
+            RLS on 2 of 2 tables · 7 policies · 2 triggers · both foreign keys cascade
+            from
+            <code>auth.users</code>. The current REST behaviour with the anon key is a
+            <code>401 permission denied</code> on both tables, which is the intended
+            default.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p>
+            Verified against the live project on 25 Oct 2026: 1 auth user, 1 profile, 0
+            orphan profiles. Data access is closed by default; only owner-scoped policies
+            reach rows.
+          </p>
+          <p class="advisor">
+            One project setting is still open: leaked password protection is disabled.
+            Enable it under
+            <a
+              href="https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+              >Authentication → Password security</a
+            >.
+          </p>
+        </div>
+        <p class="credit">
+          Capstone Survival Guide<br />
+          Rendonn Clyde M. Pidor ·
+          <a href="mailto:cpidor72@gmail.com">cpidor72@gmail.com</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById("theme-toggle");
+        var query = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function label() {
+          var dark = root.classList.contains("dark");
+          button.textContent = dark ? "Light" : "Dark";
+          button.setAttribute("aria-pressed", String(dark));
+        }
+
+        if (query.matches) {
+          root.classList.add("dark");
+        }
+        label();
+
+        button.addEventListener("click", function () {
+          root.classList.toggle("dark");
+          label();
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -162,6 +162,14 @@ export interface RolePlaybook {
   name: string;
   short: string;
   mission: string;
+  realityCheck?: {
+    title: string;
+    body: string;
+  };
+  diagrams?: Array<{
+    name: string;
+    purpose: string;
+  }>;
   discovery: RoleDiscovery;
   owns: string[];
   standards: RoleStandardTouchpoint[];

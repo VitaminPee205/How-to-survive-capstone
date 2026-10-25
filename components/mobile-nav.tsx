@@ -76,7 +76,7 @@ export function MobileNav() {
                     onClick={() => setOpen(false)}
                     className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
                   >
-                    Account
+                    Profile
                   </Link>
                 </li>
               ) : null}

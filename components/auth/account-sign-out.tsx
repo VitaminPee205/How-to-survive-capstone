@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { BOOKMARKS_STORAGE_KEY } from "@/hooks/use-bookmarks";
 import { createClient } from "@/lib/supabase/client";
 
 export function AccountSignOut() {
@@ -14,6 +15,13 @@ export function AccountSignOut() {
     setLoading(true);
     const supabase = createClient();
     await supabase.auth.signOut();
+
+    try {
+      window.localStorage.removeItem(BOOKMARKS_STORAGE_KEY);
+    } catch {
+      // The sign-out still succeeds when storage is unavailable.
+    }
+
     router.push("/");
     router.refresh();
   }

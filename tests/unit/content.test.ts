@@ -234,7 +234,7 @@ describe("SCC IT edition", () => {
   });
 
   it("has a traceable SCC timeline with real guide and template references", () => {
-    expect(sccTimeline).toHaveLength(8);
+    expect(sccTimeline).toHaveLength(9);
     expect(new Set(sccTimeline.map((milestone) => milestone.id)).size).toBe(
       sccTimeline.length,
     );
@@ -272,8 +272,14 @@ describe("SCC IT edition", () => {
     }
   });
 
-  it("ships the SCC SRS and use-case templates", () => {
-    for (const slug of ["scc-srs", "scc-use-case"]) {
+  it("ships the RAMSTONE PDF document set", () => {
+    for (const slug of [
+      "scc-ramstone-moa",
+      "scc-ramstone-srs",
+      "scc-ramstone-sdd",
+      "scc-ramstone-spmp",
+      "scc-ramstone-std",
+    ]) {
       expect(
         templates.some((template) => template.slug === slug),
         slug,
@@ -295,5 +301,14 @@ describe("template downloads", () => {
     for (const template of templates) {
       expect(categories.has(template.category), template.slug).toBe(true);
     }
+  });
+
+  it("ships PDF downloads only", () => {
+    for (const template of templates) {
+      expect(template.format, template.slug).toBe("PDF");
+      expect(template.file.endsWith(".pdf"), template.file).toBe(true);
+    }
+
+    expect(fs.existsSync(path.join(process.cwd(), "public", "templates"))).toBe(false);
   });
 });

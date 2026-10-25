@@ -8,6 +8,7 @@ import {
   ListChecks,
 } from "lucide-react";
 
+import { RoleIcon } from "@/components/content-icons";
 import { GuideCard } from "@/components/guide-card";
 import { PhaseCards } from "@/components/phase-cards";
 import { SchoolEditionSections } from "@/components/school-edition-sections";
@@ -15,6 +16,7 @@ import { SchoolGeneralNote } from "@/components/school-general-note";
 import { SchoolHero } from "@/components/school-hero";
 import { Button } from "@/components/ui/button";
 import { phases } from "@/content/phases";
+import { rolePlaybooks } from "@/content/roles";
 import { standardsDocs } from "@/content/standards";
 import { templates } from "@/content/templates";
 import {
@@ -23,6 +25,7 @@ import {
   getGuideStats,
   toGuideSummary,
 } from "@/lib/content";
+import type { GuideSummary } from "@/lib/types";
 
 function SccHomeSection() {
   return (
@@ -69,8 +72,8 @@ function SccHomeSection() {
             },
             {
               href: "/templates",
-              title: "SCC templates",
-              copy: "SRS and use-case templates",
+              title: "Document set",
+              copy: "MOA, SRS, SDD, SPMP, and STD as PDFs",
               icon: ListChecks,
             },
           ].map((item) => (
@@ -146,6 +149,97 @@ function GeneralHomeSection() {
   );
 }
 
+function EssentialsSection({ freeApisGuide }: { freeApisGuide: GuideSummary }) {
+  return (
+    <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
+            The essentials
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+            Free tools, clear roles
+          </h2>
+          <p className="text-muted-foreground mt-2 max-w-xl text-sm leading-relaxed">
+            Two things every team needs before the first sprint: a stack that fits the
+            team&apos;s budget, and a shared understanding of who owns what.
+          </p>
+        </div>
+        <Link
+          href="/guides/free-apis-and-cheap-hosting"
+          className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+        >
+          Read the free API guide
+          <ArrowRight aria-hidden="true" className="size-3.5" />
+        </Link>
+      </div>
+
+      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Link
+          href={`/guides/${freeApisGuide.slug}`}
+          className="group border-primary/25 bg-primary/5 hover:border-primary/40 flex h-full flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+        >
+          <div className="flex items-center justify-between">
+            <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-xl">
+              <ListChecks aria-hidden="true" className="size-4" />
+            </span>
+            <span className="text-muted-foreground inline-flex items-center gap-1 text-[11px]">
+              <Clock aria-hidden="true" className="size-3" />
+              {freeApisGuide.readingTime} min
+            </span>
+          </div>
+          <p className="text-primary mt-4 text-[10px] font-semibold tracking-[0.16em] uppercase">
+            Free tiers &amp; cheap hosting
+          </p>
+          <h3 className="group-hover:text-primary mt-1 font-serif text-xl leading-snug font-semibold tracking-tight transition-colors">
+            {freeApisGuide.title}
+          </h3>
+          <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
+            {freeApisGuide.description}
+          </p>
+          <div className="border-border text-muted-foreground mt-5 flex items-center justify-between border-t pt-3 text-xs">
+            <span>Read the guide</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </div>
+        </Link>
+
+        {rolePlaybooks.map((role) => (
+          <Link
+            key={role.slug}
+            href={`/roles/${role.slug}`}
+            className="group border-border bg-card hover:border-primary/35 flex h-full flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            <div className="flex items-center justify-between">
+              <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-xl">
+                <RoleIcon role={role.slug} className="size-4" />
+              </span>
+              <span className="text-muted-foreground text-[10px] font-medium tracking-[0.16em] uppercase">
+                Role
+              </span>
+            </div>
+            <h3 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold transition-colors">
+              {role.name}
+            </h3>
+            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
+              {role.short}
+            </p>
+            <div className="border-border text-muted-foreground mt-5 flex items-center justify-between border-t pt-3 text-xs">
+              <span>Open the playbook</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-0.5"
+              />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const guides = getAllGuides();
   const stats = getGuideStats();
@@ -154,6 +248,9 @@ export default function HomePage() {
   )
     .slice(0, 4)
     .map(toGuideSummary);
+  const freeApisGuide = guides.find(
+    (guide) => guide.slug === "free-apis-and-cheap-hosting",
+  );
 
   return (
     <>
@@ -224,6 +321,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {freeApisGuide && (
+        <EssentialsSection freeApisGuide={toGuideSummary(freeApisGuide)} />
+      )}
 
       <SchoolEditionSections scc={<SccHomeSection />} general={<GeneralHomeSection />} />
 

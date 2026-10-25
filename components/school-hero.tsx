@@ -20,8 +20,8 @@ const generalSteps = [
   },
   {
     href: "/templates",
-    title: "Grab a template",
-    body: "Start with the proposal or team charter.",
+    title: "Open the document set",
+    body: "See the five RAMSTONE PDF examples.",
   },
 ];
 
@@ -70,7 +70,7 @@ export function SchoolHero({
         <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-relaxed">
           {isScc
             ? "The SCC IT edition: the SRS, use cases, timeline, and document set your panel expects — plus the general guides for the build, testing, and defense."
-            : "A school-agnostic path from problem to defense: scope the work, build the smallest thing that proves the point, document the evidence, and rehearse the demo. Adapt the templates to your school's handbook."}
+            : "A school-agnostic path from problem to defense: scope the work, build the smallest thing that proves the point, document the evidence, and rehearse the demo. Adapt the examples to your school's handbook."}
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -103,7 +103,7 @@ export function SchoolHero({
           </div>
           <div>
             <dt className="text-muted-foreground text-[10px] font-medium tracking-[0.14em] uppercase">
-              Templates
+              Documents
             </dt>
             <dd className="mt-1 font-serif text-2xl font-semibold">{templateCount}</dd>
           </div>

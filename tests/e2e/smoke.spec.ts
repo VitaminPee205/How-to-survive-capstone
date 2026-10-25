@@ -124,14 +124,14 @@ test("SCC timeline filters by term and document", async ({ page }) => {
   await page.goto("/scc/timeline");
 
   const milestones = page.locator("[data-milestone]");
-  await expect(milestones).toHaveCount(8);
+  await expect(milestones).toHaveCount(9);
 
   const termGroup = page.getByRole("group", { name: "Filter by academic term" });
   await termGroup.getByRole("button", { name: /3rd Year · 2nd Semester/ }).click();
-  await expect(milestones).toHaveCount(4);
+  await expect(milestones).toHaveCount(5);
 
   await termGroup.getByRole("button", { name: "All terms", exact: true }).click();
-  await expect(milestones).toHaveCount(8);
+  await expect(milestones).toHaveCount(9);
 
   await page.getByRole("combobox", { name: "Document" }).selectOption("SRS");
   const filteredCount = await milestones.count();

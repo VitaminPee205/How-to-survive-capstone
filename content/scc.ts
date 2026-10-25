@@ -268,10 +268,119 @@ export const sccSrsReviewers = [
   "Dean — accepts the final document for the College of Computing Studies.",
 ];
 
+export const sccUseCaseDiagramGuide = {
+  referenceUrl: "https://www.geeksforgeeks.org/system-design/use-case-diagram/",
+  referenceTitle: "GeeksforGeeks System Design — Use Case Diagram",
+  summary:
+    "A Use Case Diagram captures the dynamic, behavioral view of your system. It illustrates the system boundary, external actors, and the functional operations they perform without exposing internal implementation details.",
+  elements: [
+    {
+      name: "Actors (Primary & Secondary)",
+      notation: "Stick figure (human) or labelled box (external system)",
+      description:
+        "External entities interacting with the system. Primary actors initiate interactions to achieve a specific goal (e.g., Student, Cashier). Secondary/supporting actors provide services or receive outputs (e.g., Payment Gateway API, SMS Service, Cloud Database).",
+      rule: "Actors MUST always stay OUTSIDE the system boundary rectangle.",
+    },
+    {
+      name: "Use Cases",
+      notation: "Horizontal oval with active verb + noun",
+      description:
+        "A distinct, high-level business service or functional capability that provides measurable value to an actor (e.g., 'Enroll Course', 'Process Refund', 'Generate Grade Slip').",
+      rule: "Name the highest-level feature the actor completes, not the minimum action. Use 'Manage Products', not 'Display Product'; the individual CRUD steps belong inside that one use case.",
+    },
+    {
+      name: "System Boundary (Subject)",
+      notation: "Large rectangle containing use cases with system name at top",
+      description:
+        "Defines the exact operational scope of the application. Everything inside is within your capstone scope; everything outside is the external environment.",
+      rule: "Only use cases go inside. Never put actors, databases, or third-party servers inside the boundary box.",
+    },
+    {
+      name: "Association",
+      notation: "Solid line connecting Actor to Use Case",
+      description:
+        "Shows direct communication between an actor and a use case. Can be undirected or have an arrowhead showing who triggers the action.",
+      rule: "Do not connect use cases to use cases with plain association lines; use <<include>> or <<extend>> instead.",
+    },
+    {
+      name: "<<include>> (Mandatory Dependency)",
+      notation:
+        "Dashed arrow with <<include>> label: Base Use Case ──► Included Use Case",
+      description:
+        "Represents mandatory shared behavior. The base use case CANNOT successfully complete without the included use case executing.",
+      rule: "Direction of arrow points FROM Base TO Included (e.g., 'Checkout Cart' ──► 'Authenticate User').",
+    },
+    {
+      name: "<<extend>> (Optional / Conditional Behavior)",
+      notation:
+        "Dashed arrow with <<extend>> label: Extending Use Case ──► Base Use Case",
+      description:
+        "Adds optional or conditional behavior at designated extension points only when specific criteria are met. The base use case can finish on its own without the extension.",
+      rule: "Direction of arrow points FROM Extension TO Base (e.g., 'Apply Promo Coupon' ──► 'Process Payment'). This is the #1 question panels use to test UML comprehension.",
+    },
+    {
+      name: "Generalization (Inheritance)",
+      notation: "Solid line with a closed hollow triangular arrowhead pointing to parent",
+      description:
+        "Indicates specialized variants of an actor or use case that inherit behavior from a generalized parent (e.g., 'Administrator' specializes 'System User').",
+      rule: "Child actors inherit all use case associations of the parent actor.",
+    },
+  ],
+};
+
+export const sccUseCaseChangeRippleEffect = {
+  law: "The Traceability Ripple Law: A single use case is the foundational contract for your entire capstone. Any change to a use case triggers an unavoidable cascade across all subsequent documents, architecture models, database schemas, test cases, and code.",
+  cascadeStages: [
+    {
+      step: 1,
+      doc: "SRS (Requirements)",
+      impact:
+        "Updating a use case immediately changes Section 2.2 (Product Functions), Section 3.2 (sunny and rainy paths, preconditions, postconditions, and business rules), Section 3.1 (interfaces), and Appendix 4.1 (Use Case Diagram).",
+      owner: "Project Manager & Developer",
+    },
+    {
+      step: 2,
+      doc: "SDD (Architecture & Design)",
+      impact:
+        "Architecture components must be updated. Database ERD tables, foreign keys, columns, and constraints shift. API contracts, request/response schemas, and sequence/activity diagrams must be rewritten.",
+      owner: "Developer",
+    },
+    {
+      step: 3,
+      doc: "SPMP (Project Management)",
+      impact:
+        "The Work Breakdown Structure (WBS) shifts. Sprint schedules and Gantt chart milestones must be re-baselined. The risk register must log scope changes, new dependencies, or schedule slippage.",
+      owner: "Project Manager",
+    },
+    {
+      step: 4,
+      doc: "STD (Software Testing)",
+      impact:
+        "Every altered or new flow requires brand-new test cases (positive, negative, security, boundary). Previous test execution evidence becomes invalid; QA must re-run scripts and capture fresh screenshot logs.",
+      owner: "System QA",
+    },
+    {
+      step: 5,
+      doc: "RTM (Requirements Traceability)",
+      impact:
+        "The entire traceability thread from Requirement ID ──► Design Component ──► Source Code ──► Test Case breaks until updated. Panel cross-referencing will flag unlinked requirements as an audit failure.",
+      owner: "System QA & PM",
+    },
+    {
+      step: 6,
+      doc: "Change History & Client MOA",
+      impact:
+        "Every change must be documented in the SRS Change History (Table 1: Date, Reason, Suggested By, Version). If business scope changes, a formal client addendum or consultation sign-off is required.",
+      owner: "Project Manager",
+    },
+  ],
+};
+
 export const sccUseCaseFields = [
   {
     label: "Use Case Name",
-    detail: "Match the function name used in Section 2.2 and the use-case diagram.",
+    detail:
+      "Name the highest-level feature the actor completes — “Manage Products”, not “Display Product”. Match the name used in Section 2.2 and the use-case diagram.",
   },
   {
     label: "Actor(s)",
@@ -312,6 +421,8 @@ export const sccUseCaseFields = [
 export const sccSrsPanelQuestions = [
   "Show me the change history and explain why this is the current version.",
   "Walk me through one use case from actor to postcondition.",
+  "In your Use Case Diagram, why is this relationship modeled as <<extend>> rather than <<include>>?",
+  "If this use case changes right now, which parts of your SDD architecture, database ERD, and STD test cases must change?",
   "Show a non-functional requirement and how you will verify it.",
   "Which external interfaces are required, and what happens when one fails?",
   "Where are the user characteristics and permissions defined?",
@@ -320,15 +431,45 @@ export const sccSrsPanelQuestions = [
 
 export const sccTimeline: SccTimelineMilestone[] = [
   {
-    id: "scc-proposal",
+    id: "scc-title-hearing",
     term: 1,
     timing: "Early",
-    title: "Proposal and group setup",
+    title: "Title hearing",
     phase: "plan",
     focus:
-      "Lock the problem, team roles, adviser, and scope before writing the SRS. The proposal is the input to the SRS, not a separate story.",
+      "Present two to three candidate titles and the system behind each. The panel checks whether the title is specific, innovative, aligned with a real client problem, and buildable within the capstone timeline. Expect revisions; the approved working title moves into the title proposal defense.",
+    deliverables: [
+      "2–3 candidate titles with a one-sentence innovation claim",
+      "Problem, primary user, and scope summary for each title",
+      "Panel feedback and approved working title",
+      "Title revision log",
+      "Group roles and adviser",
+    ],
+    documents: ["Proposal"],
+    guideSlugs: [
+      "choosing-a-problem-worth-solving",
+      "writing-a-proposal-that-gets-approved",
+    ],
+    templateSlugs: [],
+    roleFocus: {
+      pm: "Presents the title options, innovation claim, and group plan; records the panel's required revisions.",
+      developer:
+        "Confirms the title matches the system the team can actually build, including data, integrations, and demo scope.",
+      qa: "Checks that the title's claims can be measured, demonstrated, and tested during the defense.",
+    },
+  },
+  {
+    id: "scc-proposal",
+    term: 1,
+    timing: "Early–Mid",
+    title: "Title proposal defense",
+    phase: "plan",
+    focus:
+      "Defend the approved title as a full proposal: problem, innovation, objectives, scope, methodology, timeline, and client commitment. The panel approves the proposal or returns it with required revisions before the SRS proceeds.",
     deliverables: [
       "Approved proposal",
+      "Innovation claim and approved final title",
+      "Proposal defense presentation and panel response",
       "Signed client MOA",
       "Group roles and adviser",
       "Initial scope, users, and constraints",
@@ -340,9 +481,9 @@ export const sccTimeline: SccTimelineMilestone[] = [
       "writing-a-proposal-that-gets-approved",
       "team-charter-and-roles",
     ],
-    templateSlugs: ["capstone-proposal", "team-charter", "scc-ramstone-moa"],
+    templateSlugs: ["scc-ramstone-moa"],
     roleFocus: {
-      pm: "Owns the proposal, scope, signatures, and group agreements.",
+      pm: "Owns the proposal defense, scope, signatures, and group agreements.",
       developer: "Checks feasibility, interfaces, and technical constraints.",
       qa: "Reviews acceptance criteria and whether the scope can be tested.",
     },
@@ -364,7 +505,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
     ],
     documents: ["SRS"],
     guideSlugs: ["documentation-map", "writing-a-proposal-that-gets-approved"],
-    templateSlugs: ["scc-srs", "scc-use-case", "scc-ramstone-srs"],
+    templateSlugs: ["scc-ramstone-srs"],
     roleFocus: {
       pm: "Owns scope, stakeholders, signatures, change history, and version control.",
       developer: "Writes use cases, interfaces, data, performance, and constraints.",
@@ -388,7 +529,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
     ],
     documents: ["SDD", "RTM"],
     guideSlugs: ["architecture-101-for-capstones", "choosing-your-stack"],
-    templateSlugs: ["sdd", "rtm", "scc-ramstone-sdd"],
+    templateSlugs: ["scc-ramstone-sdd"],
     roleFocus: {
       pm: "Confirms the design stays in scope and the review date is protected.",
       developer:
@@ -413,7 +554,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
     ],
     documents: ["SPMP", "Document control"],
     guideSlugs: ["team-charter-and-roles", "adviser-communication", "scoping-to-an-mvp"],
-    templateSlugs: ["spmp", "document-control-log", "scc-ramstone-spmp"],
+    templateSlugs: ["scc-ramstone-spmp"],
     roleFocus: {
       pm: "Owns the WBS, schedule, resources, risks, and change control.",
       developer: "Provides estimates, dependencies, and technical risks.",
@@ -441,7 +582,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
       "free-apis-and-cheap-hosting",
       "handling-free-riders",
     ],
-    templateSlugs: ["test-plan", "rtm"],
+    templateSlugs: [],
     roleFocus: {
       pm: "Runs the weekly rhythm and protects the cut line.",
       developer: "Builds the core flows and keeps main deployable.",
@@ -465,7 +606,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
     ],
     documents: ["STD", "RTM", "SRS"],
     guideSlugs: ["documentation-map", "deployment-and-demo-environments"],
-    templateSlugs: ["std", "rtm", "scc-ramstone-std"],
+    templateSlugs: ["scc-ramstone-std"],
     roleFocus: {
       pm: "Tracks coverage and quality gates; approves the exit decision.",
       developer: "Writes unit/integration tests and fixes defects with evidence.",
@@ -479,20 +620,18 @@ export const sccTimeline: SccTimelineMilestone[] = [
     title: "Final document set and turnover",
     phase: "document",
     focus:
-      "Update every document to its final version, reconcile the change history, and prepare the user manual and turnover notes.",
+      "Update every document to its final version, compile the manuscript, reconcile the change history, and prepare the user manual and turnover notes.",
     deliverables: [
       "Final SRS, SDD, STD, and SPMP",
+      "Compiled capstone manuscript (final paper)",
       "Executed Client MOA",
       "Updated change history",
       "User manual",
       "Turnover notes and known limitations",
     ],
-    documents: ["SRS", "SDD", "STD", "SPMP", "MOA", "Document control"],
+    documents: ["SRS", "SDD", "STD", "SPMP", "MOA", "Document control", "Manuscript"],
     guideSlugs: ["documentation-map", "adviser-communication"],
     templateSlugs: [
-      "scc-srs",
-      "document-control-log",
-      "user-manual-outline",
       "scc-ramstone-srs",
       "scc-ramstone-sdd",
       "scc-ramstone-std",
@@ -509,19 +648,21 @@ export const sccTimeline: SccTimelineMilestone[] = [
     id: "scc-defend",
     term: 2,
     timing: "Finals",
-    title: "Demo, defense, and revisions",
+    title: "Final defense and research festival",
     phase: "defend",
     focus:
-      "Rehearse the demo and deck, prepare the Q&A, and turn panel feedback into a dated revision plan.",
+      "Defend the finished system and manuscript before the research festival: demo the core flow, walk through the SRS → STD evidence, answer panel questions, and turn feedback into a dated revision plan. The approved final manuscript and presentation then go to the research festival.",
     deliverables: [
       "Defense deck",
+      "Final manuscript for submission",
       "Demo script and backup recording",
       "Panel Q&A bank",
       "Revision tracker",
+      "Research festival presentation",
     ],
-    documents: ["Final set"],
+    documents: ["Manuscript", "Final set"],
     guideSlugs: ["demo-script-and-defense-deck", "panel-qa-bank"],
-    templateSlugs: ["defense-deck-outline"],
+    templateSlugs: [],
     roleFocus: {
       pm: "Owns logistics, the revision tracker, and final sign-offs.",
       developer: "Explains the technical decisions and demo fallback.",

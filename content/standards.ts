@@ -102,7 +102,7 @@ export const standardsDocs: StandardsDoc[] = [
       "Which requirements are non-functional, and how did you measure them against ISO 25010 attributes?",
       "What is explicitly out of scope, and where is that written?",
     ],
-    template: "/templates/standards/srs.md",
+    template: "/reference/scc/ramstone-srs.pdf",
     relatedGuides: [
       "how-to-write-an-srs-and-use-cases",
       "writing-a-proposal-that-gets-approved",
@@ -128,7 +128,7 @@ export const standardsDocs: StandardsDoc[] = [
       {
         title: "Architecture and viewpoints",
         description:
-          "Show the system context, component view, deployment view, and any view the panel needs.",
+          "Show the system context, component view, deployment view, and the use case, class, sequence, activity, and collaboration diagrams the panel expects.",
       },
       {
         title: "Components and responsibilities",
@@ -170,14 +170,15 @@ export const standardsDocs: StandardsDoc[] = [
       "project-manager":
         "Confirms the design stays within approved scope and schedule. Chairs the design review and records decisions.",
       developer:
-        "Owns the architecture, components, interfaces, data design, and the rationale behind each important decision.",
+        "Owns the architecture, components, interfaces, data design, the use case, class, sequence, activity, and collaboration diagrams, and the rationale behind each important decision.",
       qa: "Reviews testability, failure modes, interface coverage, and whether every design element can be verified.",
     },
     reviewGate: {
       name: "Design review",
       entry: [
         "Approved SRS",
-        "Architecture diagram and component list",
+        "Use case, class, sequence, activity, and collaboration diagrams",
+        "Component list and interface sketch",
         "Draft SDD with interfaces and data design",
         "Known risks and open design decisions",
       ],
@@ -197,7 +198,7 @@ export const standardsDocs: StandardsDoc[] = [
       "How does the design satisfy the non-functional requirements?",
       "What happens when an external service fails?",
     ],
-    template: "/templates/standards/sdd.md",
+    template: "/reference/scc/ramstone-sdd.pdf",
     relatedGuides: [
       "how-to-write-an-srs-and-use-cases",
       "architecture-101-for-capstones",
@@ -291,7 +292,7 @@ export const standardsDocs: StandardsDoc[] = [
       "How do you know your test data is representative?",
       "Where is the evidence for this passing result?",
     ],
-    template: "/templates/standards/std.md",
+    template: "/reference/scc/ramstone-std.pdf",
     relatedGuides: [
       "how-to-write-an-srs-and-use-cases",
       "deployment-and-demo-environments",
@@ -390,7 +391,7 @@ export const standardsDocs: StandardsDoc[] = [
       "Who approves a change, and where is the record?",
       "How do you know the project is on track this week?",
     ],
-    template: "/templates/standards/spmp.md",
+    template: "/reference/scc/ramstone-spmp.pdf",
     relatedGuides: [
       "how-to-write-an-srs-and-use-cases",
       "team-charter-and-roles",

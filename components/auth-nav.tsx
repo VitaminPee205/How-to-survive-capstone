@@ -37,8 +37,8 @@ export function AuthNav() {
   return (
     <Link
       href="/account"
-      aria-label={user.email ? `Account for ${user.email}` : "Account"}
-      title={user.email ?? "Account"}
+      aria-label={user.email ? `Profile for ${user.email}` : "Profile"}
+      title={user.email ?? "Profile"}
       className="border-border bg-card/60 text-primary hover:bg-muted focus-visible:ring-ring focus-visible:ring-offset-background flex size-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
     >
       <span aria-hidden="true">{initial}</span>

@@ -8,7 +8,7 @@ import { templates, templatesByCategory } from "@/content/templates";
 export const metadata: Metadata = {
   title: "Templates",
   description:
-    "Downloadable capstone templates: SCC SRS, SCC use case, SRS, SDD, STD, SPMP, traceability matrix, document control log, proposal, team charter, team contribution agreement, test plan, user manual, and defense deck outline.",
+    "Downloadable PDF examples of the SCC BSIT document set: RAMSTONE MOA, SRS, SDD, SPMP, and STD.",
 };
 
 export default function TemplatesPage() {
@@ -17,26 +17,24 @@ export default function TemplatesPage() {
       <div className="max-w-3xl">
         <Badge variant="outline" className="gap-2">
           <FileText aria-hidden="true" className="size-3" />
-          {templates.length} templates
+          {templates.length} PDF documents
         </Badge>
         <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           Steal the structure
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
-          Fill-in-the-blank documents for the parts of capstone that are easier to start
-          when the page is not blank. All templates are Markdown: open them in any editor,
-          or paste them into Google Docs or Word.
+          Five PDF examples from an SCC BSIT capstone. Open them to see the depth,
+          formatting, change history, and evidence your own document set needs.
         </p>
       </div>
 
       <div className="border-border bg-muted/40 text-muted-foreground mt-8 rounded-2xl border p-4 text-sm leading-relaxed">
         <p>
-          <span className="text-foreground font-medium">How to use them:</span> download a
-          file, replace the bracketed prompts, and delete anything that does not apply.
-          These are starting points, not official school forms. The standards templates
-          reference common ISO/IEC/IEEE structures; if your handbook provides a required
-          format, use that instead. The SCC templates mirror the BSIT SRS structure used
-          by the College of Computing Studies; see the{" "}
+          <span className="text-foreground font-medium">How to use them:</span> open a
+          PDF, follow its structure, and replace the project details with your own. These
+          are examples, not official school forms. The set shows common ISO/IEC/IEEE
+          structure; if your handbook provides a required format, use that instead. The
+          SRS follows the BSIT structure used by the College of Computing Studies; see the{" "}
           <Link href="/scc/srs" className="text-primary font-medium hover:underline">
             SCC IT edition
           </Link>
@@ -58,7 +56,7 @@ export default function TemplatesPage() {
                 </h2>
                 <span className="text-muted-foreground text-xs">
                   {group.items.length}{" "}
-                  {group.items.length === 1 ? "template" : "templates"}
+                  {group.items.length === 1 ? "document" : "documents"}
                 </span>
               </div>
 
@@ -88,7 +86,7 @@ export default function TemplatesPage() {
                       className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
                     >
                       <Download aria-hidden="true" className="size-3.5" />
-                      Download
+                      Download PDF
                     </a>
                   </article>
                 ))}
@@ -99,7 +97,7 @@ export default function TemplatesPage() {
 
       <div className="border-border bg-muted/40 mt-12 flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted-foreground text-sm">
-          Want to know when to use each one? The roadmap maps templates to phases.
+          Want to know when to use each one? The roadmap maps documents to phases.
         </p>
         <Link
           href="/roadmap"

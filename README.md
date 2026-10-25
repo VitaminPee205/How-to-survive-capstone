@@ -7,13 +7,14 @@ The site is an interactive guide hub with:
 - 16 MDX guides across four pillars: Process, Technical, Team, and Docs & Defense
 - A first-visit school picker (school + place) that personalizes the header and the SCC edition
 - Email/password accounts with Supabase Auth (`/register`, `/login`, `/account`)
+- A profile with saved guides synced to Supabase
 - A standards track for SRS, SDD, STD, SPMP, and requirements traceability
 - A free-tier and cheap-hosting guide covering Z.com, Leaflet, Semaphore, Gmail API, Gemini, and Google Cloud
 - An SCC IT edition built around the College of Computing Studies BSIT SRS structure, with a filterable academic-year timeline
 - Role playbooks for the project manager, developer, and QA
 - A phase roadmap (Plan → Build → Document → Defend)
 - A 10-question readiness quiz with recommended reading
-- Downloadable templates, including the formal document set and SCC SRS/use-case templates
+- A downloadable RAMSTONE PDF document set: MOA, SRS, SDD, SPMP, and STD
 - Full-text fuzzy search (`Ctrl/Cmd + K`)
 - Bookmarks, dark mode, and print-friendly guides
 
@@ -31,7 +32,8 @@ The site is an interactive guide hub with:
 | Search        | Fuse.js + cmdk                                  |
 | UI primitives | Radix UI + Lucide icons                         |
 | Auth          | Supabase Auth (email/password)                  |
-| Local data    | `localStorage` for school and bookmarks         |
+| Profile       | Supabase `profiles` + `bookmarks` with RLS      |
+| Local data    | `localStorage` for school and guest bookmarks   |
 | Fonts         | Self-hosted Inter and Newsreader via Fontsource |
 | Tests         | Vitest + Testing Library, Playwright + axe-core |
 | Deployment    | Vercel                                          |
@@ -47,7 +49,7 @@ For programs that require a formal document set, the site adds a standards layer
 - `/standards/traceability` — the requirement → design → test → result chain
 - `/roles/project-manager`, `/roles/developer`, `/roles/qa` — phase focus, weekly rhythm, and handoffs
 
-The templates are educational structures aligned with common ISO/IEC/IEEE practice: 29148 (SRS), 1016 and 42010 (SDD), 29119-3 (STD), and IEEE 1058 / ISO/IEC/IEEE 16326 (SPMP). They are **not** official templates. If your school provides a required format, use that and treat these as cross-checks.
+The RAMSTONE PDF set is an educational example aligned with common ISO/IEC/IEEE practice: 29148 (SRS), 1016 and 42010 (SDD), 29119-3 (STD), and IEEE 1058 / ISO/IEC/IEEE 16326 (SPMP). It is **not** an official template. If your school provides a required format, use that and treat the PDFs as cross-checks.
 
 ## SCC IT edition
 
@@ -55,8 +57,8 @@ The site also includes a dedicated SCC edition for the **BSIT** capstone, modele
 
 - `/scc` — SCC edition landing page
 - `/scc/srs` — the SCC IT SRS structure: cover page, signature page, change history, preface, Introduction, Overall Description, use-case-driven Specific Requirements, and Appendices
-- `/scc/timeline` — the capstone timeline filter; filter by academic year/term and document to see deliverables, PM/developer/QA focus, guides, and templates
-- `/templates/scc/scc-srs.md` and `/templates/scc/scc-use-case.md` — downloadable SCC templates
+- `/scc/timeline` — the capstone timeline filter; filter by academic year/term and document to see deliverables, PM/developer/QA focus, guides, and the PDF set
+- `/templates` — the five RAMSTONE PDF examples (MOA, SRS, SDD, SPMP, STD)
 
 The academic calendar labels are editable defaults in `content/scc.ts`: `sccTimelineTerms` defines the academic year, year level, and semester for each capstone term, and each milestone has a `timing` label (Early, Mid, Finals). The defaults start in 3rd year, 2nd semester and continue to 4th year, 1st semester. Update those values when the prospectus changes and keep the term and milestone IDs stable.
 
@@ -91,6 +93,22 @@ Accounts use Supabase Auth with email and password.
 4. Restart the dev server after changing environment values.
 
 Routes: `/register`, `/login`, `/account`, and `/auth/callback`. If the Supabase variables are missing, the auth pages show a setup notice instead of crashing.
+
+### Profiles and saved guides
+
+Run the profile migration once in the **Supabase SQL Editor**:
+
+```bash
+supabase/migrations/0001_profiles_and_bookmarks.sql
+```
+
+It creates the `profiles` and `bookmarks` tables, enables Row Level Security, adds a trigger that creates a profile for each new user, and backfills existing users.
+
+- `/account` is the profile page: display name, school/place, member since, and saved guides.
+- The **Save** button on a guide writes to `bookmarks` when you are signed in.
+- Guest bookmarks stay in `localStorage` and merge into the account the first time you sign in.
+- Signing out clears the local bookmark cache, but the account copy stays in Supabase.
+- Without the migration, `/account` shows a setup notice instead of failing.
 
 ## Scripts
 
@@ -153,12 +171,12 @@ Body copy with **bold**, lists, tables, and links.
 
 ### Available MDX components
 
-| Component                                                                      | Purpose                       |
-| ------------------------------------------------------------------------------ | ----------------------------- |
-| `<Callout type="note\|tip\|warning\|reality" title="...">`                     | Pull-out advice or a warning  |
-| `<KeyTakeaway>...</KeyTakeaway>`                                               | One-sentence summary          |
-| `<TemplateCard title="" description="" href="/templates/<category>/<file>" />` | Download card                 |
-| `<Figure caption="...">...</Figure>`                                           | Wrapped figure with a caption |
+| Component                                                                   | Purpose                       |
+| --------------------------------------------------------------------------- | ----------------------------- |
+| `<Callout type="note\|tip\|warning\|reality" title="...">`                  | Pull-out advice or a warning  |
+| `<KeyTakeaway>...</KeyTakeaway>`                                            | One-sentence summary          |
+| `<TemplateCard title="" description="" href="/reference/scc/<file>.pdf" />` | PDF download card             |
+| `<Figure caption="...">...</Figure>`                                        | Wrapped figure with a caption |
 
 ## Content and data files
 
@@ -174,10 +192,10 @@ content/
 ├─ glossary.ts         # Glossary terms
 ├─ phases.ts           # Phase metadata and "you are here" signals
 ├─ pillars.ts          # Pillar metadata
-└─ templates.ts        # Download metadata
+└─ templates.ts        # PDF document metadata
 ```
 
-Template files live in `public/templates/<category>/` and are served statically at `/templates/<category>/<file>`.
+Document PDFs live in `public/reference/scc/` and are served statically at `/reference/scc/<file>.pdf`. There are no Markdown downloads.
 
 ## Architecture notes
 
@@ -200,7 +218,7 @@ Template files live in `public/templates/<category>/` and are served statically 
 
 ## Privacy
 
-Supabase Auth handles account emails and session cookies. The selected school and bookmarks stay in `localStorage` under `csg:school:v1`, `csg:school-prompt:v1`, and `csg:bookmarks:v1`; the quiz keeps answers in component state. There is no analytics by default. Clearing site data removes local preferences; deleting your account removes the Supabase auth record.
+Supabase Auth handles account emails and session cookies. Signed-in profile data and saved guides live in Supabase under Row Level Security. The school picker and guest bookmarks use `localStorage` under `csg:school:v1`, `csg:school-prompt:v1`, and `csg:bookmarks:v1`; the quiz keeps answers in component state. There is no analytics by default. Clearing site data removes local preferences; deleting your account removes the Supabase auth record and its profile/bookmark rows.
 
 ## Testing
 
@@ -237,20 +255,22 @@ app/                 Routes, layout, metadata, sitemap, robots, OG image
   standards/         Standards overview, SRS/SDD/STD/SPMP detail, traceability
   roles/             Role overview and PM/developer/QA playbooks
   scc/               SCC IT edition, SCC SRS guide, and timeline filter
-components/          UI, guide cards, search, auth, quiz, MDX components
+components/          UI, guide cards, search, auth, profile, quiz, MDX components
 content/             Guides, standards, roles, and structured content
 hooks/               Local storage, auth, and bookmark hooks
+supabase/migrations/ Profiles, bookmarks, RLS, and the new-user trigger
 lib/                 Content loading, markdown helpers, schemas
 lib/supabase/        Supabase browser/server clients and env config
 proxy.ts             Supabase session refresh and /account protection
 docs/                Reference documents and source material
-public/templates/    Downloadable Markdown templates, grouped by category
+public/reference/    RAMSTONE document PDFs (MOA, SRS, SDD, SPMP, STD)
 tests/               Vitest unit tests and Playwright end-to-end tests
 ```
 
 ## Roadmap (v1.1, after launch)
 
-- Supabase profiles table and cross-device bookmark sync
+- Quiz results and personal notes saved to the profile
+- Account deletion and data export
 - "Was this guide useful?" feedback stored in Supabase
 - More guides: proposal examples, database design, testing evidence, adviser meeting scripts
 - Worked examples for each standards document and a sample traceability matrix

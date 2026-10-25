@@ -24,7 +24,7 @@ export const discoveryStages: DiscoveryStage[] = [
       "Walk through the current process step by step, including the workarounds.",
       "Ask what devices and platforms the users have: web, Android, iOS, or desktop.",
       "Ask where the data lives today, who owns it, and whether you can access it.",
-      "Ask about the budget, the deadline, and who approves the work.",
+      "Ask about the deadline and who approves the work; set your team's budget before the feature list grows.",
     ],
     followUp: "What did we not ask that we should have?",
   },
@@ -58,14 +58,16 @@ export const discoveryStages: DiscoveryStage[] = [
     id: "scope",
     title: "Analyze the scope",
     summary:
-      "The client's budget and your team's capacity set the cut line. Scope is a negotiation, not a feature list.",
+      "Your team's budget and capacity set the cut line. Scope is a negotiation with the client, not a feature list.",
     tasks: [
       "Sort each feature into must, should, could, and won't.",
       "Estimate each must-have against your team's skills and available hours.",
-      "Explain what the client's budget and deadline buy, and what they do not.",
+      "Set the team's budget for tools and hosting; never ask the client to fund the capstone or make payment a condition.",
+      "Explain what the deadline and your team's budget buy, and what they do not.",
       "Get written sign-off on the scope and the change rule.",
     ],
-    followUp: "If the budget or deadline shrank, which feature would you drop first?",
+    followUp:
+      "If the deadline moved or your team's budget shrank, which feature would you drop first?",
   },
 ];
 
@@ -87,7 +89,7 @@ export const discoveryExample: DiscoveryExample = {
     {
       label: "Budget",
       detail:
-        "The client's budget and your team's available hours cap the build. Online payments, for example, cost integration and test time you may not have.",
+        "Your team's budget and available hours cap the build. Online payments, for example, cost integration and test time you may not have. If the client is close and offers to help with a cost, treat it as a bonus, not a requirement.",
     },
     {
       label: "Cut line",

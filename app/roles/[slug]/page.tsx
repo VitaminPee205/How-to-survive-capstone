@@ -135,6 +135,27 @@ async function RoleContent({ params }: PageProps) {
             </div>
           </header>
 
+          {role.realityCheck && (
+            <section className="mt-8" aria-labelledby="reality-heading">
+              <div className="border-phase-defend/25 bg-phase-defend/5 rounded-2xl border p-5">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle
+                    aria-hidden="true"
+                    className="text-phase-defend mt-0.5 size-4 shrink-0"
+                  />
+                  <div>
+                    <h2 id="reality-heading" className="font-serif text-xl font-semibold">
+                      {role.realityCheck.title}
+                    </h2>
+                    <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                      {role.realityCheck.body}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           <section className="mt-8" aria-labelledby="discovery-heading">
             <div className="border-primary/20 bg-primary/5 rounded-2xl border p-5">
               <div className="flex items-center gap-2">
@@ -188,6 +209,31 @@ async function RoleContent({ params }: PageProps) {
               ))}
             </ul>
           </section>
+
+          {role.diagrams && role.diagrams.length > 0 && (
+            <section className="mt-10" aria-labelledby="diagrams-heading">
+              <h2 id="diagrams-heading" className="font-serif text-2xl font-semibold">
+                Diagrams you own
+              </h2>
+              <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
+                The panel will ask you to walk through these. Draw them before the code
+                hardens, and keep them in sync with the implementation.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {role.diagrams.map((diagram) => (
+                  <div
+                    key={diagram.name}
+                    className="border-border bg-card rounded-2xl border p-4"
+                  >
+                    <h3 className="text-sm font-semibold">{diagram.name}</h3>
+                    <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                      {diagram.purpose}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mt-10" aria-labelledby="documents-heading">
             <h2 id="documents-heading" className="font-serif text-2xl font-semibold">

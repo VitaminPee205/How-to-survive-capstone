@@ -12,17 +12,20 @@ export const rolePlaybooks: RolePlaybook[] = [
       tasks: [
         "Lead client hunting: shortlist three real clients and confirm one can meet at least twice.",
         "Write the interview script, take the notes, and send a one-page summary back within 24 hours.",
-        "Ask about budget, deadline, and who signs off before the feature list grows.",
+        "Before the feature list grows, settle the deadline, who signs off, and the team's own budget.",
+        "Never ask the client to fund the capstone or make payment a condition; if the client is close and offers help, treat it as a bonus.",
         "Re-book any interview with missing answers instead of filling the gaps with guesses.",
         "Turn the answers into a must/should/could/won't scope with written client sign-off.",
       ],
-      followUp: "Who approves the budget and the final scope?",
+      followUp: "Who signs off on the final scope, and what can our team afford to run?",
     },
     owns: [
       "Scope, priorities, and change control",
+      "Team budget for tools, hosting, and APIs",
       "Work breakdown, milestones, and schedule",
       "Risk register and escalation",
       "Stakeholder and adviser communication",
+      "Attendance log, meeting records, and role reassignment",
       "Document baselines and sign-offs",
       "Defense logistics and the revision plan",
     ],
@@ -55,14 +58,14 @@ export const rolePlaybooks: RolePlaybook[] = [
       {
         phase: "plan",
         focus:
-          "Turn the proposal into a baseline: scope, WBS, roles, risks, and review dates.",
+          "Turn the proposal into a baseline: scope, budget, WBS, roles, risks, and review dates.",
         deliverable: "Approved SPMP baseline and SRS draft",
       },
       {
         phase: "build",
         focus:
           "Run the weekly rhythm, protect the cut line, and keep decisions written down.",
-        deliverable: "Weekly status, risk updates, and change log",
+        deliverable: "Weekly status, risk updates, change log, and attendance record",
       },
       {
         phase: "document",
@@ -78,7 +81,7 @@ export const rolePlaybooks: RolePlaybook[] = [
     weeklyRhythm: [
       "Monday: confirm the week's three priorities and owners.",
       "Wednesday: check integration, risks, and scope changes.",
-      "Friday: send the adviser update and update the risk register.",
+      "Friday: send the adviser update, update the risk register, and confirm the attendance log is current.",
       "Before each gate: confirm entry criteria and book the review.",
     ],
     handoffs: [
@@ -90,7 +93,7 @@ export const rolePlaybooks: RolePlaybook[] = [
       {
         from: "Team",
         to: "Adviser",
-        artifact: "Weekly status, risks, and decisions needed",
+        artifact: "Weekly status, risks, attendance, and decisions needed",
       },
       {
         from: "Project manager",
@@ -100,31 +103,69 @@ export const rolePlaybooks: RolePlaybook[] = [
     ],
     redFlags: [
       "Scope changes with no written log",
+      "A plan that depends on client funding",
       "A schedule with no buffer for documentation or rehearsal",
       "Documents with no named owner",
+      "A role with no named owner or backup after a team change",
+      "Attendance that exists only in someone's memory",
       "Risks that first appear during the defense",
     ],
   },
   {
     slug: "developer",
     name: "Developer",
-    short: "Design, build, test, and explain",
+    short: "Build it, diagram it, and defend the stack",
     mission:
-      "Turn requirements into a working, testable system — and leave a design trail that someone else can explain.",
-    discovery: {
-      focus: "Test feasibility before the team commits to a platform.",
-      tasks: [
-        "Ask which devices and platforms the real users have, not which ones sound modern.",
-        "Check what a platform requirement does to the stack: iOS-only may mean native Swift or a cross-platform framework decision.",
-        "Estimate each must-have against the team's skills, available hours, and the client's budget.",
-        "Ask where the current data lives and whether the team can actually access it.",
-        "Write down technical assumptions and verify them in the follow-up interview.",
-      ],
-      followUp: "Which device will most of your users use on day one?",
+      "The heaviest role on the team: you implement the system, draw the diagrams that explain it, and choose a stack you can actually deploy. The code, the document trail, and the demo all land on you, so protect your build time and write decisions down as you go.",
+    realityCheck: {
+      title: "The workload is real",
+      body: "You are not just the coder. You own the diagrams, the SDD, the deployment path, and the technical answers at the defense. If the team treats documentation as your side task, it will land on you in the last two weeks. Ask the project manager to put diagram and SDD deadlines in the plan and to protect a build window that does not include writing everyone else's chapters.",
     },
+    discovery: {
+      focus: "Choose a stack you can deploy, not just one you can run on your laptop.",
+      tasks: [
+        "Ask which devices and browsers the real users have before you pick a platform.",
+        "Host a skeleton and connect the database before the feature list grows; the first deployment is part of the design, not an afterthought.",
+        "Check the free-tier limits that will affect the demo: build minutes, bandwidth, database size, cold starts, and whether a card is required.",
+        "Estimate each must-have against your own skills and the remaining weeks, not against an ideal team.",
+        "Write down the stack decision, the alternatives, and the trade-offs; the panel will ask why.",
+        "Ask where the current data lives and whether the team can actually access it.",
+        "Agree who draws which diagram: use case, class, sequence, activity, and collaboration.",
+      ],
+      followUp:
+        "Can you open the deployed skeleton on the device you will use at the defense?",
+    },
+    diagrams: [
+      {
+        name: "Use case diagram",
+        purpose:
+          "Defines the system boundary, the actors, and the functional scope the panel will grade.",
+      },
+      {
+        name: "Class diagram",
+        purpose:
+          "Turns the nouns in the requirements into models, tables, relationships, and constraints.",
+      },
+      {
+        name: "Sequence diagram",
+        purpose:
+          "Shows the step-by-step message flow for one use case, including frontend, API, service, and database calls.",
+      },
+      {
+        name: "Activity diagram",
+        purpose:
+          "Shows the workflow, decisions, and alternate paths for a business process.",
+      },
+      {
+        name: "Collaboration diagram",
+        purpose:
+          "Shows how objects work together to carry out a use case when the relationships matter more than the timeline.",
+      },
+    ],
     owns: [
-      "Technical feasibility and estimates",
-      "Architecture, components, and interfaces",
+      "Use case, class, sequence, activity, and collaboration diagrams",
+      "Architecture, components, interfaces, and data model",
+      "Tech stack selection, feasibility, and deployment constraints",
       "Implementation and code review",
       "Unit and integration tests",
       "Defect fixes and technical documentation",
@@ -134,12 +175,12 @@ export const rolePlaybooks: RolePlaybook[] = [
       {
         docSlug: "srs",
         responsibility:
-          "Checks feasibility, interfaces, constraints, and technical assumptions.",
+          "Checks feasibility and turns the requirements into the Master Use Case Diagram; flags requirements that cannot be built, deployed, or tested.",
       },
       {
         docSlug: "sdd",
         responsibility:
-          "Owns architecture, components, interfaces, data design, and design decisions.",
+          "Owns the architecture and the class, sequence, activity, and collaboration diagrams — and keeps every diagram in sync with the code.",
       },
       {
         docSlug: "std",
@@ -149,7 +190,7 @@ export const rolePlaybooks: RolePlaybook[] = [
       {
         docSlug: "spmp",
         responsibility:
-          "Provides estimates, dependencies, technical risks, and honest progress.",
+          "Provides estimates, dependencies, technical risks, and honest progress; the stack choice changes the schedule.",
       },
       {
         docSlug: "traceability",
@@ -160,55 +201,70 @@ export const rolePlaybooks: RolePlaybook[] = [
     phaseFocus: [
       {
         phase: "plan",
-        focus: "Test feasibility and turn requirements into a design the team can build.",
-        deliverable: "Architecture sketch, estimates, and SDD draft",
+        focus:
+          "Choose the stack by deployment first, then draw the use case, class, sequence, activity, and collaboration diagrams before the code hardens.",
+        deliverable:
+          "Stack decision with trade-offs, deployment spike, and SDD diagram set",
       },
       {
         phase: "build",
         focus:
-          "Build the core flows, keep main deployable, and test the risky parts first.",
-        deliverable: "Working MVP, reviewed pull requests, and test evidence",
+          "Build the core flows, keep main deployable, and update the diagrams when the code changes.",
+        deliverable:
+          "Working MVP, deployed build, reviewed pull requests, and test evidence",
       },
       {
         phase: "document",
-        focus: "Explain the design, data model, interfaces, and trade-offs in the SDD.",
-        deliverable: "Final SDD, technical appendix, and traceability links",
+        focus:
+          "Turn the diagrams and code into an SDD the panel can follow; reconcile every diagram with the final implementation.",
+        deliverable: "Final SDD, diagram set, technical appendix, and traceability links",
       },
       {
         phase: "defend",
         focus:
-          "Explain the system, demo the core flow, and answer technical questions honestly.",
-        deliverable: "Technical demo script and Q&A evidence",
+          "Explain the diagrams, defend the stack choice, and demo the deployed system honestly.",
+        deliverable: "Technical demo script, deployment fallback, and Q&A evidence",
       },
     ],
     weeklyRhythm: [
       "Daily: keep main deployable and review pull requests.",
-      "Twice a week: update the SDD and traceability when a design decision changes.",
-      "Weekly: demo the current build to a teammate or adviser.",
-      "Before a gate: provide test evidence and known limitations.",
+      "Twice a week: update the diagrams and SDD when a design or stack decision changes.",
+      "Weekly: deploy the current build and demo it to a teammate or adviser.",
+      "Before a gate: verify the diagrams match the code and provide test evidence.",
     ],
     handoffs: [
       {
         from: "Project manager and QA",
         to: "Developer",
-        artifact: "Prioritized requirements and acceptance criteria",
+        artifact:
+          "Prioritized requirements, acceptance criteria, and protected build time",
+      },
+      {
+        from: "Developer",
+        to: "Project manager",
+        artifact:
+          "Stack decision, deployment constraints, estimates, and technical risks",
       },
       {
         from: "Developer",
         to: "QA",
-        artifact: "Testable build, seed data, interfaces, and known limitations",
+        artifact:
+          "Testable build, deployed environment, seed data, interfaces, and known limitations",
       },
       {
         from: "Developer",
         to: "Panel",
-        artifact: "Architecture diagram, SDD, and a working demo",
+        artifact: "Diagram set, SDD, deployed system, and a working demo",
       },
     ],
     redFlags: [
+      "A stack chosen for the resume, not for the deadline or the deployment target",
+      "Diagrams drawn after the defense deck, not before the code",
       "A design that exists only in someone's head",
       "Critical paths with no unit or integration tests",
+      "A demo that only runs on the developer's laptop",
+      "The developer owning every document because no one else will",
       "Secrets or real user data in the repository",
-      "A demo path that has never been rehearsed end to end",
     ],
   },
   {

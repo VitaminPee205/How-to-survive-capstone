@@ -202,11 +202,15 @@ export default function TraceabilityPage() {
 
       <section className="mt-10" aria-labelledby="downloads-heading">
         <h2 id="downloads-heading" className="font-serif text-2xl font-semibold">
-          Download the working files
+          See the working documents
         </h2>
+        <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
+          The traceability rows live inside the RAMSTONE STD; the change history lives
+          inside the SRS. Open the PDFs to see how both are structured.
+        </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <a
-            href="/templates/standards/rtm.md"
+            href="/reference/scc/ramstone-std.pdf"
             download
             className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
           >
@@ -214,18 +218,19 @@ export default function TraceabilityPage() {
               <FileText aria-hidden="true" className="size-5" />
             </span>
             <span className="flex-1">
-              <span className="block font-medium">Requirements Traceability Matrix</span>
+              <span className="block font-medium">Traceability in the STD</span>
               <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                The matrix, status vocabulary, coverage summary, and review record.
+                Executed test cases, results, and the requirement coverage matrix in the
+                122-page RAMSTONE STD.
               </span>
               <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download Markdown
+                Open the STD PDF
                 <Download aria-hidden="true" className="size-3" />
               </span>
             </span>
           </a>
           <a
-            href="/templates/standards/document-control-log.md"
+            href="/reference/scc/ramstone-srs.pdf"
             download
             className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
           >
@@ -233,12 +238,13 @@ export default function TraceabilityPage() {
               <CheckCircle2 aria-hidden="true" className="size-5" />
             </span>
             <span className="flex-1">
-              <span className="block font-medium">Document Control Log</span>
+              <span className="block font-medium">Document control in the SRS</span>
               <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                Version history, approvals, change requests, and review-gate records.
+                Signature page, change history, and version log in the 42-page RAMSTONE
+                SRS.
               </span>
               <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download Markdown
+                Open the SRS PDF
                 <Download aria-hidden="true" className="size-3" />
               </span>
             </span>

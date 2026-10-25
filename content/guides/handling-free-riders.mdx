@@ -1,11 +1,11 @@
 ---
 title: "Handling Free Riders"
-description: "What to do when a teammate stops contributing: the signed agreement, evidence, escalation, and what changes if someone is actually removed."
+description: "What to do when a teammate stops contributing: the signed agreement, attendance evidence, escalation, and what changes if someone is actually removed."
 pillar: team
 phase: build
 order: 2
-updated: "2026-10-24"
-tags: ["team", "conflict", "contribution", "escalation", "agreement"]
+updated: "2026-10-25"
+tags: ["team", "conflict", "contribution", "escalation", "agreement", "attendance"]
 featured: true
 draft: false
 ---
@@ -16,16 +16,18 @@ Handle it with evidence and a paper trail, not a group-chat trial.
 
 ## Sign a contribution agreement in week one
 
-Every team should have a signed development team agreement, stored in the repository next to the team charter. The charter says how the team works. The agreement says what happens when someone does not.
+Every team should have a signed Development Team Agreement (DTA), stored in the repository next to the team charter. The charter says how the team works. The DTA says what happens when someone does not.
 
 Keep it to one page and make it specific:
 
 - What each member commits to deliver each week, and by when.
-- How work is evidenced: commits, pull requests, documents, test results, interview notes, meeting records.
-- The expected response time and meeting attendance.
+- How work is evidenced: commits, pull requests, documents, test results, interview notes, meeting records, and the attendance log.
+- The expected response time and the meeting attendance rule.
+- Who records attendance, and where the log lives.
 - The rule for raising a problem before a deadline is missed, not after.
-- What counts as a breach: a missed commitment without notice, two consecutive weeks of no output, or a missed recovery deadline.
+- What counts as a breach: a missed commitment without notice, two consecutive weeks of no output, repeated absences from required meetings, or a missed recovery deadline.
 - The two remedies when the agreement is broken: **uphold it or remove the member**.
+- What happens to the removed member's role: who takes it over, whether one person will carry two roles, and when the team will review the load.
 
 <Callout type="note" title="The agreement is not the punishment">
 
@@ -35,15 +37,15 @@ A team agreement cannot override school policy, and the team cannot vote someone
 
 A clause that works:
 
-> If a member misses an agreed deliverable without notice, the team will hold a private check-in within 48 hours and issue a written recovery plan with a deadline. If the recovery deadline is missed, the team will bring the signed agreement and the evidence to the adviser and ask for one of two outcomes: uphold the agreement under a supervised plan, or remove the member under the program's policy.
+> If a member misses an agreed deliverable without notice, the team will hold a private check-in within 48 hours and issue a written recovery plan with a deadline. If the recovery deadline is missed, the team will bring the signed DTA and the evidence to the adviser and ask for one of two outcomes: uphold the agreement under a supervised plan, or remove the member under the program's policy. If removal is approved, the remaining members will update the ownership table and redistribute the removed member's role in writing; one member may carry two roles until the load is reviewed.
 
 That is the point of signing early. When the problem arrives, you are applying a rule the teammate already agreed to, not inventing one in a group chat.
 
-<TemplateCard
-  title="Team Contribution Agreement"
-  description="Weekly deliverables, evidence, breach definitions, and the uphold-or-remove process, ready to sign."
-  href="/templates/team/team-contribution-agreement.md"
-/>
+<Callout type="note" title="Downloadable set is PDF-only">
+
+Keep the one-page DTA described above in your repository. The download library holds the five RAMSTONE templates as PDFs; the RAMSTONE MOA template shows how a formal agreement is structured. See the [templates page](/templates).
+
+</Callout>
 
 ## Start with evidence, not vibes
 
@@ -52,7 +54,7 @@ Before the conversation, write down what actually happened:
 - Tasks assigned and when.
 - Deliverables missed and the impact on the team.
 - Messages where the teammate committed to something.
-- Meeting attendance and participation.
+- Attendance records for every client meeting, group meeting, and adviser check-in: who attended, who sent apologies, and what was decided.
 - Commits, pull requests, or drafts, if relevant.
 - What the team did to cover the gap.
 
@@ -64,6 +66,24 @@ Some teammates contribute through documentation, design, testing, user interview
 
 </Callout>
 
+## Keep one attendance log
+
+Attendance is evidence. Record it the same day, not from memory at the end of the term. One shared log should cover every meeting that affects the project:
+
+| Date | Meeting | Attended | Apologies | Decisions and action items |
+| --- | --- | --- | --- | --- |
+| [YYYY-MM-DD] | Client meeting | [Names] | [Names + reason] | [Decision — owner — due] |
+| [YYYY-MM-DD] | Group stand-up | [Names] | [Names + reason] | [Blocker — owner — due] |
+| [YYYY-MM-DD] | Adviser check-in | [Names] | [Names + reason] | [Advice or decision — owner — due] |
+
+- The PM or a rotating secretary owns the log and updates it within 24 hours.
+- Include client meetings, group meetings, adviser check-ins, and formal reviews.
+- Record who was absent and why, not just who showed up.
+- Keep the log with the DTA and the meeting notes, and link it from the task board.
+- Use it in the recovery plan and, if necessary, in the evidence pack for the adviser.
+
+A headcount is not the whole story, but a missing attendance record is an easy gap for a panel to find. If the team cannot say who met the client and when, the team cannot prove the requirements were validated.
+
 ## The first conversation
 
 Have it privately, with one or two team members, not the whole group. Use a simple structure:
@@ -73,7 +93,7 @@ Have it privately, with one or two team members, not the whole group. Use a simp
 3. **Question:** "What is going on? Is there something we can help with?"
 4. **Expectation:** "We need the endpoints by Friday. Can you commit to that?"
 5. **Support:** "If the problem is the schema, pair with someone for an hour."
-6. **Consequence:** "If it is not done by Friday, we will reassign it and apply the agreement with the adviser."
+6. **Consequence:** "If it is not done by Friday, we will reassign it and apply the DTA with the adviser."
 
 Listen. There may be a family emergency, a health issue, or a skill gap they are embarrassed to admit. The goal is to get the work moving, not to win the conversation.
 
@@ -84,8 +104,9 @@ After the conversation, send a short summary:
 - What was agreed.
 - The new deadline.
 - Who is helping.
+- Which meetings the member must attend and who will confirm attendance.
 - What happens if the deadline is missed.
-- When you will check in again.
+- When you will check in again, and where the attendance and decisions will be recorded.
 
 This protects everyone. The teammate knows exactly what is expected, and the team has a record if the pattern continues. This is what upholding the agreement looks like: the member stays, but the next deadline is supervised.
 
@@ -95,8 +116,8 @@ Give the teammate a fair chance, then escalate in order:
 
 1. **Team check-in.** Private conversation and written recovery plan.
 2. **Second check-in.** Review the commitment, document what happened, and reduce the scope if needed.
-3. **Adviser conversation.** Share the evidence and the recovery plan. Ask what the school's process is. Do not ask the adviser to referee personalities.
-4. **Formal decision: uphold or remove.** Ask the adviser or program to apply the agreement. Bring the signed agreement, the breach dates, the evidence, and the outcome of each check-in. Uphold means the member stays under a written, supervised plan with fixed check-ins. Remove means the member leaves the team and the program's policy decides credit, grading, and documentation.
+3. **Adviser conversation.** Share the evidence, the attendance log, and the recovery plan. Ask what the school's process is. Do not ask the adviser to referee personalities.
+4. **Formal decision: uphold or remove.** Ask the adviser or program to apply the DTA. Bring the signed agreement, the breach dates, the attendance log, the evidence, and the outcome of each check-in. Uphold means the member stays under a written, supervised plan with fixed check-ins. Remove means the member leaves the team and the program's policy decides credit, grading, and documentation. If removal is approved, the remaining members redistribute the role before the next meeting.
 
 Do not skip straight to step four, and do not stay at step one for a month. Escalation is not revenge; it is how you keep the project and the grade protected.
 
@@ -108,7 +129,7 @@ By the fourth step the choice is not "be nice or be harsh." It is two documented
 | --- | --- | --- |
 | What it means | The member stays under a written, supervised plan with a hard deadline. | The member leaves the team; the program applies its contribution policy. |
 | Who decides | The team proposes, the adviser monitors. | The adviser and program decide; the team supplies evidence, not a vote. |
-| What the team does | Reassign the critical path, shorten the check-in cycle, keep the plan visible on the board. | Run a handover, update ownership, re-baseline scope and timeline. |
+| What the team does | Reassign the critical path, shorten the check-in cycle, keep the plan visible on the board. | Run a handover, redistribute the role, update ownership, re-baseline scope and timeline. |
 | When it is right | There is a real cause and the member engages with the plan. | The breach continues after a written plan, or the member disengages completely. |
 | What it protects | The person, if there is still a path back. | The project and the remaining team. |
 
@@ -116,20 +137,43 @@ Neither option is revenge, and neither is charity. Pick the one the evidence sup
 
 ## If someone is actually removed
 
-Removal is rare, and it is an administrative decision, not a team vote. If it happens, the project still has to ship.
+Removal is rare, and it is an administrative decision under your signed Development Team Agreement (DTA), not a team vote. If it happens, the project still has to ship with one fewer person and the same deadline.
 
-**Get it in writing.** Send the adviser a short request: the signed agreement, the breach dates, the evidence, the recovery plan, and what happened at each check-in. Ask which program process applies. Do not announce anything to the class, the client, or the panel until the adviser confirms the decision.
+**Follow the DTA, not the group chat.** Send the adviser a short request that includes:
 
-**Hand over the work, not the blame.** Collect what they own in one handover session: branches, drafts, accounts, documentation, and client context. Ask them to walk through the unfinished parts. A tense hour saves a week of guessing.
+- the signed DTA and the section that was breached;
+- the breach dates and the evidence: missed deliverables, commits, task board history, and the attendance log;
+- the written recovery plan and the outcome of each check-in;
+- the effective removal date you are asking for.
+
+Ask which program process applies. Do not announce anything to the class, the client, or the panel until the adviser confirms the decision in writing.
+
+**Hand over the work, not the blame.** Collect what they own in one handover session: branches, drafts, accounts, documentation, and client context. Ask them to walk through the unfinished parts. Record the handover in the attendance and decision log. A tense hour saves a week of guessing.
+
+**Redistribute the roles the same day.** The remaining members update the ownership table before the next meeting; on a three-person team, the other two must cover every role. Do not leave a role vacant and do not assume someone will absorb it silently.
+
+- Decide who takes each area the removed member owned.
+- One member may temporarily carry two roles — for example, PM + developer, or developer + QA — depending on the phase and the remaining capacity.
+- Name a backup for every doubled role, and write down what is paused or cut.
+- Tell the adviser, and the client if the client-facing contact changed, who the new point of contact is.
+- Review the doubled load at the next weekly check-in. If it is not sustainable, cut scope rather than hiding the overload.
+
+| Role | Before removal | After removal |
+| --- | --- | --- |
+| Project manager | [Name] | [Name], with [Name] as backup |
+| Developer | [Name] | [Name] + [Name] covering [area] |
+| QA | [Name] | [Name] (doubled with [role]) |
+
+Adjust the table to your team. The point is that every role has a named owner and a backup, even if one person is wearing two hats.
 
 **Rebuild the paper trail.** Within a day or two:
 
 - Update the roles and ownership table; every area they owned needs an owner and a backup.
-- Update author lists, cover pages, and the document control log. Credit for work already delivered stays.
+- Update author lists, cover pages, the document control log, and the attendance log. Credit for work already delivered stays.
 - Revoke repository, deployment, and shared-drive access once the handover is done.
-- Re-baseline the timeline and cut scope to what the remaining team can finish. Tell the adviser the new plan.
+- Re-baseline the timeline and cut scope to what the remaining team can finish. Tell the adviser and the client the new plan.
 
-**Answer the panel with one factual sentence.** "X contributed through [date]; the team documented the gap and the program approved the change." Then talk about the work. The evidence log is there if they ask for detail; the defense is not the place to relitigate the conflict.
+**Answer the panel with one factual sentence.** "X contributed through [date]; the team documented the gap, followed the DTA, and the program confirmed the change." Then talk about the work. The evidence log is there if they ask for detail; the defense is not the place to relitigate the conflict.
 
 <Callout type="warning" title="Do not erase the contribution">
 
@@ -145,6 +189,8 @@ While the conversation is happening, keep the work moving:
 - Cut non-essential features rather than the demo path.
 - Tell your adviser early if the project is at risk.
 - Update the task board so the history is visible.
+- Log attendance at every meeting, including the handover and the first meeting after a removal.
+- Update the ownership table whenever a role moves.
 - Keep the teammate informed if they are still on the team.
 - Consider a reduced role that matches their actual capacity.
 
@@ -160,6 +206,9 @@ Ask for a smaller task, pair with someone, or renegotiate the deadline. The wors
 
 - Do not shame the teammate in a group chat.
 - Do not remove their name from documents without following the school's process.
+- Do not remove someone without following the DTA's breach process.
+- Do not leave a role vacant or let one person absorb two roles without writing it down.
+- Do not rely on memory for attendance; log it the same day.
 - Do not retaliate by withholding information.
 - Do not assume the worst without asking.
 - Do not threaten removal you have not asked the program to carry out.
@@ -168,7 +217,7 @@ Ask for a smaller task, pair with someone, or renegotiate the deadline. The wors
 
 <KeyTakeaway>
 
-Sign a contribution agreement before you need it. When it is broken, handle it with evidence, a private conversation, and a written recovery plan; if recovery fails, ask the program to uphold the agreement or remove the member, then rebuild the paper trail so the project can still ship.
+Sign a DTA before you need it, and log attendance at client meetings, group meetings, and adviser check-ins. When the agreement is broken, handle it with evidence, a private conversation, and a written recovery plan. If recovery fails, ask the program to uphold the agreement or remove the member, then redistribute the roles in writing so the project can still ship.
 
 </KeyTakeaway>
 

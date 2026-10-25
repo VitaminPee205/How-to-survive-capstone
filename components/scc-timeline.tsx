@@ -285,28 +285,30 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
                   </ul>
                 </div>
 
-                <div>
-                  <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Templates
-                  </h3>
-                  <ul className="mt-2 space-y-1.5">
-                    {milestone.templates.map((template) => (
-                      <li key={template.slug}>
-                        <a
-                          href={template.file}
-                          download
-                          className="hover:text-primary flex items-start justify-between gap-2 text-sm"
-                        >
-                          <span>{template.title}</span>
-                          <Download
-                            aria-hidden="true"
-                            className="text-muted-foreground mt-0.5 size-3.5 shrink-0"
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {milestone.templates.length > 0 && (
+                  <div>
+                    <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
+                      PDF documents
+                    </h3>
+                    <ul className="mt-2 space-y-1.5">
+                      {milestone.templates.map((template) => (
+                        <li key={template.slug}>
+                          <a
+                            href={template.file}
+                            download
+                            className="hover:text-primary flex items-start justify-between gap-2 text-sm"
+                          >
+                            <span>{template.title}</span>
+                            <Download
+                              aria-hidden="true"
+                              className="text-muted-foreground mt-0.5 size-3.5 shrink-0"
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </article>
           ))}

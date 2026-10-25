@@ -147,7 +147,7 @@ export default function SccEditionPage() {
             </h2>
             <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
               Filter the capstone milestones by term and document. Each milestone shows
-              deliverables, PM/developer/QA focus, guides, and templates.
+              deliverables, PM/developer/QA focus, guides, and the PDF set.
             </p>
             <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
               Filter the timeline
@@ -166,14 +166,14 @@ export default function SccEditionPage() {
               <ListChecks aria-hidden="true" className="size-5" />
             </span>
             <h2 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold">
-              SCC templates
+              Document set
             </h2>
             <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              Download the SCC SRS and SCC use-case templates, alongside the proposal,
-              SDD, STD, SPMP, RTM, and document control log.
+              Open the RAMSTONE PDF set: MOA, SRS, SDD, SPMP, and STD examples from an SCC
+              BSIT capstone.
             </p>
             <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              Browse templates
+              Browse the PDF set
               <ArrowRight
                 aria-hidden="true"
                 className="size-3.5 transition-transform group-hover:translate-x-0.5"
@@ -192,11 +192,11 @@ export default function SccEditionPage() {
               RAMSTONE templates
             </h2>
             <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              RAMSTONE templates: MOA (8p), SRS (42p), SDD (135p), SPMP (57p), and STD
-              (122p) in PDF format.
+              RAMSTONE document set: MOA (8p), SRS (42p), SDD (135p), SPMP (57p), and STD
+              (122p) as PDFs.
             </p>
             <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              View templates
+              View the PDF set
               <ArrowRight
                 aria-hidden="true"
                 className="size-3.5 transition-transform group-hover:translate-x-0.5"
@@ -283,7 +283,7 @@ export default function SccEditionPage() {
             <ol className="mt-5 space-y-3">
               {[
                 "Update sccTimelineTerms and each milestone's timing in content/scc.ts when the prospectus or capstone calendar changes.",
-                "Open the SCC SRS guide before writing the document and use the SCC SRS + use-case templates.",
+                "Open the SCC SRS guide before writing the document and use the RAMSTONE SRS PDF as the structural example.",
                 "Use the timeline filter to see the deliverables, PM/developer/QA focus, and guides for your current milestone.",
                 "Use the general build, git, testing, and defense guides for the parts that are not SCC-specific.",
               ].map((step, index) => (

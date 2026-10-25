@@ -49,8 +49,7 @@ export function AuthShell({
           aria-hidden="true"
           className="text-primary mt-0.5 size-3.5 shrink-0"
         />
-        Accounts handle sign-in only. Your school, saved guides, and quiz answers stay in
-        this browser.
+        Accounts save your profile and saved guides. Quiz answers stay in this browser.
       </p>
     </div>
   );
