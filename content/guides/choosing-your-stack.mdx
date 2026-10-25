@@ -1,38 +1,132 @@
 ---
 title: "Choosing Your Stack"
-description: "A decision framework for picking a capstone stack you can actually finish, test, deploy, and explain under pressure."
+description: "A deployment-first framework for choosing a capstone stack: match the client's device, plan where it will run, and weigh the real trade-offs before you commit."
 pillar: technical
 phase: build
 order: 1
-updated: "2026-10-22"
-tags: ["stack", "tools", "risk", "deployment"]
+updated: "2026-10-25"
+tags: ["stack", "tools", "risk", "deployment", "mobile", "hosting", "security"]
 featured: true
 draft: false
 ---
 
-The best capstone stack is not the most impressive one. It is the one your team can build, test, deploy, and explain before the deadline. Novelty is expensive when you are also writing documentation and preparing a defense.
+The best capstone stack is not the most impressive one. It is the one your team can build, test, deploy, and explain before the deadline — on the device and channel your client will actually use.
 
-Treat the stack as a risk decision, not an identity.
+If you are the developer, this is your call to propose and defend. Start with the client, not the framework. A stack that only works on your laptop is not a stack; it is a demo waiting to fail.
 
-## The four inputs
+<Callout type="reality" title="Deployment is part of the stack">
 
-### 1. Team skill
+The framework is only one decision. The app store, the host, the database plan, the domain, and the monthly bill are part of the same choice. Pick them together.
 
-What can your team already build without following a tutorial for every step? A stack you know at 70 percent is usually faster than a stack you know at 20 percent, even if the latter is more "modern."
+</Callout>
 
-If someone wants to learn a new tool, cap the experiment to one layer of the stack. Learning a new frontend framework, a new backend language, a new database, and a new deployment platform at the same time is not a capstone plan. It is a stress test.
+## Start with how the client will use it
 
-### 2. Deadline
+Ask two questions before comparing frameworks:
 
-How much time is left after proposal approval, documentation, testing, and rehearsal? That is your real build window. A stack with a long setup period, complex authentication, or unfamiliar deployment will eat it.
+1. **What device will the client and their users actually open?** A phone, a browser, a tablet at a counter, or a desktop in an office?
+2. **How will they install or reach it?** A web link, an installed app, a shared kiosk, or a store listing?
 
-### 3. Deployment constraints
+If the client mainly uses a phone, do not build a desktop-first web app and call it mobile-friendly. If they expect an app they can install, plan for an app. If a responsive web app or PWA can do the job, that is usually less work and easier to deploy.
 
-Where will the system run during the demo? Does the school provide a server? Is the defense room's internet reliable? Are you allowed to use cloud services, or does the data need to stay on campus? A stack that only works on your laptop is a demo risk.
+| Client reality | Sensible default | What deployment adds |
+| --- | --- | --- |
+| Mostly phones, simple forms and updates | Responsive web app or PWA | A domain, HTTPS, and a browser that works on their device |
+| Phones, app-store expectation | Flutter or React Native | Developer accounts, signing keys, review, and test tracks |
+| Desktop or browser-based work | Web app | Hosting, database, backups, and a staging URL |
+| Sensitive records, payments, roles | Laravel or another framework with built-in security primitives | Hardened configuration, HTTPS, backups, access control, and audit logs |
 
-### 4. Explainability
+The table is a starting point, not a rule. Choose the channel first, then the tools that fit it.
 
-Can every teammate explain the architecture at a high level? The panel will not ask you to recite syntax, but they will ask why you chose a database, how authentication works, and where the data lives. If only one person understands the stack, that is a single point of failure.
+## Each platform has its own deployment path
+
+The same feature is not "done" in the same way on every platform. Deployment changes what testable means.
+
+### Web apps
+
+A web app can be tested with a staging URL. During development and client previews, a tunnel such as **zrok** or **ngrok** is useful: it exposes your local server without deploying. It is not a production plan. The tunnel dies when your laptop sleeps, the URL may change, and it is only as reliable as your local machine.
+
+For the real deployment, use:
+
+- A domain you control.
+- HTTPS.
+- A host that runs your stack (Node, PHP, Python, and so on).
+- A database with backups.
+- A deploy path that does not involve copying files by hand.
+
+### Mobile apps
+
+An Android app has to reach the client's device. For a real pilot, that usually means:
+
+- A Google Play developer account.
+- A signed release build.
+- An internal testing or closed testing track so the client can install it without a public listing.
+- A physical-device test, not only an emulator.
+
+iOS adds App Store Connect, provisioning, TestFlight, and review. If the client does not need a store listing, a PWA or an internally distributed build may be enough. Do not promise an app-store release without checking the account fees, review time, and update process.
+
+### Desktop or on-premise
+
+If the school or client requires an on-campus server, the stack must run there. Check the operating system, database, network access, and who restarts the service when it fails.
+
+## Make the STD match the platform
+
+Your [Software Test Documentation](/standards/std) should describe the platform you actually ship:
+
+- **Web:** browser and screen-size matrix, staging URL, API tests, and a responsive check.
+- **Android:** emulator plus a physical device, install and upgrade tests, and a signed build tested through the Play Console track.
+- **iOS:** TestFlight or a signed build, supported OS versions, and store-review constraints.
+- **Desktop or on-premise:** supported OS versions, installer, permissions, and the server restart path.
+
+A test plan that only says "open localhost" does not prove the client can use the system.
+
+## Hosting: cheap, not free
+
+Free tiers are for prototypes and learning. A client-facing system needs a plan that still works next month.
+
+- **Free hosting can sleep, cap usage, or exclude commercial use.** That is fine for a class demo; it is not fine for a client who depends on the system.
+- **zrok and ngrok are demo tools, not hosting.** Use them to show progress, not to run the client's workflow.
+- **Budget for a cheap paid plan.** A few dollars a month is cheaper than a failed demo or a client who cannot log in.
+- **Pick the plan after you estimate the load.** Concurrent users, peak hours, storage, and bandwidth matter more than the headline price.
+- **Keep a fallback.** If the host fails during the defense, have a local build, screenshots, or a second deployment ready.
+
+The [Free APIs and Cheap Hosting](/guides/free-apis-and-cheap-hosting) guide lists current options and the catches. Read the limits before you build on a free tier.
+
+## Count the users, not the accounts
+
+Ask the client for a realistic number:
+
+- How many people will use the system at the same time?
+- When is the peak? Lunch rush, enrollment week, event check-in?
+- How many records, images, or documents will they store?
+- Who needs admin access, and who only reads?
+- What happens if the system is down for an hour?
+
+A small internal tool and a public ordering platform need different databases, hosting plans, and caching. Do not pay for 10,000 users if the client has 20. Do not pick a free tier if 200 people arrive at once.
+
+## Match the stack to the problem
+
+Every stack has advantages and costs. The right choice is the one the team can finish and explain.
+
+### Security-heavy systems
+
+If the system handles sensitive records, payments, permissions, or audit trails, **Laravel** is a sensible default. It ships with authentication, authorization gates and policies, validation, CSRF protection, hashed passwords, encryption, and an ORM that reduces raw SQL mistakes. The catch is that no framework makes you secure by default: configuration, dependency updates, access control, and code review still decide.
+
+### Ordering and commerce-style systems
+
+If the system is mostly an interactive ordering flow — menu, cart, checkout, order status — **React** is a strong fit for the interface. React is only the view layer, though. You still need an API, a database, payment integration, and a host that supports your rendering model. For a small team, a full-stack framework such as Next.js, or Laravel with Inertia or Blade, can reduce the number of moving parts. The deployment is usually the hard part, not the components.
+
+### CRUD-heavy and content-heavy systems
+
+For dashboards, records, approvals, and reports, a batteries-included framework such as Laravel, Django, or Rails can be faster than assembling a separate frontend and API. You get routing, auth, validation, an admin path, and conventions in one place.
+
+### Real-time features
+
+Chat, live queues, and notifications need long-lived connections. Check that your host supports WebSockets or a managed realtime service before you commit. Some serverless plans do not.
+
+### AI features
+
+Keep the AI call on the server, check the free-tier data terms, and design a fallback for rate limits. An AI feature that fails during the demo is worse than no AI feature.
 
 <Callout type="reality" title="Resume-driven development">
 
@@ -40,19 +134,31 @@ Can every teammate explain the architecture at a high level? The panel will not 
 
 </Callout>
 
+## The five inputs
+
+Before you commit, score every candidate stack against these:
+
+1. **Client channel.** Does the stack produce the web app or mobile app the client will actually use?
+2. **Team skill.** What can the team build without a tutorial for every step? A stack you know at 70 percent is faster than one you know at 20 percent.
+3. **Deadline.** How much time is left after documentation, testing, and rehearsal? That is your real build window.
+4. **Deployment and budget.** Can you host it, and can the team or client afford the monthly bill? Free is a prototype plan.
+5. **Explainability.** Can every teammate explain the architecture, the data flow, and the trade-offs? If only one person understands it, that is a single point of failure.
+
+If a stack fails two of the five, it is probably not the right stack for this capstone.
+
 ## A safe default for most teams
 
-For a typical web-based capstone, a boring, well-documented stack is usually the right call:
+For a typical web-based capstone, a boring, well-documented stack is usually right:
 
-- **Frontend:** React with a framework that handles routing and server rendering, or a simpler server-rendered framework if the team prefers it.
+- **Frontend:** React with a framework that handles routing and rendering, or a server-rendered framework the team knows.
 - **Styling:** Tailwind CSS or a component library the team already knows.
-- **Backend:** The framework's built-in server routes, or a small API in a language the team knows.
-- **Database:** PostgreSQL or MySQL. Relational data is easier to reason about and defend than a schemaless pile.
-- **Auth:** A managed provider or a well-documented library. Do not hand-roll password reset and session security unless that is the point of your project.
-- **Deployment:** A platform with preview environments and managed databases. If the school requires on-premise hosting, choose accordingly.
-- **Files:** Object storage for uploads. Do not store large files in the database unless you have a specific reason.
+- **Backend:** The framework's server routes, Laravel, or a small API in a language the team knows.
+- **Database:** PostgreSQL or MySQL. Relational data is easier to reason about and defend.
+- **Auth:** A managed provider or the framework's built-in auth. Do not hand-roll password reset and session security unless that is the point of your project.
+- **Deployment:** A cheap paid host with a real domain, HTTPS, and backups. Use tunnels only for previews.
+- **Files:** Object storage for uploads. Do not store large files in the database without a reason.
 
-This is not the only good stack. It is a low-risk default that leaves room for the parts of capstone that actually differentiate you: the problem, the design, and the evidence.
+If the client mainly uses a phone and does not need a store listing, start with a responsive PWA before committing to a native app. If they do need an app, choose Flutter or React Native and budget for the store process.
 
 ## Features that quietly eat a month
 
@@ -63,7 +169,7 @@ Some features are much more expensive than they look. Treat these as scope decis
 - **File uploads and previews:** storage, size limits, virus scanning, permissions.
 - **Complex role hierarchies:** every new role multiplies the permission matrix.
 - **Third-party integrations:** API keys, rate limits, sandbox access, and approval delays.
-- **Mobile apps:** app store review, device testing, and a second UI to document.
+- **Mobile apps:** store accounts, signing, review, device testing, and a second UI to document.
 - **Recommendation or AI features:** data quality, evaluation, cost, and explainability.
 
 If a feature is essential to the problem, plan for it explicitly. If it is a "nice to have," move it to Won't.
@@ -72,11 +178,12 @@ If a feature is essential to the problem, plan for it explicitly. If it is a "ni
 
 Write a one-page decision record and keep it in the repository:
 
-- **Context:** the problem, team skills, deadline, and constraints.
+- **Context:** the problem, client channel, team skills, deadline, and constraints.
 - **Options considered:** two or three realistic stacks.
-- **Decision:** what you chose.
+- **Decision:** what you chose, and where it will be deployed.
 - **Reasons:** why it fits the constraints.
-- **Trade-offs:** what you are giving up.
+- **Trade-offs:** what you are giving up, including hosting cost and maintenance.
+- **Load estimate:** concurrent users, peak hours, storage, and bandwidth.
 - **Revisit date:** when you will check whether the choice is still working.
 
 This document becomes a methodology section, a defense answer, and a record of mature decision-making. It also prevents the "why didn't you use X?" question from becoming an improvisation.
@@ -86,9 +193,12 @@ This document becomes a methodology section, a defense answer, and a record of m
 Ask these before you commit:
 
 - Can every teammate run the project locally from the README?
+- Can you install or open the system on the same device and channel the client will use?
+- Have you deployed to the real host, not just a tunnel?
 - Does authentication work for every role in the demo?
 - Can you deploy a new version without manual file copying?
 - Do you know where secrets live and who can read them?
+- Do you know the monthly bill after the free tier ends?
 - Is there a backup plan if the hosting platform fails during the defense?
 - Can you explain the data flow in under two minutes?
 
@@ -96,10 +206,10 @@ If any answer is no, fix the risk before adding features.
 
 <KeyTakeaway>
 
-Choose the stack that reduces risk, not the one that increases prestige. You will be graded on what works and what you can explain, not on how new the tools are.
+Choose the stack that reduces risk, not the one that increases prestige. Match the client's device, deploy it on a plan you can afford, and make sure you can explain every trade-off.
 
 </KeyTakeaway>
 
 ## Next step
 
-With the stack chosen, draw the system before building it. Read [Architecture 101 for Capstones](/guides/architecture-101-for-capstones).
+With the stack chosen, deploy the skeleton before you build features. Read [Deployment and Demo Environments](/guides/deployment-and-demo-environments). Then draw the system before building it. Read [Architecture 101 for Capstones](/guides/architecture-101-for-capstones).

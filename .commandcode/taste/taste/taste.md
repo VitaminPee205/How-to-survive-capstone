@@ -13,6 +13,12 @@
 - Advice content should ship with a concrete artifact and real consequences, not just prose: a guide about a team problem needs an accompanying downloadable, signable template (e.g. a one-page team contribution agreement) and should describe what actually happens when the rule is enforced, not only the ideal path. Confidence: 0.5
 - Strongly cost-driven when recommending tools/APIs: wants the cheapest option that is genuinely free and efficient, and usable for both non-commercial and commercial projects — "let them cut the costs" is the framing, so comparisons should spell out limits and what still costs money.
   Confidence: 0.6
+- Cost-driven does not mean free-only: he wants a guide that argues a *paid* AI plan (Google AI Plus/Pro) is worth it when it is framed as buying time — "better to have google plus or pro plan this will boost your work" — so price/limit comparisons should end in a decision rule (claim the free student offer first, subscribe only when a limit actually blocks you, one paid month for documentation/defense, cancel on a set date) rather than a blanket "stay on the free tier".
+  Confidence: 0.5
+- Wants pricing/facts in guides to be current and sourced rather than from memory: quote real USD and local (PHP) prices plus the official provider links, with a dated "prices and features change, check the checkout screen" caveat, and never claim official sanction — verify against the provider's own pages before publishing.
+  Confidence: 0.5
+- Treats "progress tracker" as a concrete, usable artifact rather than a mention: a guide recommending productivity tooling must ship an actual tracker (one row per deliverable with phase, owner, due date, evidence, status, next action), the rules that keep it honest (one owner, status is evidence, next action is a verb, due dates worked back from the defense date), one source of truth, and a short weekly ritual — plus the prompt/template needed to run it.
+  Confidence: 0.55
 - Prefers a Philippines-oriented, free-of-vendor-lock stack as the named defaults: Z.com PH for paid/secured hosting, Semaphore for SMS, Leaflet instead of Google Maps, Google AI Studio/Gemini for AI, Gmail API for email — cite these providers by name with official links rather than generic options.
   Confidence: 0.5
 - Wants visual structure on guide pages, not just prose: every guide should carry a flowchart/diagram of its steps, and he expects it to be generated automatically from the content (headings) so new guides get one for free — flows phrased as "how about we also show graphs like flowchart for each guides generate it". Confidence: 0.55
@@ -41,3 +47,13 @@
   Confidence: 0.55
 - Treats the tech stack as a deployment decision, not a taste decision: the stack must be chosen for whether it can actually be deployed and demoed (free-tier limits, cold starts, first deployment done early as a spike) rather than for the resume, and the choice plus its alternatives and trade-offs should be written down because the panel will ask why.
   Confidence: 0.5
+- Wants stack guidance anchored on the client's actual delivery channel: if the client mainly uses a phone/app, build an app (and plan the store deployment — "deploy it in google to make it usable and testable"), not a desktop web app with a "responsive" label; and expects the test documentation to change with the platform type (browser matrix for web, physical-device/install-upgrade tests for Android, TestFlight for iOS, installer/OS for desktop) because "each software you deploy will vary in STD".
+  Confidence: 0.55
+- Treats free hosting as too risky once a real client depends on the system: tunnels such as zrok/ngrok are preview tools only, and the real deployment should be on a cheap *paid* plan — "find some cheap not free, free is a bit risky since it's client based".
+  Confidence: 0.55
+- Wants expected load treated as an explicit input to the stack/hosting decision — how many users at once, peak hours, records/storage, what an hour of downtime means — rather than picking a framework or plan first and hoping it scales.
+  Confidence: 0.5
+- Prefers stack recommendations given as use-case trade-offs with the final call left to the team: security-heavy system → Laravel (built-in auth/authorization/validation), ordering/commerce → React for the UI with the deployment cost spelled out, always naming both advantages and disadvantages instead of prescribing a single stack ("its tech stack has its own advantages and disadvantages, it's up to them now").
+  Confidence: 0.5
+- Wants the homepage to promote the practical essentials by name, not only phases: a highlighted card for the free-APIs/cheap-hosting guide plus one card each for the project manager, developer, and quality assurance playbooks, in a dedicated section above the school-specific content.
+  Confidence: 0.45
