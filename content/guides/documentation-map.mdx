@@ -1,0 +1,132 @@
+---
+title: "The Documentation Map"
+description: "What goes in each chapter, how to build a traceability matrix, and how to write documentation that a panel can actually evaluate."
+pillar: docs
+phase: document
+order: 1
+updated: "2026-10-22"
+tags: ["documentation", "chapters", "evidence", "traceability"]
+featured: false
+draft: false
+---
+
+Documentation is not a formality you complete after the system works. It is the evidence that the system is real, the decisions were deliberate, and the team understands what it built.
+
+The panel reads your documentation before the defense. If they cannot follow the chain from problem to result, every answer you give has to work harder.
+
+## The map
+
+Most capstone documents use a five-chapter structure, sometimes with front matter and appendices. Confirm the exact format in your handbook, but the logic is usually the same:
+
+| Part | What it answers |
+| --- | --- |
+| Front matter | Title, team, adviser, abstract, table of contents |
+| Chapter 1: Problem | What problem, for whom, why it matters, objectives and scope |
+| Chapter 2: Review | What existing work or systems informed the solution |
+| Chapter 3: Methodology | How you designed and built the system |
+| Chapter 4: Results | What you implemented, how you tested it, what happened |
+| Chapter 5: Conclusion | What you learned, limitations, recommendations |
+| References | Sources you actually used |
+| Appendices | Schemas, API docs, test cases, setup instructions, user manual |
+
+Do not treat the chapter numbers as an outline you can fill in later. Treat them as a chain of evidence.
+
+## If your program uses SRS, SDD, STD, and SPMP
+
+Some capstone programs require a formal document set instead of, or alongside, the five-chapter report. Do not maintain two separate stories. Map each formal document to the chapters and evidence you already have.
+
+| Formal document | What it covers | Typical owner |
+| --- | --- | --- |
+| [SRS](/standards/srs) | Requirements, acceptance criteria, and scope | Project manager |
+| [SDD](/standards/sdd) | Architecture, components, interfaces, and data design | Developer |
+| [STD](/standards/std) | Test strategy, cases, results, and coverage | QA |
+| [SPMP](/standards/spmp) | WBS, schedule, risks, quality gates, and change control | Project manager |
+
+Use one ID chain across all four: `REQ-F-001` → `DES-003` → `TC-012` → `RES-012`. The [traceability matrix](/standards/traceability) explains how to keep it current. If your school provides its own templates, use those headings and treat this mapping as a cross-check.
+
+At SCC, use the [SCC IT edition](/scc/srs) for the BSIT SRS structure: cover page, signature page, change history, preface, use-case-driven Section 3.2, and appendices.
+
+## The traceability matrix
+
+This is the single most useful documentation artifact you can build. It connects every objective to a feature, a test, and a piece of evidence.
+
+| Objective | Feature | Test or evidence | Result |
+| --- | --- | --- | --- |
+| Record attendance in under two minutes | Event check-in screen | Timed task test with five users | Average 1:42 |
+| Prevent duplicate bookings | Unique slot constraint | Duplicate submission test | Rejected with clear error |
+| Let officers export a member summary | CSV export | Export test with 100 records | Correct totals, 3 seconds |
+
+When a panel asks "how do you know it works?", you point to a row. When a chapter feels vague, the matrix shows what is missing. Build it early and update it as the system changes.
+
+<Callout type="tip" title="Write the matrix before the chapters">
+
+The matrix exposes scope gaps while you can still fix them. It also gives each chapter a job, which is the fastest cure for blank-page paralysis.
+
+</Callout>
+
+## Write while you build
+
+The best documentation is collected, not remembered. Keep a lightweight evidence habit during the build phase:
+
+- **Decision log:** date, decision, alternatives, reason. One line per decision is enough.
+- **Meeting notes:** decisions and action items, not transcripts.
+- **Screenshots:** capture clean states after each core flow is finished.
+- **Test evidence:** expected result, actual result, screenshot or log.
+- **Scope log:** what changed, when, and why.
+- **User feedback:** quotes and observations from validation or testing.
+
+Fifteen minutes at the end of each week saves days in the final month.
+
+## Chapter ownership and review
+
+Assign an owner per chapter, but require a second reader. The owner drafts; the reader checks for missing evidence, unexplained jargon, and claims that do not match the system.
+
+A simple review loop:
+
+1. Owner writes the section against the traceability matrix.
+2. Reader marks anything they had to guess.
+3. Owner fixes or adds evidence.
+4. Adviser reviews the full draft, not fragments.
+5. Team does one consistency pass for terms, figures, and chapter cross-references.
+
+<Callout type="warning" title="Screenshots are not evidence by themselves">
+
+A screenshot shows a screen. Evidence shows a result: the test case, the input, the expected output, the actual output, and the date. Caption your screenshots so a reader knows what they are supposed to prove.
+
+</Callout>
+
+## Common documentation failures
+
+**The system description is a file tour.** The panel does not need a list of every component. They need the architecture, the data flow, and the reasons behind the important decisions.
+
+**Objectives do not appear again.** If Chapter 1 promises an outcome, Chapter 4 should show evidence for it. Otherwise the objective was decoration.
+
+**Testing is a screenshot dump.** A test section needs cases, inputs, expected results, actual results, and a note on what failed or was fixed.
+
+**Limitations appear only at the end.** Constraints should be acknowledged when they affect a design decision, then summarized in the conclusion.
+
+**Terminology drifts.** Pick one term for each concept and use it everywhere: "member," not member/student/user/client in alternating paragraphs.
+
+**Citations are decorative.** Cite the source you actually used to support a claim. A reference list nobody references is a red flag.
+
+## Formatting and academic integrity
+
+Follow the required template, font, spacing, and citation style. Check the school's policy on AI assistance and plagiarism. If you use an AI tool for drafting or code, disclose it according to policy, verify the output, and make sure you can explain every decision.
+
+Keep a source log while you write. It is much easier than reconstructing citations from browser history at 2 a.m.
+
+<TemplateCard
+  title="User Manual Outline"
+  description="A task-first structure for setup, core flows, troubleshooting, and limitations."
+  href="/templates/documentation/user-manual-outline.md"
+/>
+
+<KeyTakeaway>
+
+Documentation is a chain of evidence: problem, objective, design, implementation, test, result. If a reader can follow that chain without asking you, the document is doing its job.
+
+</KeyTakeaway>
+
+## Next step
+
+The documentation sets up the defense. Read [Demo Script and Defense Deck](/guides/demo-script-and-defense-deck).

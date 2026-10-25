@@ -1,0 +1,149 @@
+---
+title: "Team Charter and Roles"
+description: "How to split ownership, agree on communication rules, and write the team charter that prevents most capstone disputes."
+pillar: team
+phase: build
+order: 1
+updated: "2026-10-22"
+tags: ["team", "roles", "charter", "expectations"]
+featured: false
+draft: false
+---
+
+Most capstone team problems are not personality problems. They are unspoken-expectation problems. One person thinks "we'll figure it out," another thinks "I'll do it myself," and a third thinks the deadline is optional.
+
+A team charter makes the expectations explicit while everyone still likes each other.
+
+## Roles are ownership, not job titles
+
+Every team needs an owner for these areas, even if one person owns two:
+
+- **Scope and product:** keeps the feature list honest, runs the cut-line decisions.
+- **Engineering:** owns the repository, deployment, and technical quality.
+- **Documentation:** owns the chapter map, formatting, and evidence collection.
+- **Demo and QA:** owns the demo script, rehearsal, and the backup recording.
+- **Coordination:** runs meetings, tracks decisions, and follows up on blockers.
+
+Owner does not mean "does all the work." It means "makes sure this area does not fall through the cracks." Contributors help, but the owner is accountable for the outcome.
+
+<Callout type="tip" title="Rotate the demo role">
+
+The person who built the feature should not always be the person who demos it. Rotating the demo forces the team to understand each other's work and spreads the defense risk.
+
+</Callout>
+
+## If your program assigns PM, developer, and QA roles
+
+Some programs use formal role names that map to the ownership areas above. If yours does, give each role a primary owner and a backup, then read the playbook for the work that role is accountable for:
+
+- [Project manager playbook](/roles/project-manager) — scope, schedule, risk, change control, and document baselines.
+- [Developer playbook](/roles/developer) — design, implementation, code review, tests, and technical traceability.
+- [QA playbook](/roles/qa) — test strategy, cases, evidence, coverage, and exit criteria.
+
+On a three-person team, one person may hold two roles. Write down which hat they are wearing for each decision; that is what prevents a document or test from becoming nobody's job.
+
+## Write the working agreement
+
+A useful charter is short enough to read and specific enough to settle a disagreement. Cover these areas:
+
+### Communication
+
+- Primary channel for daily messages.
+- Where decisions are recorded.
+- Expected response time during the week.
+- What counts as an emergency.
+- Meeting cadence and who runs it.
+
+### Work
+
+- How tasks are assigned and tracked.
+- What "done" means for a task.
+- How many hours or deliverables are expected each week. Prefer deliverables over hours; hours are hard to verify and easy to argue about.
+- How to ask for help before a deadline is missed.
+
+### Decisions
+
+- Default rule: discuss, then the owner decides if there is no consensus.
+- Which decisions need the whole team.
+- How to escalate a deadlock.
+- How scope changes are approved.
+
+### Accountability
+
+- What happens when someone misses a commitment.
+- The escalation path if the pattern continues.
+- How contribution will be evidenced.
+
+Write it together, put it in the repository, and revisit it once at midterm. A charter nobody agreed to is just a document.
+
+## Use an owner / contributor table
+
+| Area | Owner | Contributors | Backup |
+| --- | --- | --- | --- |
+| Scope and proposal |  |  |  |
+| Frontend |  |  |  |
+| Backend and database |  |  |  |
+| Deployment |  |  |  |
+| Documentation |  |  |  |
+| Demo and QA |  |  |  |
+
+The backup column matters. If the owner gets sick or disappears, someone must be able to keep the area moving.
+
+## Decide how you will disagree
+
+Disagreement is healthy. Deadlock is not. Pick a rule before you need it:
+
+- The owner decides after hearing the team.
+- The team votes, and the coordination owner breaks ties.
+- A timeboxed discussion ends with a decision and a review date.
+- The adviser is consulted for scope or academic decisions, not for interpersonal ones.
+
+Record the decision and the reason. Future-you will need it for the documentation and the defense.
+
+## Run meetings that produce decisions
+
+A 25-minute weekly meeting is enough if it has a shape:
+
+1. **Wins and progress:** what shipped since last time.
+2. **Blockers:** what is stuck and who owns the unblock.
+3. **Decisions:** what needs a call today.
+4. **Next week:** three priorities, with owners.
+5. **Parking lot:** anything that does not need a decision now.
+
+End with action items that have an owner and a date. A meeting without action items is a conversation, not a meeting.
+
+<Callout type="warning" title="Do not rely on memory">
+
+If a decision only exists in someone's head, it will be relitigated. Put it in the meeting notes, the scope log, or the decision record. This is not bureaucracy; it is how teams stay aligned while everyone is tired.
+
+</Callout>
+
+## The charter conversation
+
+Use these prompts in the first team meeting:
+
+- What does a fair contribution look like in a normal week?
+- What time of day can you reliably respond?
+- What is the first thing you will do if you fall behind?
+- What should a teammate do if they think you are behind?
+- Which decisions should never be made alone?
+- What would make you want to leave this team, and what could we do about it?
+- What is one thing you are worried about for this project?
+
+The last two questions surface problems before they become crises.
+
+<TemplateCard
+  title="Team Charter Template"
+  description="Roles, communication rules, decision-making, meeting cadence, and the escalation path."
+  href="/templates/team/team-charter.md"
+/>
+
+<KeyTakeaway>
+
+A team charter is not paperwork. It is the difference between a team that resolves conflict with a conversation and a team that discovers the problem two weeks before the defense.
+
+</KeyTakeaway>
+
+## Next step
+
+Even with a charter, contribution problems happen. Read [Handling Free Riders](/guides/handling-free-riders) before you need it.

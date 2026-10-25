@@ -1,0 +1,130 @@
+---
+title: "Writing a Proposal That Gets Approved"
+description: "The anatomy of a capstone proposal, how to write objectives a panel can evaluate, and the mistakes that get drafts sent back."
+pillar: process
+phase: plan
+order: 4
+updated: "2026-10-22"
+tags: ["proposal", "objectives", "scope", "methodology"]
+featured: false
+draft: false
+---
+
+A proposal is not an essay about why your idea is exciting. It is a decision document. The panel is asking: is this problem real, is this scope achievable, and will this team know when they are done?
+
+Write it so a reader who has never met you can answer those three questions without guessing.
+
+## The anatomy of a proposal
+
+Formats vary by school, but most proposals need the same core sections:
+
+1. **Title and team information** — working title, members, adviser, program, term.
+2. **Problem statement** — who is affected, what happens, why it matters.
+3. **Objectives** — what the system will do, stated in measurable terms.
+4. **Scope and limitations** — what is included, excluded, and constrained.
+5. **Methodology** — how you will build and evaluate the system.
+6. **Expected outcomes** — what a successful project looks like.
+7. **Timeline** — milestones from approval to defense.
+8. **References** — sources for the problem, domain, and technical choices.
+
+Use the required heading names and formatting from your handbook. A strong proposal in the wrong template still looks careless.
+
+<Callout type="tip" title="Proposal vs. SRS and SPMP">
+
+The proposal is your decision document. If your program requires formal standards, the [SRS](/standards/srs) turns the approved objectives into testable requirements, and the [SPMP](/standards/spmp) turns the timeline into a managed baseline. Write the proposal so those documents can inherit from it instead of starting over.
+
+</Callout>
+
+## Objectives that can be evaluated
+
+Weak objectives are activities: "to build a system," "to use React," "to create a dashboard." Strong objectives describe an observable outcome.
+
+| Weak objective | Stronger objective |
+| --- | --- |
+| To build an attendance system | To let organization officers record attendance for an event in under two minutes and export a per-member summary |
+| To create a booking app | To let students view available consultation slots and reserve one without messaging the adviser |
+| To develop an AI assistant | To answer the five most common clinic scheduling questions with a source-linked response and an escalation path |
+
+A good objective has three properties:
+
+- **Observable:** someone can see whether it happened.
+- **Scoped:** it does not quietly require five other features.
+- **Traceable:** you can point to a test, screenshot, or metric later.
+
+If you cannot imagine the evidence slide for an objective, rewrite it.
+
+## Scope and limitations without hand-waving
+
+The scope section defines the boundary. The limitations section explains the constraints you could not remove.
+
+**Scope example:** "The system covers event attendance for one student organization. It supports officer and member roles. It does not cover payments, venue booking, or integration with the university's official records system."
+
+**Limitations example:** "Testing is limited to the project team and two partner organizations. The system will not be evaluated at university-wide scale. The attendance data used in the demo is synthetic because real records are private."
+
+Notice the difference between a limitation and an excuse. "We ran out of time" is not a limitation. "The evaluation is limited to five users because the partner organization could only recruit that many during the term" is.
+
+<Callout type="warning" title="Do not promise the moon">
+
+Every feature you put in the proposal becomes something the panel can ask about during the defense. If it is not in your Must list, it does not belong in the objectives.
+
+</Callout>
+
+## Methodology that matches your project
+
+The methodology section explains how you will work, not just what tools you will use. A simple structure works:
+
+- **Approach:** iterative development with weekly milestones, or a design-science cycle, or another model your program recognizes.
+- **Requirements:** interviews, observation, document review.
+- **Design:** wireframes, data model, architecture diagram.
+- **Implementation:** stack, environments, version control, testing strategy.
+- **Evaluation:** how you will know the system works — task completion, time on task, error rate, user feedback, test results.
+- **Ethics and privacy:** what data you collect, how you store it, and what you will not collect.
+
+Name the tools, but explain the decisions behind them. "We chose a relational database because the data has clear relationships and we need transaction integrity" is stronger than "we used MySQL because it is popular."
+
+## Timeline that survives contact with reality
+
+Work backwards from the defense date and include the work people forget:
+
+- Proposal approval
+- Environment setup and core schema
+- Core flows working
+- Staging deployment
+- Documentation draft
+- Full test pass
+- Demo rehearsal
+- Submission and defense
+
+Leave buffer between "feature complete" and "documentation due." If your plan has no buffer, it is not a plan; it is a wish.
+
+## Common reasons proposals get sent back
+
+- The problem is a technology in search of a user.
+- Objectives are activities, not outcomes.
+- Scope is a feature wish list with no exclusions.
+- Limitations are missing or sound like excuses.
+- The methodology does not explain how the system will be evaluated.
+- The timeline ignores documentation and defense preparation.
+- The references are decorative rather than used.
+
+<Callout type="tip" title="Ask for a red-pen review">
+
+Give the draft to a classmate and ask them to mark every sentence where they had to guess what you meant. Fix those sentences before your adviser sees them. It saves a review cycle.
+
+</Callout>
+
+<TemplateCard
+  title="Capstone Proposal Template"
+  description="A fill-in structure for the problem, objectives, scope, limitations, methodology, and outcomes."
+  href="/templates/planning/capstone-proposal.md"
+/>
+
+<KeyTakeaway>
+
+A proposal is approved when the problem is specific, the scope is credible, and the team can explain how success will be measured. Write for the decision, not for length.
+
+</KeyTakeaway>
+
+## Next step
+
+Once the proposal is approved, set up the work. Read [Team Charter and Roles](/guides/team-charter-and-roles) before the first build sprint.

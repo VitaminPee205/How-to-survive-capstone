@@ -1,0 +1,130 @@
+---
+title: "Deployment and Demo Environments"
+description: "Dev, staging, and production without surprises: environment variables, seed data, demo accounts, and a backup plan that actually works."
+pillar: technical
+phase: build
+order: 4
+updated: "2026-10-22"
+tags: ["deployment", "demo", "staging", "environment"]
+featured: false
+draft: false
+---
+
+A capstone system is not finished when it works on your laptop. It is finished when it runs in the environment where you will demo it, with data you control, and a fallback for the moment something breaks.
+
+## Three environments, three jobs
+
+- **Local development:** where you build and debug. It can be messy.
+- **Staging:** a deployed copy that mirrors production closely enough to catch integration, configuration, and data problems. This is where you rehearse.
+- **Production:** the version you show the panel. It should be stable, seeded, and frozen.
+
+If you only have local and production, you are rehearsing in the one place you cannot afford to fail.
+
+<Callout type="tip" title="Deploy early, deploy often">
+
+Deploy the first skeleton in week one. The first deployment is always the hardest; doing it early turns a scary unknown into a routine step.
+
+</Callout>
+
+## Environment variables and secrets
+
+Keep configuration out of the code:
+
+- Store local values in `.env.local`, which is gitignored.
+- Commit `.env.example` with variable names and safe placeholders.
+- Set real values in the hosting platform's environment settings.
+- Use different credentials for staging and production.
+- Rotate any key that appears in a screenshot, log, or repository.
+- Document who can access the production environment.
+
+If the app fails after deployment but works locally, the first suspect is an environment variable that is missing or different.
+
+## The deployment checklist
+
+Before you call an environment "demo-ready":
+
+- The build passes from a clean checkout.
+- Database migrations run without manual editing.
+- Seed data loads reliably.
+- Every role in the demo can sign in.
+- The core flow works from the first screen to the final confirmation.
+- Emails or external services use a test mode or a real, monitored account.
+- Error pages do not expose stack traces or secrets.
+- The app works at the screen size and browser you will use.
+- At least two teammates can deploy a fix.
+
+## Seed data is part of the product
+
+A demo with empty tables is not a demo. Prepare data that tells the story:
+
+- One primary user with a realistic name and role.
+- A second role to show permissions or approval.
+- Enough records to make lists and reports look real.
+- One edge case that shows the system handling something non-trivial.
+- A reset script or admin action so you can restore the demo between run-throughs.
+
+Do not use real student data. Use synthetic names, addresses, and records. If you must demonstrate with anonymized data, document how it was anonymized and who approved it.
+
+## The demo machine problem
+
+The defense room is not your desk. Test the actual setup if you can:
+
+- Does the projector or display change your layout?
+- Is the internet reliable, restricted, or unavailable?
+- Are your accounts already signed in, or will you need a code sent to a phone?
+- Does the browser have extensions or profiles that interfere?
+- Is there a power outlet and the right adapter?
+- Can you reach the staging URL from the room's network?
+
+If you cannot test the room, test a similar setup: a different machine, a different network, a smaller screen.
+
+<Callout type="reality" title="The demo will break once">
+
+Something will go wrong: a slow API, an expired session, a typo in the seed data. The goal is not to prevent every failure. The goal is to have a rehearsed response that does not look like panic.
+
+</Callout>
+
+## The backup demo
+
+Record a complete walkthrough before the final week:
+
+- Use the same script and data as the live demo.
+- Show the full core flow, not a highlight reel.
+- Keep the file local and on a second device.
+- Test that it plays without the internet.
+- Narrate what the viewer is seeing so the recording can replace a live demo.
+
+If the live demo fails, switch to the recording, say what happened in one sentence, and continue with the story. Panels respect a team that has a fallback.
+
+## Freeze before the defense
+
+Treat the last few days like a release:
+
+- No schema changes after the freeze date.
+- Only tested fixes, never new features.
+- Re-run the full demo after every merge.
+- Tag the known-good commit.
+- Export or back up the database.
+- Confirm the staging URL is the one you will use.
+
+## After the demo
+
+If the system will be handed over, clean up before turnover:
+
+- Remove test accounts or rotate their passwords.
+- Revoke temporary API keys and tokens.
+- Document the production environment and access owners.
+- Leave the seed data in a known state.
+- Write down known limitations and next steps.
+
+<KeyTakeaway>
+
+Demo readiness is an environment problem, not a coding problem. Deploy early, seed real-looking data, test the room, and bring a backup that works without the internet.
+
+</KeyTakeaway>
+
+## Next step
+
+A deployed system still needs a team that communicates. Read [Team Charter and Roles](/guides/team-charter-and-roles).
+
+If you have not picked a host yet, start with [Free APIs and Cheap Hosting](/guides/free-apis-and-cheap-hosting) before you create accounts.

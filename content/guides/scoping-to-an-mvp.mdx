@@ -1,0 +1,106 @@
+---
+title: "Scoping to an MVP"
+description: "How to define a capstone MVP, write a cut line, and protect the demo when the deadline gets close."
+pillar: process
+phase: plan
+order: 3
+updated: "2026-10-22"
+tags: ["scope", "mvp", "features", "deadline"]
+featured: false
+draft: false
+---
+
+Every capstone team starts with a feature list. Most teams finish with a smaller one. The difference between a calm finish and a frantic one is whether you decide what to cut early, or let the deadline decide for you.
+
+An MVP is not a low-quality version of the final product. It is the smallest version that proves the core value end to end. For capstone, it is also the version you can demo, test, and document without heroics.
+
+## Why capstone scope fails
+
+Scope rarely explodes in one dramatic moment. It leaks:
+
+- "While we're in there, let's also add..."
+- "The panel might ask for..."
+- "A real app would have..."
+- "It's just one more table."
+
+Each addition feels small. Together they consume the testing, documentation, and rehearsal time that actually protects your grade.
+
+<Callout type="reality" title="The real cost of a feature">
+
+A feature is not just the screen. It is the database change, the validation, the error state, the test, the screenshot, the documentation paragraph, and the demo step. A "one-day feature" can quietly cost three days of finishing work.
+
+</Callout>
+
+## The must / should / could / won't method
+
+Write the feature list in four columns, and be honest about which column each item belongs in.
+
+| Bucket | Meaning | Rule |
+| --- | --- | --- |
+| **Must** | The demo fails without it | Build these first; protect them in the schedule |
+| **Should** | Important but not essential to the core proof | Build only after every Must is working |
+| **Could** | Nice extras | Build only if there is slack after testing and documentation |
+| **Won't** | Explicitly out of scope this term | Write it down so you can say no without debating |
+
+The **won't** list is the most important column. It turns "we'll see" into a decision. When someone proposes a new feature, the conversation becomes: "Is this a Must, and what Must are we removing to pay for it?"
+
+## Define the demo path first
+
+Start with the five-minute demo you want to give, then work backwards. The demo path is usually one core journey:
+
+1. A user signs in.
+2. They see the data they need.
+3. They complete the main action.
+4. The system records it.
+5. Another role or view shows the result.
+
+If a feature does not appear anywhere in that story, it is probably not a Must. If a step requires manually editing the database, the demo is not finished yet.
+
+<Callout type="tip" title="The demo test">
+
+Before you build a feature, ask: "Which minute of the demo does this change?" If nobody can answer, move it to Should or Won't.
+
+</Callout>
+
+## Freeze the list and version it
+
+Put the scope in a shared document with a date. Call it version 1.0. Then follow a simple change rule:
+
+- Any new Must requires a written reason and a named feature that is moving out.
+- Any change is recorded in a scope log with the date and decision.
+- The team reviews the log once a week.
+
+This gives you evidence for the documentation and a defensible answer when the panel asks why a feature was deferred. "We removed X to protect testing and the core flow" is a much better answer than "we ran out of time."
+
+## Cut features, not quality
+
+When you are behind, the instinct is to cut testing, documentation, or rehearsal. Those are the parts that earn points. Cut features instead.
+
+Protect these no matter what:
+
+- The core user journey works end to end.
+- Authentication and permissions work for the roles in the demo.
+- Input validation and error states exist for the main form.
+- Seed data makes the system look real.
+- The demo can run without the internet if necessary.
+- The documentation can trace objectives to evidence.
+
+Everything else is negotiable.
+
+## Write the scope statement
+
+Use this structure in your proposal and your documentation:
+
+> The system covers **[core workflow]** for **[primary user group]** in **[context]**. It includes **[must-have capabilities]**. It does not cover **[explicit exclusions]**. The project is limited by **[time, data access, hardware, policy, or skill constraints]**.
+
+That paragraph is not bureaucracy. It is a promise about what you will be judged on. Make it narrow enough that you can keep it.
+
+<KeyTakeaway>
+
+A capstone MVP is the smallest system that proves the core value end to end — and still leaves time to document and defend it. Protect the finish, not the feature count.
+
+</KeyTakeaway>
+
+## Next step
+
+With a scoped MVP, write the document that gets it approved. Read [Writing a Proposal That Gets Approved](/guides/writing-a-proposal-that-gets-approved).

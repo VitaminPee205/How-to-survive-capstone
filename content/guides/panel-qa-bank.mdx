@@ -1,0 +1,142 @@
+---
+title: "Panel Q&A Bank"
+description: "Thirty questions panels actually ask, an answer framework for each category, and how to handle the question you cannot answer."
+pillar: docs
+phase: defend
+order: 3
+updated: "2026-10-22"
+tags: ["defense", "q&a", "panel", "rehearsal"]
+featured: false
+draft: false
+---
+
+Panels are not trying to trap you. They are testing whether you understand your own project, whether the documentation is trustworthy, and whether you can reason about limits.
+
+The worst answer is not "I don't know." It is a confident answer that falls apart under one follow-up.
+
+## The answer framework
+
+Use a four-part structure for almost every question:
+
+1. **Answer:** give the direct answer in one sentence.
+2. **Evidence:** point to the design decision, test, or result that supports it.
+3. **Limitation:** name the boundary or trade-off honestly.
+4. **Next step:** say what you would do with more time or data.
+
+Example: "We used server-side role checks because the client can be modified. The permission matrix is in Chapter 3, and the role tests are in Appendix B. We did not test a malicious client, so that is a limitation. With more time, we would add automated authorization tests."
+
+That answer is short, traceable, and honest. It also gives the panel three places to go next if they want to dig.
+
+<Callout type="tip" title="Answer the question they asked">
+
+Do not start with three minutes of background. Answer first, then add context if the panel asks for it. Long preambles sound like you are avoiding the question.
+
+</Callout>
+
+## Thirty questions to prepare
+
+Do not memorize scripts. Prepare the evidence and the shape of the answer.
+
+### Problem and scope
+
+1. **What problem does this solve, and for whom?** Name one primary user group and the cost of the current workaround.
+2. **Why is this problem worth a capstone?** Connect it to a real workflow, not a technology trend.
+3. **What is explicitly out of scope?** Point to the won't list and explain why each exclusion was chosen.
+4. **How did you validate the problem?** Interviews, observation, existing alternatives, exact quotes.
+5. **If you had another semester, what would you add first?** Choose the highest-value deferred item, not the flashiest one.
+
+### Technical and architecture
+
+6. **Walk us through the architecture.** Use the four boxes and one request path.
+7. **Why did you choose this stack?** Skill, deadline, deployment, explainability, and trade-offs.
+8. **Where does the business logic live?** Server-side; explain why the client is not trusted.
+9. **How is the database structured?** Entities, relationships, keys, and one important constraint.
+10. **What happens when two users act at the same time?** Transactions, unique constraints, or a documented limitation.
+11. **How does authentication and authorization work?** Identity, session, role checks, and where they are enforced.
+12. **What is the most fragile part of the system?** Name it honestly and explain the mitigation.
+
+### Data, security, and ethics
+
+13. **What data do you collect, and why?** Minimum necessary; explain storage and access.
+14. **How do you protect user data?** Hashing, encryption in transit, access control, secrets management.
+15. **Who can see or change a record?** Point to the permission matrix.
+16. **How did you handle consent or privacy?** Policy, anonymization, or synthetic data.
+17. **What would happen if an API key leaked?** Rotation, least privilege, and monitoring.
+
+### Process and team
+
+18. **How did you split the work?** Owners and contributors, not a list of names.
+19. **What was your biggest process problem?** A real problem and the change you made.
+20. **How did you manage scope changes?** The scope log and the cut line.
+21. **How did you ensure quality?** Review rules, tests, staging, and demo rehearsals.
+22. **What did you personally build?** Be specific; point to commits, chapters, or demo sections.
+
+### Documentation and evaluation
+
+23. **How do you know the system works?** Traceability matrix: objective, feature, test, result.
+24. **What did you test, and what did you not test?** Name the gap before the panel does.
+25. **How did you evaluate usability?** Task completion, time on task, errors, feedback.
+26. **Which chapter was hardest to write, and why?** Shows reflection and awareness of evidence gaps.
+
+### Demo and operations
+
+27. **What happens if the demo environment fails?** Backup recording and the switch plan.
+28. **How would you deploy a fix after turnover?** Documented process and access owners.
+29. **What are the known limitations?** Three honest limits, with impact.
+30. **What would you do differently?** One decision, why, and what you learned.
+
+## When you do not know
+
+Say this:
+
+> "We did not test that. What we do know is [related evidence]. If we were to verify it, we would [specific method]."
+
+Then stop. Do not fill the silence with speculation. A panel can work with a boundary. It cannot work with a bluff.
+
+<Callout type="warning" title="Never blame a teammate in the defense">
+
+"I don't know, that was their part" makes the whole team look unprepared. Say "That was outside the scope we tested; here is what we can tell you," then move to the evidence.
+
+</Callout>
+
+## Red flags in answers
+
+- "It works on my machine."
+- "We didn't have time to test that."
+- "The user can't do that" without a server-side check.
+- "We used AI to write the whole chapter" without disclosure or verification.
+- "That's a trade secret" or "the panel wouldn't understand."
+- A different answer to the same question from two teammates.
+
+## Standards-specific follow-ups
+
+If your program uses SRS, SDD, STD, and SPMP, expect the panel to test the links between them. Prepare these in addition to the thirty questions:
+
+- "Show me requirement 12 and the test evidence that verifies it."
+- "Where is the design element for this requirement, and why did you choose it?"
+- "What are your entry and exit criteria, and who approved the exit?"
+- "Which requirement has no test coverage, and why is that acceptable?"
+- "Show me how a scope change updated the plan, the design, and the tests."
+
+The [standards track](/standards) and [traceability guide](/standards/traceability) explain the evidence chain. If a question exposes a missing link, say so and describe how you would close it; do not invent a document that does not exist.
+
+## Mock defense protocol
+
+Run one session with two or three peers who have read the documentation. Give them the question bank and permission to interrupt. Rules:
+
+- 45 minutes total: 15-minute presentation, 25 minutes of questions, 5 minutes of feedback.
+- Every answer must name a piece of evidence or a limitation.
+- The note-taker records every question the team struggled with.
+- Afterward, rank the gaps and assign one owner per fix.
+
+The goal is not to feel good. It is to find the questions that make the team go quiet.
+
+<KeyTakeaway>
+
+Panels reward direct answers backed by evidence and honest limits. Prepare the evidence, not a script, and practice saying "we did not test that" without panicking.
+
+</KeyTakeaway>
+
+## Final step
+
+You now have the full loop: plan, build, document, defend. Go back to the [roadmap](/roadmap), pick the phase you are in, and do the next thing on your list.

@@ -1,0 +1,116 @@
+---
+title: "Git and GitHub for Teams"
+description: "A small-team git workflow that prevents lost work, protects the demo, and creates evidence of who contributed what."
+pillar: technical
+phase: build
+order: 3
+updated: "2026-10-22"
+tags: ["git", "github", "collaboration", "workflow"]
+featured: false
+draft: false
+---
+
+Git is not just version control. On a capstone team, it is the shared memory of who changed what, when, and why. It is also the evidence you need when contribution becomes a problem.
+
+You do not need a complicated workflow. You need one everybody follows.
+
+## Set up the repository properly
+
+Do this in the first week:
+
+- Create one shared repository under an account the team controls.
+- Add every member and the adviser if they want visibility.
+- Protect the main branch: no direct pushes, at least one review before merge.
+- Add a README with setup steps that actually work from a clean machine.
+- Add a `.gitignore` for dependencies, build output, and local environment files.
+- Add a `.env.example` with variable names but no real secrets.
+- Create a task board and connect it to issues if your team will use it.
+- Tag the first working version so you have a known-good checkpoint.
+
+<Callout type="warning" title="Never commit secrets">
+
+API keys, database passwords, and service tokens do not belong in git history. If one leaks, rotate it immediately. Deleting the file in a later commit does not remove it from history.
+
+</Callout>
+
+## Use a simple branching model
+
+Keep it boring:
+
+- `main` is always deployable.
+- Every change starts on a feature branch: `feature/booking-flow`, `fix/login-redirect`, `docs/api-section`.
+- Open a pull request when the branch is ready for review.
+- Merge only after review and a passing build.
+- Delete the branch after merge.
+
+Small pull requests get reviewed. Giant pull requests get rubber-stamped or ignored. Aim for one concern per pull request.
+
+## Write commits that explain the change
+
+A useful commit message answers what changed and why:
+
+```text
+fix: prevent duplicate bookings for the same slot
+
+Adds a unique constraint on (slot_id, member_id) and returns a clear
+error when the client retries after a timeout.
+```
+
+Avoid messages like `update`, `fix`, `final`, or `final final`. They tell future-you nothing and make the contribution history harder to use.
+
+## The pull request checklist
+
+Put this in the repository template so nobody has to remember it:
+
+- What does this change do?
+- How was it tested?
+- Does it change the database schema?
+- Does it add or change an environment variable?
+- Are screenshots attached for UI changes?
+- Does the README need an update?
+- Is the branch up to date with main?
+
+The reviewer should look for correctness, security, and whether the change belongs in the MVP. "It works on my machine" is not a review.
+
+## Resolve conflicts without panic
+
+Conflicts are normal. They are not a sign that the team is failing.
+
+1. **Stop and read the conflict.** Understand what each side was trying to do.
+2. **Talk to the other author.** A two-minute conversation beats an hour of guessing.
+3. **Keep both intentions if possible.** A conflict is often two valid changes in the same place.
+4. **Resolve, run the app, and test the affected flow.**
+5. **Commit the resolution with a message explaining the decision.**
+
+If a branch has drifted far from main, merge main into it early and often instead of saving one giant integration for the end.
+
+## Protect the demo
+
+The week before the defense is not the time to reorganize the repository. Freeze risky changes and create a release checkpoint.
+
+- Tag the exact commit you will demo: `git tag demo-v1`.
+- Merge only fixes that are tested on staging.
+- Keep a branch or tag for the last known-good version.
+- Do not rewrite history on shared branches.
+- Make sure every teammate can check out the demo tag and run it.
+
+## Git as evidence
+
+Commit history is not a performance review, but it is useful documentation:
+
+- It shows when features were built and by whom.
+- It shows whether a teammate contributed over time, not just at the end.
+- It supports the "what did you personally do?" question during the defense.
+- It gives you a timeline for the documentation and scope log.
+
+Use it to tell the truth about the project, not to ambush anyone. If contribution is a problem, read [Handling Free Riders](/guides/handling-free-riders) before you escalate.
+
+<KeyTakeaway>
+
+A small team does not need a complicated git strategy. It needs a protected main branch, small pull requests, honest commit messages, and a tagged demo build.
+
+</KeyTakeaway>
+
+## Next step
+
+Once the code is moving, make sure it can run somewhere other than your laptop. Read [Deployment and Demo Environments](/guides/deployment-and-demo-environments).

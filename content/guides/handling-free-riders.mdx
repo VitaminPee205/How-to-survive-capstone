@@ -1,0 +1,177 @@
+---
+title: "Handling Free Riders"
+description: "What to do when a teammate stops contributing: the signed agreement, evidence, escalation, and what changes if someone is actually removed."
+pillar: team
+phase: build
+order: 2
+updated: "2026-10-24"
+tags: ["team", "conflict", "contribution", "escalation", "agreement"]
+featured: true
+draft: false
+---
+
+A teammate has missed two weeks of work. The group chat is full of excuses, the task board is stale, and the deadline is not moving. You are angry, and you are also worried about your grade.
+
+Handle it with evidence and a paper trail, not a group-chat trial.
+
+## Sign a contribution agreement in week one
+
+Every team should have a signed development team agreement, stored in the repository next to the team charter. The charter says how the team works. The agreement says what happens when someone does not.
+
+Keep it to one page and make it specific:
+
+- What each member commits to deliver each week, and by when.
+- How work is evidenced: commits, pull requests, documents, test results, interview notes, meeting records.
+- The expected response time and meeting attendance.
+- The rule for raising a problem before a deadline is missed, not after.
+- What counts as a breach: a missed commitment without notice, two consecutive weeks of no output, or a missed recovery deadline.
+- The two remedies when the agreement is broken: **uphold it or remove the member**.
+
+<Callout type="note" title="The agreement is not the punishment">
+
+A team agreement cannot override school policy, and the team cannot vote someone out on its own. What the agreement does is remove the surprise: everyone signed the same rules, a breach is measured against a written standard, and the adviser has something concrete to act on.
+
+</Callout>
+
+A clause that works:
+
+> If a member misses an agreed deliverable without notice, the team will hold a private check-in within 48 hours and issue a written recovery plan with a deadline. If the recovery deadline is missed, the team will bring the signed agreement and the evidence to the adviser and ask for one of two outcomes: uphold the agreement under a supervised plan, or remove the member under the program's policy.
+
+That is the point of signing early. When the problem arrives, you are applying a rule the teammate already agreed to, not inventing one in a group chat.
+
+<TemplateCard
+  title="Team Contribution Agreement"
+  description="Weekly deliverables, evidence, breach definitions, and the uphold-or-remove process, ready to sign."
+  href="/templates/team/team-contribution-agreement.md"
+/>
+
+## Start with evidence, not vibes
+
+Before the conversation, write down what actually happened:
+
+- Tasks assigned and when.
+- Deliverables missed and the impact on the team.
+- Messages where the teammate committed to something.
+- Meeting attendance and participation.
+- Commits, pull requests, or drafts, if relevant.
+- What the team did to cover the gap.
+
+A first conversation is not grounds for removal. It is a way to keep the conversation factual. "You're not doing anything" invites a fight. "You committed to the login flow on the 3rd, it is still not in main, and QA cannot start" invites a response.
+
+<Callout type="note" title="Contribution is not only commits">
+
+Some teammates contribute through documentation, design, testing, user interviews, or coordination. Do not confuse a quiet contributor with a free rider. Look at the work, not the visibility.
+
+</Callout>
+
+## The first conversation
+
+Have it privately, with one or two team members, not the whole group. Use a simple structure:
+
+1. **Observation:** "We noticed the API work has not moved since the 12th."
+2. **Impact:** "The frontend cannot connect, so our demo path is blocked."
+3. **Question:** "What is going on? Is there something we can help with?"
+4. **Expectation:** "We need the endpoints by Friday. Can you commit to that?"
+5. **Support:** "If the problem is the schema, pair with someone for an hour."
+6. **Consequence:** "If it is not done by Friday, we will reassign it and apply the agreement with the adviser."
+
+Listen. There may be a family emergency, a health issue, or a skill gap they are embarrassed to admit. The goal is to get the work moving, not to win the conversation.
+
+## Put the recovery plan in writing
+
+After the conversation, send a short summary:
+
+- What was agreed.
+- The new deadline.
+- Who is helping.
+- What happens if the deadline is missed.
+- When you will check in again.
+
+This protects everyone. The teammate knows exactly what is expected, and the team has a record if the pattern continues. This is what upholding the agreement looks like: the member stays, but the next deadline is supervised.
+
+## The escalation ladder
+
+Give the teammate a fair chance, then escalate in order:
+
+1. **Team check-in.** Private conversation and written recovery plan.
+2. **Second check-in.** Review the commitment, document what happened, and reduce the scope if needed.
+3. **Adviser conversation.** Share the evidence and the recovery plan. Ask what the school's process is. Do not ask the adviser to referee personalities.
+4. **Formal decision: uphold or remove.** Ask the adviser or program to apply the agreement. Bring the signed agreement, the breach dates, the evidence, and the outcome of each check-in. Uphold means the member stays under a written, supervised plan with fixed check-ins. Remove means the member leaves the team and the program's policy decides credit, grading, and documentation.
+
+Do not skip straight to step four, and do not stay at step one for a month. Escalation is not revenge; it is how you keep the project and the grade protected.
+
+## Uphold or remove
+
+By the fourth step the choice is not "be nice or be harsh." It is two documented options:
+
+| | Uphold the agreement | Remove the member |
+| --- | --- | --- |
+| What it means | The member stays under a written, supervised plan with a hard deadline. | The member leaves the team; the program applies its contribution policy. |
+| Who decides | The team proposes, the adviser monitors. | The adviser and program decide; the team supplies evidence, not a vote. |
+| What the team does | Reassign the critical path, shorten the check-in cycle, keep the plan visible on the board. | Run a handover, update ownership, re-baseline scope and timeline. |
+| When it is right | There is a real cause and the member engages with the plan. | The breach continues after a written plan, or the member disengages completely. |
+| What it protects | The person, if there is still a path back. | The project and the remaining team. |
+
+Neither option is revenge, and neither is charity. Pick the one the evidence supports and write down why.
+
+## If someone is actually removed
+
+Removal is rare, and it is an administrative decision, not a team vote. If it happens, the project still has to ship.
+
+**Get it in writing.** Send the adviser a short request: the signed agreement, the breach dates, the evidence, the recovery plan, and what happened at each check-in. Ask which program process applies. Do not announce anything to the class, the client, or the panel until the adviser confirms the decision.
+
+**Hand over the work, not the blame.** Collect what they own in one handover session: branches, drafts, accounts, documentation, and client context. Ask them to walk through the unfinished parts. A tense hour saves a week of guessing.
+
+**Rebuild the paper trail.** Within a day or two:
+
+- Update the roles and ownership table; every area they owned needs an owner and a backup.
+- Update author lists, cover pages, and the document control log. Credit for work already delivered stays.
+- Revoke repository, deployment, and shared-drive access once the handover is done.
+- Re-baseline the timeline and cut scope to what the remaining team can finish. Tell the adviser the new plan.
+
+**Answer the panel with one factual sentence.** "X contributed through [date]; the team documented the gap and the program approved the change." Then talk about the work. The evidence log is there if they ask for detail; the defense is not the place to relitigate the conflict.
+
+<Callout type="warning" title="Do not erase the contribution">
+
+Deleting commits, stripping a name from a document, or rewriting their sections to make a point creates two problems: a grade appeal and a documented history of retaliation. Remove access, not evidence. If you rewrite their work, document the reassignment and tell the teammate what changed. Follow the program's policy on authorship and grading before you change any credits.
+
+</Callout>
+
+## Protect the project
+
+While the conversation is happening, keep the work moving:
+
+- Reassign the critical path to someone who can finish it.
+- Cut non-essential features rather than the demo path.
+- Tell your adviser early if the project is at risk.
+- Update the task board so the history is visible.
+- Keep the teammate informed if they are still on the team.
+- Consider a reduced role that matches their actual capacity.
+
+A smaller project that finishes is better than a complete feature list that does not.
+
+## If you are the one struggling
+
+Say something early. "I am behind on the API and I do not know how to fix the authentication flow" is a problem the team can solve. Silence turns it into a crisis.
+
+Ask for a smaller task, pair with someone, or renegotiate the deadline. The worst outcome is not asking for help; it is letting the team discover the gap during integration week.
+
+## What not to do
+
+- Do not shame the teammate in a group chat.
+- Do not remove their name from documents without following the school's process.
+- Do not retaliate by withholding information.
+- Do not assume the worst without asking.
+- Do not threaten removal you have not asked the program to carry out.
+- Do not keep their credentials after the handover.
+- Do not wait until the defense to raise a contribution problem.
+
+<KeyTakeaway>
+
+Sign a contribution agreement before you need it. When it is broken, handle it with evidence, a private conversation, and a written recovery plan; if recovery fails, ask the program to uphold the agreement or remove the member, then rebuild the paper trail so the project can still ship.
+
+</KeyTakeaway>
+
+## Next step
+
+Your adviser can help with process, not just technical questions. Read [Adviser Communication](/guides/adviser-communication).

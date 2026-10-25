@@ -1,0 +1,131 @@
+---
+title: "Demo Script and Defense Deck"
+description: "A five-minute demo structure, a rubric-friendly deck outline, and a rehearsal protocol that exposes problems before the panel does."
+pillar: docs
+phase: defend
+order: 2
+updated: "2026-10-22"
+tags: ["demo", "defense", "slides", "rehearsal"]
+featured: true
+draft: false
+---
+
+The defense is not a tour of every feature. It is a story about a problem, a solution, and the evidence that the solution works. The demo is the proof; the deck is the argument around it.
+
+If you improvise the story on defense day, the panel will remember the confusion.
+
+## The five-minute demo
+
+Write the demo as a script, with timestamps and a narrator. A reliable structure:
+
+| Time | What happens | What it proves |
+| --- | --- | --- |
+| 0:00–0:30 | State the problem and the primary user | You know why the system exists |
+| 0:30–1:00 | Sign in as the main role | Authentication and role access work |
+| 1:00–2:30 | Complete the core flow end to end | The main value proposition works |
+| 2:30–3:30 | Show the second role or approval step | Permissions and workflow are real |
+| 3:30–4:15 | Show a result, report, or audit trail | The system produces evidence, not just screens |
+| 4:15–5:00 | State one limitation and the next step | You understand what is not finished |
+
+Every step should have a saved account and seeded data. Do not type long values live. Do not depend on a third-party service you cannot control.
+
+<Callout type="reality" title="The demo is not the place for discovery">
+
+If you have not run the exact flow with the exact data before, it is not a demo. It is an experiment with an audience.
+
+</Callout>
+
+## A rubric-friendly deck
+
+Twelve slides is usually enough. Map each slide to a rubric criterion:
+
+1. **Title and team** — project name, roles, adviser, date.
+2. **Problem** — who, what, why, and the cost of the current workaround.
+3. **Objectives** — three to five measurable outcomes.
+4. **Scope and limitations** — what is included, excluded, and constrained.
+5. **Users and roles** — who uses the system and what they can do.
+6. **Architecture** — one diagram with labeled data flows.
+7. **Data model** — the core entities and relationships.
+8. **Implementation highlights** — two or three decisions worth defending.
+9. **Testing and evidence** — the traceability matrix or a summary of results.
+10. **Demo** — the live path and the fallback.
+11. **Limitations and lessons** — honest gaps and what you would do next.
+12. **Conclusion and recommendations** — the answer to "so what?"
+
+Do not paste paragraphs onto slides. One idea per slide, readable from the back of the room.
+
+## Build the story before the slides
+
+Write the narration first, then design slides that support it. A useful exercise: explain the project in four sentences without slides.
+
+- The problem is...
+- We built...
+- The evidence shows...
+- The main limitation is...
+
+If those four sentences are weak, no amount of slide design will fix the defense.
+
+## Speaker notes and timing
+
+Every slide gets notes with three parts:
+
+- **Say:** the point in one sentence.
+- **Show:** what the audience should look at.
+- **Transition:** the sentence that leads to the next slide.
+
+Assign speakers by section, not by slide count. The person who built the authentication should explain security, but everyone should be able to answer basic questions about the whole system.
+
+Time the full run. If you are over, cut content, not pauses. Panels notice when a team rushes the evidence to keep a slide.
+
+## The rehearsal protocol
+
+Run three different rehearsals:
+
+1. **Solo run:** each speaker practices their section with a timer.
+2. **Full team run:** the demo and deck together, with the actual data and environment.
+3. **Hostile run:** a peer interrupts with panel-style questions. Practice answering without derailing the demo.
+
+Record one run and watch it. You will notice filler words, unreadable slides, and steps where the narrator talks over the screen.
+
+<Callout type="tip" title="Rehearse the failure path">
+
+Practice switching to the backup recording. Say "The live environment is not responding, so here is the recorded walkthrough" and continue. The calmness is part of the demonstration.
+
+</Callout>
+
+## When the demo breaks
+
+Have a plan for the four common failures:
+
+- **The app will not load:** switch to the backup recording and keep the narration.
+- **A record is missing:** use the seeded fallback account or reset script.
+- **An integration is down:** show the cached result or the recorded step, and explain the dependency.
+- **The projector cuts out:** continue verbally and ask for a moment to reconnect; do not restart the whole presentation.
+
+Never debug live for more than a few seconds. The panel wants the story, not a debugging session.
+
+## Day-of checklist
+
+- Laptop charged, charger packed, backup laptop or recording available.
+- Demo accounts signed in or credentials ready without needing a phone code.
+- Seed data verified the morning of the defense.
+- Deck exported to PDF as a backup.
+- Printed documentation and one-page fact sheet.
+- Timer visible to the speakers.
+- Water, and a plan for who answers which category of question.
+
+<TemplateCard
+  title="Defense Deck Outline"
+  description="A twelve-slide structure tied to the rubric, with timing and a demo fallback slide."
+  href="/templates/defense/defense-deck-outline.md"
+/>
+
+<KeyTakeaway>
+
+The defense is a rehearsed story with evidence, not a feature tour. Script the demo, map the deck to the rubric, and practice the failure path before the panel sees it.
+
+</KeyTakeaway>
+
+## Next step
+
+Prepare for the questions. Read the [Panel Q&A Bank](/guides/panel-qa-bank).

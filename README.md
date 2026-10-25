@@ -1,36 +1,269 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Capstone Survival Guide
 
-## Getting Started
+A practical, student-written field guide for capstone students, with an SCC IT edition: plan the work, build the smallest thing that proves the point, document the evidence, and walk into the defense prepared.
 
-First, run the development server:
+The site is an interactive guide hub with:
+
+- 16 MDX guides across four pillars: Process, Technical, Team, and Docs & Defense
+- A first-visit school picker (school + place) that personalizes the header and the SCC edition
+- Email/password accounts with Supabase Auth (`/register`, `/login`, `/account`)
+- A standards track for SRS, SDD, STD, SPMP, and requirements traceability
+- A free-tier and cheap-hosting guide covering Z.com, Leaflet, Semaphore, Gmail API, Gemini, and Google Cloud
+- An SCC IT edition built around the College of Computing Studies BSIT SRS structure, with a filterable academic-year timeline
+- Role playbooks for the project manager, developer, and QA
+- A phase roadmap (Plan → Build → Document → Defend)
+- A 10-question readiness quiz with recommended reading
+- Downloadable templates, including the formal document set and SCC SRS/use-case templates
+- Full-text fuzzy search (`Ctrl/Cmd + K`)
+- Bookmarks, dark mode, and print-friendly guides
+
+> **Unofficial student resource.** Not affiliated with or endorsed by SCC. Always follow your official capstone handbook and your adviser's instructions. The content is intentionally generic where school policy varies; verify school-specific details before relying on them.
+
+## Stack
+
+| Layer         | Choice                                          |
+| ------------- | ----------------------------------------------- |
+| Framework     | Next.js 16 (App Router, Cache Components)       |
+| Language      | TypeScript (strict)                             |
+| Styling       | Tailwind CSS v4 + CSS variables                 |
+| Content       | MDX files + `next-mdx-remote/rsc`               |
+| Validation    | Zod frontmatter schema                          |
+| Search        | Fuse.js + cmdk                                  |
+| UI primitives | Radix UI + Lucide icons                         |
+| Auth          | Supabase Auth (email/password)                  |
+| Local data    | `localStorage` for school and bookmarks         |
+| Fonts         | Self-hosted Inter and Newsreader via Fontsource |
+| Tests         | Vitest + Testing Library, Playwright + axe-core |
+| Deployment    | Vercel                                          |
+
+Supabase Auth handles email/password accounts. Bookmarks, the selected school, and quiz answers stay in the browser until cross-device sync is added.
+
+## Standards track
+
+For programs that require a formal document set, the site adds a standards layer:
+
+- `/standards` — overview, document map, review gates, and role ownership
+- `/standards/srs`, `/standards/sdd`, `/standards/std`, `/standards/spmp` — required sections, responsibilities, entry/exit criteria, and panel questions
+- `/standards/traceability` — the requirement → design → test → result chain
+- `/roles/project-manager`, `/roles/developer`, `/roles/qa` — phase focus, weekly rhythm, and handoffs
+
+The templates are educational structures aligned with common ISO/IEC/IEEE practice: 29148 (SRS), 1016 and 42010 (SDD), 29119-3 (STD), and IEEE 1058 / ISO/IEC/IEEE 16326 (SPMP). They are **not** official templates. If your school provides a required format, use that and treat these as cross-checks.
+
+## SCC IT edition
+
+The site also includes a dedicated SCC edition for the **BSIT** capstone, modeled on the SRS structure used by the Saint Columban College College of Computing Studies:
+
+- `/scc` — SCC edition landing page
+- `/scc/srs` — the SCC IT SRS structure: cover page, signature page, change history, preface, Introduction, Overall Description, use-case-driven Specific Requirements, and Appendices
+- `/scc/timeline` — the capstone timeline filter; filter by academic year/term and document to see deliverables, PM/developer/QA focus, guides, and templates
+- `/templates/scc/scc-srs.md` and `/templates/scc/scc-use-case.md` — downloadable SCC templates
+
+The academic calendar labels are editable defaults in `content/scc.ts`: `sccTimelineTerms` defines the academic year, year level, and semester for each capstone term, and each milestone has a `timing` label (Early, Mid, Finals). The defaults start in 3rd year, 2nd semester and continue to 4th year, 1st semester. Update those values when the prospectus changes and keep the term and milestone IDs stable.
+
+> This edition is **BSIT-specific**. CS has a different capstone style and is not covered here. Confirm the current format with your adviser and panel before submitting anything.
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env.local
+# Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `NEXT_PUBLIC_SITE_URL` to the public URL of the deployment. It is used for canonical metadata, the sitemap, and Open Graph URLs. The fallback is `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase auth
 
-## Learn More
+Accounts use Supabase Auth with email and password.
 
-To learn more about Next.js, take a look at the following resources:
+1. In Supabase, open **Project Settings → API** and copy the Project URL and the publishable/anon public key into `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. In **Authentication → URL Configuration**, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback` as a redirect URL. Add the production URL and its `/auth/callback` when you deploy.
+3. Keep the **Email** provider enabled. If email confirmation is on, the register screen asks the user to check their inbox. For faster local testing, turn off **Confirm email** under Authentication → Sign In / Providers, or confirm from the inbox.
+4. Restart the dev server after changing environment values.
 
-## Deploy on Vercel
+Routes: `/register`, `/login`, `/account`, and `/auth/callback`. If the Supabase variables are missing, the auth pages show a setup notice instead of crashing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script                 | What it does                                                   |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                   |
+| `npm run build`        | Production build (also validates every MDX file)               |
+| `npm run start`        | Serve the production build                                     |
+| `npm run lint`         | ESLint across the project                                      |
+| `npm run typecheck`    | `tsc --noEmit`                                                 |
+| `npm test`             | Unit tests (markdown and content integrity)                    |
+| `npm run test:watch`   | Unit tests in watch mode                                       |
+| `npm run test:e2e`     | Playwright smoke, accessibility, dark-mode, and overflow tests |
+| `npm run format`       | Prettier (Tailwind class sorting included)                     |
+| `npm run format:check` | Verify formatting without writing                              |
+
+Playwright requires a browser once per machine:
+
+```bash
+npx playwright install chromium
+```
+
+## Adding a guide
+
+Create `content/guides/<slug>.mdx`. The filename becomes the URL: `/guides/<slug>`.
+
+```mdx
+---
+title: "A Clear, Specific Title"
+description: "One or two sentences that tell the reader what they will learn."
+pillar: process # process | technical | team | docs
+phase: plan # plan | build | document | defend
+order: 5
+updated: "2026-10-22"
+tags: ["scope", "planning"]
+featured: false
+draft: false
+---
+
+Intro paragraph. Do not add an H1; the page renders the title for you.
+
+## A section heading
+
+Body copy with **bold**, lists, tables, and links.
+
+<Callout type="tip">Keep callouts short and actionable.</Callout>
+
+<KeyTakeaway>One sentence the reader should remember.</KeyTakeaway>
+```
+
+### Content rules
+
+- **Use `##` and `###` only.** They become the table of contents and the anchor targets. An H1 would be rendered twice.
+- **Frontmatter is validated at build time.** Missing fields, a bad date, or a duplicate `order` within a pillar fails `npm run build` with the offending file.
+- **Internal links are tested.** `/guides/<slug>` links must point to a real guide.
+- **Keep descriptions under 180 characters.** They are used in cards and metadata.
+- **Date every guide.** Update `updated` when the advice changes.
+- **No official forms or confidential school material.** Link to the handbook instead.
+- **Check school-specific claims.** The site should say "check your handbook" where policy varies.
+
+### Available MDX components
+
+| Component                                                                      | Purpose                       |
+| ------------------------------------------------------------------------------ | ----------------------------- |
+| `<Callout type="note\|tip\|warning\|reality" title="...">`                     | Pull-out advice or a warning  |
+| `<KeyTakeaway>...</KeyTakeaway>`                                               | One-sentence summary          |
+| `<TemplateCard title="" description="" href="/templates/<category>/<file>" />` | Download card                 |
+| `<Figure caption="...">...</Figure>`                                           | Wrapped figure with a caption |
+
+## Content and data files
+
+```
+content/
+├─ guides/*.mdx        # Long-form guides
+├─ standards.ts        # SRS, SDD, STD, SPMP sections, gates, and responsibilities
+├─ scc.ts              # SCC SRS skeleton, academic terms, and editable timeline
+├─ schools.ts          # Known schools for the first-visit picker
+├─ roles.ts            # PM, developer, and QA playbooks
+├─ quiz.ts             # Quiz questions, answers, and guide recommendations
+├─ faq.ts              # FAQ entries
+├─ glossary.ts         # Glossary terms
+├─ phases.ts           # Phase metadata and "you are here" signals
+├─ pillars.ts          # Pillar metadata
+└─ templates.ts        # Download metadata
+```
+
+Template files live in `public/templates/<category>/` and are served statically at `/templates/<category>/<file>`.
+
+## Architecture notes
+
+- `lib/content.ts` reads and validates MDX at build time. Synchronous filesystem reads are deterministic and become part of the static shell under Cache Components.
+- `lib/markdown.ts` extracts the table of contents and estimates reading time.
+- `components/mdx/mdx-content.tsx` renders MDX with `remark-gfm`, `rehype-slug`, and heading anchors.
+- `hooks/use-local-storage.ts` uses `useSyncExternalStore` so saved settings and bookmarks survive hydration without a mismatch and sync across tabs.
+- The first-visit school picker is a client dialog backed by `hooks/use-school.ts`. Schools live in `content/schools.ts`; the header, mobile menu, home badge, and SCC edition warning read the same selection.
+- Search is client-side over a small index generated at build time. The index includes guides, standards documents, role playbooks, and the SCC edition. There is no search backend.
+- Standards and role pages are data-driven from `content/standards.ts` and `content/roles.ts`, so adding a document or role does not require a new page component.
+- The SCC timeline is data-driven from `content/scc.ts`; `sccTimelineTerms` supplies the academic-year and semester labels, and the filter is a client component over serializable milestone data passed from the server page.
+- Dynamic detail routes (`/guides/[slug]`, `/standards/[slug]`, `/roles/[slug]`) await `params` inside a `<Suspense>` child, so navigation shows a skeleton immediately instead of blocking on URL data.
+- Auth uses Supabase Auth. `lib/supabase/client.ts` is the browser singleton, `lib/supabase/server.ts` reads cookies, and `proxy.ts` refreshes the session and redirects `/account` when signed out.
+- The header auth state is client-side (`hooks/use-auth-user.ts`) so content pages stay static. The account page reads the user inside `<Suspense>` to satisfy Cache Components.
+- The header search, auth state, and quiz are the main client interactions.
+
+### MDX security
+
+`next-mdx-remote` is configured with `blockJS: true` because the guides only use JSX components with literal props. **Only render trusted, repository-authored MDX.** Do not ever feed user-submitted or remote MDX into `MdxContent`; it can execute JavaScript. If a future feature accepts student submissions, store them as plain text/structured data, not MDX, and moderate them.
+
+## Privacy
+
+Supabase Auth handles account emails and session cookies. The selected school and bookmarks stay in `localStorage` under `csg:school:v1`, `csg:school-prompt:v1`, and `csg:bookmarks:v1`; the quiz keeps answers in component state. There is no analytics by default. Clearing site data removes local preferences; deleting your account removes the Supabase auth record.
+
+## Testing
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
+
+- Unit tests cover heading extraction, reading time, frontmatter validity, internal links, template file existence, quiz answer ranges, standards-document completeness, role standards links, and SCC SRS/timeline completeness.
+- Playwright covers every core route, the first-visit school picker, keyboard search (including standards and SCC results), the SCC timeline filter, saved guides, the quiz, mobile navigation, dark mode, self-hosted fonts, horizontal overflow at 360/390/768/1024/1440, and axe accessibility scans (WCAG A/AA).
+- CI runs the same sequence on every push and pull request: `.github/workflows/ci.yml`.
+
+## Deployment
+
+1. Push the repository to GitHub.
+2. Import it into Vercel.
+3. Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. Add the production URL and its `/auth/callback` to Supabase **Authentication → URL Configuration**.
+5. Deploy. `npm run build` is the only build command required.
+
+The sitemap and robots routes are generated from `NEXT_PUBLIC_SITE_URL`. Preview deployments will use whatever environment value you configure for that environment.
+
+## Project structure
+
+```
+app/                 Routes, layout, metadata, sitemap, robots, OG image
+  account/           Signed-in account page
+  auth/              Supabase auth callback route
+  login/             Log in
+  register/          Create account
+  standards/         Standards overview, SRS/SDD/STD/SPMP detail, traceability
+  roles/             Role overview and PM/developer/QA playbooks
+  scc/               SCC IT edition, SCC SRS guide, and timeline filter
+components/          UI, guide cards, search, auth, quiz, MDX components
+content/             Guides, standards, roles, and structured content
+hooks/               Local storage, auth, and bookmark hooks
+lib/                 Content loading, markdown helpers, schemas
+lib/supabase/        Supabase browser/server clients and env config
+proxy.ts             Supabase session refresh and /account protection
+docs/                Reference documents and source material
+public/templates/    Downloadable Markdown templates, grouped by category
+tests/               Vitest unit tests and Playwright end-to-end tests
+```
+
+## Roadmap (v1.1, after launch)
+
+- Supabase profiles table and cross-device bookmark sync
+- "Was this guide useful?" feedback stored in Supabase
+- More guides: proposal examples, database design, testing evidence, adviser meeting scripts
+- Worked examples for each standards document and a sample traceability matrix
+- A separate CS capstone track once the CS template and rubric are available
+- Term-based content review process
+- Optional student tip submissions with moderation (structured data, never MDX)
+
+## Author and updates
+
+Created and maintained by **Rendonn Clyde M. Pidor** — [cpidor72@gmail.com](mailto:cpidor72@gmail.com).
+
+The project is open for collaboration, corrections, and updates. If capstone requirements, templates, or the academic calendar change, email to have the guide updated.
+
+## License
+
+Content and code are for educational use. Do not present this site as official SCC material.

@@ -1,0 +1,223 @@
+---
+title: "Free APIs and Cheap Hosting"
+description: "A practical list of free tiers and low-cost services for capstone development: hosting, maps, SMS, email, AI, databases, and Google Cloud."
+pillar: technical
+phase: build
+order: 5
+updated: "2026-10-25"
+tags: ["free", "apis", "hosting", "deployment", "cost", "google cloud"]
+featured: false
+draft: false
+---
+
+Most capstone teams do not need to spend money on infrastructure. They need to stop spending time on services that will bill them later.
+
+This is a shortlist of free tiers and cheap services that are useful for a capstone, with the catches written down. Limits and prices were checked in October 2026. Always confirm on the provider's pricing page before you build.
+
+<Callout type="warning" title="Free is a pricing plan, not a promise">
+
+A free tier is fine for a prototype, a class demo, or a small pilot. It is not a guarantee of uptime, backups, support, or commercial rights. Free tiers change, cap usage, pause idle projects, and sometimes train on your data.
+
+</Callout>
+
+## Ask four questions before you build on a free tier
+
+1. **What is the monthly limit?** Requests, storage, bandwidth, messages, and build minutes all have ceilings.
+2. **Can I use it commercially?** Some plans are personal-only. A capstone for a real client is not automatically "personal."
+3. **What happens to my data?** Free AI tiers may use your prompts to improve the product. Free databases may have no backups.
+4. **Does it need a card?** A card means an overage can become a real bill. Set a budget alert before you deploy.
+
+## The shortlist
+
+| Need | Start with | Free option | Commercial use | Main catch |
+| --- | --- | --- | --- | --- |
+| Hosting | Z.com, Vercel, Render, Cloudflare | Yes, with limits | Check the plan | Free plans sleep, cap bandwidth, or exclude commercial use |
+| Maps | Leaflet + OpenStreetMap | Yes | Leaflet is BSD-2-Clause; OSM data needs attribution | OSM tile servers are best-effort and not for heavy use |
+| SMS | Semaphore | Credits, not unlimited | Yes, paid | SMS always costs money per message |
+| Email | Gmail API, Resend | Yes, with quotas | Small transactional use | Gmail is not a bulk marketing service |
+| AI | Google AI Studio / Gemini API | Yes, select models | Check the data terms | Free-tier content may be used to improve Google products |
+| Cloud | Google Cloud Free Tier | Yes, within monthly limits | Yes, within limits | A card is required; overages are billed |
+| Database / auth | Supabase, Firebase | Yes, with limits | Check the plan | Free projects pause, and backups may be missing |
+
+## Hosting and deployment
+
+### Z.com (paid, local, cPanel-friendly)
+
+[Z.com Philippines](https://web.z.com/ph/) is a practical paid option when your team wants cPanel, PHP, local support, and SSL included. It also has a free plan, but read the conditions.
+
+- **Free plan:** 1 website, 500 MB SSD storage, unmetered bandwidth, SSL. It requires a new domain registration and you must renew the free plan every 3 months.
+- **Paid shared hosting:** starts at about ₱78/month (1 website, 3 GB SSD, 3 email accounts, 1 database, free domain for a year on annual plans, SSL, firewall, malware detection, automatic backups, cPanel, PHP 8.x, SSH/FTP).
+- **Good for:** PHP, WordPress, cPanel, and a client who wants a conventional hosting account.
+- **Not ideal for:** Node, Python, or WebSocket-heavy apps on the cheapest shared plan. Use a VPS or a platform built for that runtime.
+
+### Free hosting alternatives
+
+- **Vercel Hobby:** free, with 1M CDN requests, 100 GB fast data transfer, 1M function invocations, and 4 CPU-hours per month. **The Hobby plan is for personal, non-commercial use.** If the project is for a business client, use Pro ($20/month) or another host. [Vercel pricing](https://vercel.com/pricing)
+- **Render:** free web services (512 MB RAM) and free Postgres (256 MB) or Key Value (25 MB), with [free-plan limitations](https://render.com/docs/free). Paid compute starts around $7/month. Good for a small API with a database.
+- **Cloudflare Pages and Workers:** free static hosting and edge functions. Check the current request and CPU limits. [Pages](https://pages.cloudflare.com/) · [Workers](https://workers.cloudflare.com/)
+- **Google Cloud Run:** a generous monthly free tier (see the Google Cloud section below) if you already have a billing account.
+
+<Callout type="tip" title="Pick the boring path">
+
+For a typical capstone, use a static frontend plus a small serverless API and one managed database. Add services only when a requirement forces you to. Every extra provider is another account, key, bill, and failure point.
+
+</Callout>
+
+## Maps without Google Maps
+
+[Leaflet](https://leafletjs.com/) is a free, open-source JavaScript map library. It is about 42 KB, has no API key, and is licensed under BSD-2-Clause, which is friendly to commercial projects. It displays tiles from a tile provider; the library and the tiles are separate.
+
+A minimal setup:
+
+```js
+const map = L.map("map").setView([7.8257, 123.437], 13);
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+}).addTo(map);
+```
+
+The [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) is the part teams miss:
+
+- **Attribution is required.** Keep "© OpenStreetMap contributors" visible on the map.
+- **The free tile servers are best-effort.** There is no SLA, and they are funded by donations.
+- **Do not bulk download, pre-seed, or offer offline maps.** That is prohibited on `tile.openstreetmap.org`.
+- **Cache tiles** for at least 7 days if your cache cannot read the server headers.
+- **Identify your app** with a proper User-Agent (for native apps) or a valid Referer (for web). Do not rely on a library's default User-Agent.
+- **Heavy or commercial traffic should use a tile provider or self-host tiles.** Start with the [OSM raster tile provider list](https://wiki.openstreetmap.org/wiki/Raster_tile_providers).
+
+Google Maps Platform has a free usage cap for many services, but it can bill beyond that. For a capstone that only needs a marker or a route display, Leaflet plus OSM is usually enough. If you need a static map in a document, consider a static image instead of a live map.
+
+## SMS
+
+[SMS is not free.](https://www.semaphore.co/) You pay per message, and Philippine sender-name registration may add a fee. Plan for it or choose a channel that is free for your demo.
+
+- **Semaphore:** sends to Globe, Smart, Sun, and Dito, supports sender names, and provides an HTTP API and dashboard. Sign-up is free, but sending uses paid credits. The first sender name is free; additional sender names have a monthly credit cost. [Semaphore dashboard](https://semaphore.co/dashboard) · [Semaphore docs](https://semaphore.co/docs)
+- **Twilio trial:** useful for international numbers and a small trial credit, but trial messages are limited to verified recipients and it is not free at scale.
+- **If SMS is not core to the problem, do not build on it.** Use email, in-app notifications, or a push notification service for the demo. SMS is the easiest way to turn a free project into a paid one.
+
+<Callout type="warning" title="Consent and test numbers">
+
+Use a number your team owns for the demo. Do not send to classmates, clients, or strangers without permission. Keep phone numbers out of logs, screenshots, and the repository. If the school or client requires real SMS, budget for it and use a test allowlist first.
+
+</Callout>
+
+## Email
+
+### Gmail API
+
+The [Gmail API](https://developers.google.com/workspace/gmail/api/guides) is free for standard use, but it is not a bulk email service.
+
+- The API allows **1,200,000 quota units per minute per project** and **6,000 per minute per user**. `messages.send` costs 100 quota units.
+- There is a **daily billing threshold of 80,000,000 quota units per project**; standard use under that threshold is not billed. Google says overage billing details will come later in 2026, so treat this as a quota, not a permanent free-for-all.
+- A single message can have at most **500 recipients**.
+- A free Gmail account is also limited to roughly **500 recipients or 500 emails per day**. [Gmail sending limits](https://support.google.com/mail/answer/22839)
+- The API uses OAuth. For a small project, keep the OAuth client and refresh token on the server, never in the frontend.
+
+Where to find it: create a project in the [Google Cloud Console](https://console.cloud.google.com/), enable the Gmail API under **APIs & Services**, configure the **OAuth consent screen**, create credentials, and test with your own account. The [Gmail API usage limits](https://developers.google.com/workspace/gmail/api/reference/quota) page is the one to bookmark.
+
+### Transactional email services
+
+- **Resend:** free plan with **3,000 emails per month and 100 per day**, 3 domains, and 3 inboxes. Good for password resets, confirmations, and contact forms. [Resend pricing](https://resend.com/pricing)
+- **Other options:** Brevo, Mailgun, SMTP2GO, and Postmark have free tiers or trials; limits change often, so check before you commit.
+
+Do not use Gmail or a personal inbox for marketing email. Use a transactional provider with a verified domain, or send from the school's official account if your adviser allows it.
+
+## AI with Gemini
+
+[Google AI Studio](https://aistudio.google.com/) is the fastest way to get a Gemini API key. The free tier covers several models with free input and output tokens, but the limits vary by model and can change. View your actual limits in AI Studio's **Rate limits** page.
+
+- **Free tier:** select models, free tokens, and Google AI Studio access. Not every model is free; for example, Gemini 4 Argon is not available on the free tier.
+- **Data use:** on the free tier, Google says content is used to improve its products. Do not send personal, client, or confidential data through a free AI tier.
+- **Commercial use:** the paid tier opts out of product-improvement data use. If the capstone handles client data or will be used commercially, budget for the paid tier or self-host an open model.
+- **Rate limits:** requests per minute, tokens per minute, and requests per day all apply. Build a fallback for `429` errors instead of assuming the API will always answer.
+
+Get a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). The [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) and [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) pages are the sources of truth.
+
+Other free AI options worth checking include Groq, OpenRouter's free models, Hugging Face Inference, Cloudflare Workers AI, and Mistral's free tier. The same rule applies: read the data-use terms and keep a fallback.
+
+## Google Cloud Free Tier
+
+Google Cloud has two different things that sound similar:
+
+- **Free Trial:** $300 in credit for 90 days for new customers. A credit card is required. It is for evaluation, not a permanent free hosting plan. When it ends, resources stop and may be deleted unless you upgrade.
+- **Free Tier:** ongoing monthly usage limits for selected products. It has no end date, but Google can change the limits with notice.
+
+The $300 credit **cannot** pay for Gemini API costs in AI Studio; use the Gemini free tier separately.
+
+Some of the always-free limits worth knowing (per billing account, monthly unless noted):
+
+| Product | Free monthly usage |
+| --- | --- |
+| Compute Engine | 1 non-preemptible `e2-micro` VM in `us-west1`, `us-central1`, or `us-east1`; 30 GB standard disk; 1 GB outbound transfer |
+| Cloud Run | 2M requests; 180,000 vCPU-seconds; 360,000 GiB-seconds; 1 GB outbound transfer |
+| Cloud Run functions | 2M invocations; 400,000 GB-seconds; 200,000 GHz-seconds; 5 GB outbound transfer |
+| Firestore | 1 GiB storage; 50,000 reads, 20,000 writes, and 20,000 deletes per day; 10 GiB outbound transfer |
+| Cloud Storage | 5 GB-months in US regions; 5,000 Class A and 50,000 Class B operations; 100 GB outbound transfer |
+| BigQuery | 1 TiB of queries; 10 GiB of storage |
+| Cloud Build | 2,500 build-minutes |
+| Secret Manager | 6 active secret versions; 10,000 access operations |
+| Pub/Sub | 10 GiB of messages |
+| Vision / Natural Language | 1,000 / 5,000 units |
+| Speech-to-Text | 60 minutes |
+| reCAPTCHA | 10,000 assessments |
+| App Engine | 28 hours per day of F1 instances; 9 hours per day of B1; 1 GB outbound per day |
+
+The [official Free Tier page](https://docs.cloud.google.com/free/docs/free-cloud-features) has the full table and the current regional rules. Read it before you pick a region.
+
+<Callout type="warning" title="The bill is usually egress, not compute">
+
+Free tiers often include compute but charge for outbound data, extra storage, or a service you forgot to delete. Set a budget alert, keep resources in one project, and delete the VM, database, and buckets after the defense. Free Tier limits do not roll over.
+
+</Callout>
+
+## Databases, auth, and storage
+
+- **Supabase free:** 500 MB database, 1 GB file storage, 50,000 monthly active users, 5 GB egress, and 2 active projects. Free projects pause after 1 week of inactivity and do not include automatic backups. Good for Postgres, auth, and storage in one place. [Supabase pricing](https://supabase.com/pricing)
+- **Firebase Spark:** no-cost limits for Authentication, Firestore, Hosting, and Cloud Messaging. Check the current Spark limits; phone auth and some services can require the Blaze plan. [Firebase pricing](https://firebase.google.com/pricing)
+- **Google Cloud Firestore:** the Free Tier limits above are enough for a small capstone, but you need a billing account.
+- **Cloudflare R2 / D1:** free storage and query allowances; check the current limits if you need object storage or a small SQL database.
+
+Keep one database for the capstone. Do not split users, orders, and logs into three free services just to avoid a $0 bill. Export a backup before the defense, even if the free plan does not offer automatic backups.
+
+## What still costs money
+
+- **SMS** per message, plus sender-name fees.
+- **Google Maps** beyond the free usage cap.
+- **AI** beyond the free tier, or when you need the paid data terms.
+- **Bandwidth/egress** on almost every cloud.
+- **Domains** (the free Z.com plan still requires a new domain).
+- **Payment processing** (Stripe, PayMongo, Xendit, and similar charge per transaction; use test mode for the demo).
+- **Backups and support** if you need a guarantee.
+
+## Cost-control checklist
+
+- Pick one host, one database, and one email provider. Write them down in the README.
+- Put every key in an environment variable and keep it server-side.
+- Set a budget alert and a hard spending cap on any account with a card.
+- Cache API responses and rate-limit expensive calls.
+- Use sandbox/test modes for SMS, payments, and email during development.
+- Read the commercial-use terms. Vercel Hobby is personal/non-commercial; free AI tiers may train on your data.
+- Keep a fallback for every external API: cached data, a static map, an email instead of SMS.
+- Delete unused resources after the defense and rotate any exposed keys.
+
+<KeyTakeaway>
+
+A cheap capstone stack is one host, one database, one email provider, and a small number of APIs with fallbacks. Use free tiers for the prototype, read the commercial-use and data-use terms, and set a budget before you connect a credit card.
+
+</KeyTakeaway>
+
+## Official links
+
+- [Z.com Philippines hosting](https://web.z.com/ph/hosting/)
+- [Leaflet](https://leafletjs.com/) and the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
+- [Semaphore SMS](https://www.semaphore.co/) and [dashboard](https://semaphore.co/dashboard)
+- [Gmail API guide](https://developers.google.com/workspace/gmail/api/guides), [quotas](https://developers.google.com/workspace/gmail/api/reference/quota), and [Gmail sending limits](https://support.google.com/mail/answer/22839)
+- [Google AI Studio](https://aistudio.google.com/), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), and [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Google Cloud Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features)
+- [Vercel pricing](https://vercel.com/pricing), [Render pricing](https://render.com/pricing), [Supabase pricing](https://supabase.com/pricing), and [Resend pricing](https://resend.com/pricing)
+
+## Next step
+
+Pick the stack before you write the deployment section. Read [Choosing Your Stack](/guides/choosing-your-stack), then put the environment variables and the backup plan into [Deployment and Demo Environments](/guides/deployment-and-demo-environments).

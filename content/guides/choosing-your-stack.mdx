@@ -1,0 +1,105 @@
+---
+title: "Choosing Your Stack"
+description: "A decision framework for picking a capstone stack you can actually finish, test, deploy, and explain under pressure."
+pillar: technical
+phase: build
+order: 1
+updated: "2026-10-22"
+tags: ["stack", "tools", "risk", "deployment"]
+featured: true
+draft: false
+---
+
+The best capstone stack is not the most impressive one. It is the one your team can build, test, deploy, and explain before the deadline. Novelty is expensive when you are also writing documentation and preparing a defense.
+
+Treat the stack as a risk decision, not an identity.
+
+## The four inputs
+
+### 1. Team skill
+
+What can your team already build without following a tutorial for every step? A stack you know at 70 percent is usually faster than a stack you know at 20 percent, even if the latter is more "modern."
+
+If someone wants to learn a new tool, cap the experiment to one layer of the stack. Learning a new frontend framework, a new backend language, a new database, and a new deployment platform at the same time is not a capstone plan. It is a stress test.
+
+### 2. Deadline
+
+How much time is left after proposal approval, documentation, testing, and rehearsal? That is your real build window. A stack with a long setup period, complex authentication, or unfamiliar deployment will eat it.
+
+### 3. Deployment constraints
+
+Where will the system run during the demo? Does the school provide a server? Is the defense room's internet reliable? Are you allowed to use cloud services, or does the data need to stay on campus? A stack that only works on your laptop is a demo risk.
+
+### 4. Explainability
+
+Can every teammate explain the architecture at a high level? The panel will not ask you to recite syntax, but they will ask why you chose a database, how authentication works, and where the data lives. If only one person understands the stack, that is a single point of failure.
+
+<Callout type="reality" title="Resume-driven development">
+
+"I want to learn Kubernetes" is a valid personal goal, but it is not a capstone requirement. If the learning curve threatens the deliverable, learn it on a side project and use a simpler stack for the graded work.
+
+</Callout>
+
+## A safe default for most teams
+
+For a typical web-based capstone, a boring, well-documented stack is usually the right call:
+
+- **Frontend:** React with a framework that handles routing and server rendering, or a simpler server-rendered framework if the team prefers it.
+- **Styling:** Tailwind CSS or a component library the team already knows.
+- **Backend:** The framework's built-in server routes, or a small API in a language the team knows.
+- **Database:** PostgreSQL or MySQL. Relational data is easier to reason about and defend than a schemaless pile.
+- **Auth:** A managed provider or a well-documented library. Do not hand-roll password reset and session security unless that is the point of your project.
+- **Deployment:** A platform with preview environments and managed databases. If the school requires on-premise hosting, choose accordingly.
+- **Files:** Object storage for uploads. Do not store large files in the database unless you have a specific reason.
+
+This is not the only good stack. It is a low-risk default that leaves room for the parts of capstone that actually differentiate you: the problem, the design, and the evidence.
+
+## Features that quietly eat a month
+
+Some features are much more expensive than they look. Treat these as scope decisions, not implementation details:
+
+- **Payments:** compliance, testing, refunds, and sandbox behavior.
+- **Real-time collaboration:** conflict resolution, presence, and reconnect logic.
+- **File uploads and previews:** storage, size limits, virus scanning, permissions.
+- **Complex role hierarchies:** every new role multiplies the permission matrix.
+- **Third-party integrations:** API keys, rate limits, sandbox access, and approval delays.
+- **Mobile apps:** app store review, device testing, and a second UI to document.
+- **Recommendation or AI features:** data quality, evaluation, cost, and explainability.
+
+If a feature is essential to the problem, plan for it explicitly. If it is a "nice to have," move it to Won't.
+
+## Record the decision
+
+Write a one-page decision record and keep it in the repository:
+
+- **Context:** the problem, team skills, deadline, and constraints.
+- **Options considered:** two or three realistic stacks.
+- **Decision:** what you chose.
+- **Reasons:** why it fits the constraints.
+- **Trade-offs:** what you are giving up.
+- **Revisit date:** when you will check whether the choice is still working.
+
+This document becomes a methodology section, a defense answer, and a record of mature decision-making. It also prevents the "why didn't you use X?" question from becoming an improvisation.
+
+## Stack smell test
+
+Ask these before you commit:
+
+- Can every teammate run the project locally from the README?
+- Does authentication work for every role in the demo?
+- Can you deploy a new version without manual file copying?
+- Do you know where secrets live and who can read them?
+- Is there a backup plan if the hosting platform fails during the defense?
+- Can you explain the data flow in under two minutes?
+
+If any answer is no, fix the risk before adding features.
+
+<KeyTakeaway>
+
+Choose the stack that reduces risk, not the one that increases prestige. You will be graded on what works and what you can explain, not on how new the tools are.
+
+</KeyTakeaway>
+
+## Next step
+
+With the stack chosen, draw the system before building it. Read [Architecture 101 for Capstones](/guides/architecture-101-for-capstones).

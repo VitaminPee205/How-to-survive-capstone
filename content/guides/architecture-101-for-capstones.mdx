@@ -1,0 +1,134 @@
+---
+title: "Architecture 101 for Capstones"
+description: "The four boxes every capstone system needs, how to draw a defensible architecture diagram, and the mistakes panels notice."
+pillar: technical
+phase: build
+order: 2
+updated: "2026-10-22"
+tags: ["architecture", "database", "design", "diagram"]
+featured: false
+draft: false
+---
+
+You do not need a microservices diagram to pass capstone. You need a clear picture of how a request travels through your system, where data lives, and who is allowed to do what.
+
+One honest diagram beats ten pages of buzzwords.
+
+## The four boxes
+
+Most capstone systems fit into four boxes:
+
+1. **Client** — the browser or mobile app the user interacts with.
+2. **Server** — the application logic that validates requests, enforces rules, and talks to the database.
+3. **Database** — the persistent store for users, records, and relationships.
+4. **External services** — email, file storage, payments, maps, AI APIs, or other third parties.
+
+Authentication crosses all four. A user proves who they are at the client, the server verifies it, the database stores identity and roles, and external services may receive a token.
+
+Draw those boxes, label the arrows with the protocol and the data that moves, and you already have a better architecture section than most capstone papers.
+
+<Callout type="tip" title="One diagram, five labels">
+
+Label each arrow with: what triggers it, what data moves, who is allowed to call it, what happens on failure, and where it is logged. That single diagram answers most panel questions.
+
+</Callout>
+
+## Follow one request
+
+Pick the most important action in your system — booking a slot, submitting a form, recording attendance — and trace it end to end:
+
+1. The user submits a form.
+2. The client validates the obvious fields and sends a request.
+3. The server authenticates the user and checks their role.
+4. The server validates the input again and applies business rules.
+5. The database reads or writes the record inside a transaction if needed.
+6. The server returns a result or a useful error.
+7. The client updates the screen and confirms what happened.
+
+If any step is missing, that is where bugs and panel questions live. "The client checks it" is not validation. "The server trusts the role sent by the client" is not authorization.
+
+## Data model basics
+
+Your data model is the part of the architecture most likely to be questioned. Keep it explicit:
+
+- **Entities:** the nouns in your problem — Student, Event, Booking, Session, Record.
+- **Relationships:** one-to-many, many-to-many, and the join tables that make them work.
+- **Keys:** a stable primary key for every table, plus unique constraints where duplicates would be a bug.
+- **Timestamps:** created at, updated at, and who changed it if the audit matters.
+- **Status fields:** a small, documented set of states instead of five booleans.
+- **Soft deletes:** only if you need history; otherwise delete cleanly and document it.
+
+Draw an entity-relationship diagram and include it in the documentation. Name the relationships. Explain the one or two decisions a reader would not guess, such as why a booking points to a slot instead of duplicating the time.
+
+<Callout type="warning" title="Do not put business rules only in the UI">
+
+If the rule matters — a slot cannot be double-booked, a member cannot approve their own request, attendance cannot exceed capacity — it belongs on the server and, where possible, in the database. The UI is a convenience, not a guarantee.
+
+</Callout>
+
+## Roles and permissions
+
+Write a small permission matrix before you implement auth:
+
+| Action | Member | Officer | Admin |
+| --- | --- | --- | --- |
+| View own record | Yes | Yes | Yes |
+| View all records | No | Yes | Yes |
+| Create event | No | Yes | Yes |
+| Delete event | No | No | Yes |
+| Export data | No | Yes | Yes |
+
+Every role you add doubles the combinations you need to test. If a role does not appear in the demo, ask whether it needs to exist this term.
+
+## Design for the demo
+
+Architecture decisions should make the demo easier, not harder:
+
+- Seed data that covers the happy path and one interesting edge case.
+- An admin or setup path so you can reset the demo between rehearsals.
+- A health check or simple status page if the system depends on an external service.
+- Logs that tell you what failed without opening a debugger on stage.
+- A local fallback for anything that requires the internet.
+
+## Common architecture mistakes
+
+**No single source of truth.** Two screens calculate the same status differently. Pick one server-side rule and reuse it.
+
+**Direct database access from the client.** It exposes credentials and bypasses authorization. All writes go through the server.
+
+**Passwords or API keys in the repository.** Use environment variables and rotate anything that leaks.
+
+**No environment separation.** Testing against production data is how demos break and privacy incidents happen. Keep staging separate.
+
+**Over-engineering for a hypothetical future.** You do not need queues, microservices, or a cache layer unless your problem requires them. Complexity has to be defended, not admired.
+
+**No failure path.** What happens when the external API times out, the user submits twice, or the database rejects a duplicate? Those are the moments panels ask about.
+
+## The architecture section of your documentation
+
+Include:
+
+1. The diagram with labeled arrows.
+2. A short explanation of each component.
+3. The data model or ERD.
+4. The permission matrix.
+5. The key trade-offs and why you chose them.
+6. The failure handling for the critical path.
+
+That is enough. The goal is not to describe every file. It is to let a reader understand the system without reading the code first.
+
+<Callout type="tip" title="Formalizing the design?">
+
+If your program requires an SDD, the [SDD guide](/standards/sdd) maps this architecture section to a standard structure: viewpoints, components, interfaces, data design, decisions, and traceability to requirements.
+
+</Callout>
+
+<KeyTakeaway>
+
+A defensible architecture is four boxes, a clear request path, an explicit data model, and rules enforced in the right place. Complexity is optional; clarity is not.
+
+</KeyTakeaway>
+
+## Next step
+
+Architecture only helps if the team can build on it without breaking each other's work. Read [Git and GitHub for Teams](/guides/git-and-github-for-teams).

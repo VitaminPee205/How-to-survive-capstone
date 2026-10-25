@@ -1,0 +1,270 @@
+---
+title: "How to Write an SRS: The Use Case Ripple Effect"
+description: "Master the SRS, build bulletproof use case diagrams, and see how one continuous SRS cascades into the SDD, STD, and SPMP from Capstone 1 through Capstone 2."
+pillar: docs
+phase: document
+order: 4
+updated: "2026-10-25"
+tags: ["SRS", "use-case-diagram", "SDD", "STD", "SPMP", "traceability", "defense", "versioning"]
+featured: false
+draft: false
+---
+
+The **Software Requirements Specification (SRS)** is the legal contract and architectural backbone of your entire capstone project. When capstone teams fail their defense or drown in endless revisions, the root cause is almost never bad code—it is an ambiguous, incomplete, or disjointed SRS.
+
+If a requirement is not clearly specified in your SRS, your developers will guess the architecture, your QA will not know what to test, your project manager cannot schedule the work, and the defense panel will dismantle your project within ten minutes.
+
+At the epicenter of the entire SRS is the **Master Use Case Diagram (Product Functions)**. Every ellipse in that diagram ripples outward into your system architecture, your sequence diagrams, your database schema, your test cases, and your sprint schedule.
+
+<Callout type="note" title="Examples are samples, not requirements">
+
+The project names, actors, use cases, version numbers, and sample tables in this guide are illustrations to help you understand the structure. Replace them with your own capstone details. Your adviser and program handbook decide the required format.
+
+</Callout>
+
+<KeyTakeaway>
+
+The Use Case Diagram is not a casual visual summary to stick into Chapter 2 after coding. It is the single source of truth that dictates Section 3.2 of your [SRS](/standards/srs), the sequence diagrams and database design in your [SDD](/standards/sdd), the test suites in your [STD](/standards/std), and the Work Breakdown Structure in your [SPMP](/standards/spmp).
+
+</KeyTakeaway>
+
+---
+
+## 1. The Standard Institutional SRS Structure
+
+Colleges of computing and engineering (such as Saint Columban College and ISO/IEC/IEEE 29148 aligned institutions) evaluate your SRS on formal completeness, rigor, and auditability. An approved capstone SRS is organized into four core chapters preceded by formal document control.
+
+```
+Front Matter
+├── Title Page & Institutional Endorsement
+├── Signature Sheet (Adviser, Panel Members, Dean, Client)
+├── Change History Log (Table 1: Date, Reason, Suggested By, Version)
+├── Preface
+├── Table of Contents, List of Figures, List of Tables
+1. Introduction
+├── 1.1 Purpose
+├── 1.2 Scope
+├── 1.3 Definitions, Acronyms, and Abbreviations
+├── 1.4 References (APA 7th Edition with DOIs)
+└── 1.5 Overview
+2. Overall Description
+├── 2.1 Product Perspective (Context & Architectural Topology)
+├── 2.2 Product Functions (Figure 2: Master Use Case Diagram)
+├── 2.3 User Characteristics (Role-Based Access Control: Owner, Admin, Customer)
+├── 2.4 Constraints (Hardware, Connectivity, API Quotas, Hallucinations)
+└── 2.5 Assumptions and Dependencies
+3. Specific Requirements
+├── 3.1 External Interface Requirements (User, Hardware, Software, Communications)
+├── 3.2 Functional Requirements (Detailed 4-Part Use Case Specifications)
+├── 3.3 Performance Requirements (Response Latency, Concurrent Users, Sync)
+├── 3.4 Design Constraints (RWD, Mobile Scanning, Offline Fallbacks)
+├── 3.5 Software System Attributes (ISO 25010 Quality Model)
+└── 3.6 Other Requirements
+4. Appendixes
+├── 4.1 Pre-Approval Sheet
+└── 4.2 Client-System Developer Memorandum of Agreement (MOA)
+```
+
+<Callout type="tip" title="Keep the Change History Log alive">
+
+Panelists check **Table 1: Change History Log** before reading anything else. It proves that revisions were systematic rather than hasty last-minute hacks. Every time your adviser or panel suggests a change (e.g., adding an OTP verification step or splitting delivery zones), log the date, reason, author, and new semantic version number (e.g., `v1.2` → `v1.3`).
+
+</Callout>
+
+---
+
+## 2. One SRS, one continuous version history
+
+Capstone 1 and Capstone 2 are one project, not two separate documents. Capstone 2 continues the SRS you started in Capstone 1. The document identity and its change history do not reset when the term changes.
+
+The version number always moves forward. If the latest approved version is `v1.2`, the next approved change is `v1.3`, then `v1.4`. Do not restart at `v1.0` or jump to `v2.0` just because you moved to Capstone 2. Reusing a version makes the change history ambiguous and makes approved work look like it changed silently.
+
+<Callout type="note" title="Sample version sequence">
+
+These labels are examples, not required numbers: `v1.0` first complete draft → `v1.1` adviser review → `v1.2` scope change → `v1.3` first Capstone 2 revision → `v1.4` implementation/edge-case revision. The next change after `v1.4` is `v1.5`, not `v2.0`.
+
+</Callout>
+
+| Stage | What changes | What does not change |
+| --- | --- | --- |
+| **Capstone 1** | Problem, scope, actors, planned behavior, and proposal evidence. | The SRS identity and the change history. |
+| **Capstone 2** | Implementation realities, verified metrics, edge cases, and signed appendices. | The same SRS continues; each revision gets the next version number. |
+
+When you enter the final Capstone 2 defense, the panel will compare your initial Capstone 1 baseline with the final SRS. Every change needs a row in the **Change History Log** with the date, reason, author, and the **new** version. A missing entry is a red flag; a version that jumps because the academic year changed is another.
+
+> The comparison above is a sample. Use it to understand the continuity, then replace the details with your own project.
+
+---
+
+## 3. The Central Engine: Master Use Case Diagram
+
+Section 2.2 of your SRS contains **Figure 2: Product Functions**, represented as a UML Use Case Diagram. This is not decorative art. It establishes the legal boundaries of what your system will and will not execute.
+
+### The Anatomy of a Rock-Solid Use Case Diagram
+
+A defense-ready Use Case Diagram consists of four elements:
+
+1. **System Boundary Box:** A distinct boundary labeled with your system name (e.g., *"KingPao Ordering & Logistics Platform"*). Any function inside the box is software you are responsible for coding. Anything outside is an external actor or third-party service.
+2. **Primary & Administrative Actors:** Modeled as stick figures on the left and right.
+   - **Customer / Client:** Initiates end-user transactions (e.g., *Register, Add to Cart, Chatbot Ordering*).
+   - **Branch Manager / Admin:** Operates day-to-day fulfillment (e.g., *Manage Products, Set Delivery Status, Manage Expenses*).
+   - **Company Owner / Super Admin:** Holds global authority (e.g., *Manage Branches, Approve Service Area Polygons, View Consolidated Sales*).
+3. **Secondary / System Actors:** Modeled as stick figures or stereotyped database icons (e.g., *Central Database, Semaphore SMS Gateway, PayMongo API, Leaflet Maps Engine, Gemini AI*).
+4. **Use Case Ellipses:** Functional verbs representing a complete user goal (e.g., `Manage Orders`, `Update Service Area`), connected to actors via association lines.
+
+### The Critical Difference Between `<<include>>` and `<<extend>>`
+
+Misusing `<<include>>` and `<<extend>>` is the fastest way to lose points during a technical panel defense:
+
+| Relationship | When to use | Rule of thumb | Example |
+| --- | --- | --- | --- |
+| **`<<include>>`** | **Mandatory base flow.** The parent use case cannot successfully finish without executing this child behavior. | "A always requires B." Directed arrow points from Base → Included. | `Add to Cart` **`<<include>>`** `Compute Packaging Box Count` |
+| **`<<extend>>`** | **Optional, conditional, or exceptional branch.** Executes only under specific triggering conditions or user choices. | "A might trigger B under condition X." Directed arrow points from Extension → Base. | `Register` **`<<extend>>`** `Face ID Biometric Enrollment` *(Optional)* |
+
+```
+[Customer] ---> (Add to Cart)
+                    │
+                    ├──<<include>>──> (Compute Box Packaging)
+                    └──<<include>>──> (Validate Delivery Zone)
+
+[Customer] ---> (Register)
+                    ▲
+                    └──<<extend>>── (Enroll Face ID Biometrics)
+                                    [Condition: User opts for bulk ordering]
+```
+
+### The CRUD Trap: Avoid Fragmented Ellipses
+
+Do **not** draw individual use cases for "Add Product", "Edit Product", "Delete Product", and "View Product". That is a CRUD explosion that bloats your diagram into unreadable spaghetti.
+
+Instead, define one unified use case: **`Manage Products`**. The specific actions (Create, Edit, Archive, View Reviews) become numbered steps and extension points inside Section 3.2.4 of your specification.
+
+---
+
+## 4. Transforming Diagram Ellipses into Section 3.2 Specifications
+
+Every single ellipse in your Use Case Diagram must have a corresponding numbered subsection in **Section 3.2 Functional Requirements**. For example, if your diagram has 12 use cases, you will have subsections 3.2.1 through 3.2.12.
+
+Each use case specification must follow a standardized **4-part format**:
+
+```markdown
+### 3.2.5 Use Case: Add to Cart
+
+**Brief Description**
+Allows customers to select product variants, manage items in their digital cart,
+compute required packaging box counts, calculate location-based delivery fees,
+and complete build-to-order purchases through multiple payment channels.
+
+**Pre-Process Description**
+The Customer is authenticated and currently browsing the branch menu catalog.
+The system has active GeoJSON delivery polygons loaded in memory.
+
+**Initial Step-By-Step Description**
+1. The Customer selects product variants, specifies item quantities, and clicks "Add to Cart".
+2. The Customer navigates to the Cart view to inspect items, adjust quantities, or remove lines.
+3. The system executes automated box packing algorithms, computing the exact box count required.
+4. The system validates the Customer's pinned delivery coordinates against branch GeoJSON polygons:
+   a. Zone 1 (Core): Direct free delivery (₱0 fee).
+   b. Zone 2 (Buffer): Distance-based fee per kilometer or hired transport per box.
+   c. Outside Service Area: Bus cargo terminal destination rate table.
+5. The Customer proceeds to Checkout, reviews the itemized breakdown, and selects payment:
+   a. Cash on Delivery (COD)
+   b. Digital Payment (GCash / Cards via PayMongo API)
+   c. Store Credit (KingWallet)
+6. The Customer confirms the order; the system records the transaction, reserves kitchen production
+   capacity, and dispatches an automated SMS confirmation via Semaphore.
+
+**Post-Process Description**
+The order status is set to "Confirmed" in the database, the branch order queue updates in real-time,
+and the customer is redirected to the active delivery tracking interface.
+```
+
+Notice how specific this is:
+- **No vague hand-waving.** It explicitly names the APIs (PayMongo, Semaphore), the algorithmic triggers (box calculations, GeoJSON containment), and the exact output states.
+- **Traceability ready.** Every step is verifiable by a QA tester.
+
+---
+
+## 5. The Ripple Effect: How the Use Case Diagram Shapes Everything Else
+
+The Use Case Diagram is the master blueprint. When you alter a single use case ellipse in the SRS, that change propagates across the entire capstone document family:
+
+```
+                  ┌───────────────────────────────┐
+                  │      Master Use Case          │
+                  │         Diagram               │
+                  │   (SRS Figure 2 / Sec 3.2)    │
+                  └──────────────┬────────────────┘
+                                 │
+         ┌───────────────────────┼───────────────────────┐
+         ▼                       ▼                       ▼
+┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│       SDD        │    │       STD        │    │       SPMP       │
+│  (Design Specs)  │    │  (Test Suites)   │    │ (Schedule & WBS) │
+├──────────────────┤    ├──────────────────┤    ├──────────────────┤
+│• Sequence Diags  │    │• Positive Tests  │    │• WBS Packages    │
+│• Class & Schema  │    │• Edge-Case Tests │    │• Story Points    │
+│• Activity Flows  │    │• Failure Tests   │    │• Sprint Milestones│
+│• API Contracts   │    │• Post-condition  │    │• Role Allocation │
+│• State Machines  │    │  Assertions      │    │  (PM / Dev / QA) │
+└──────────────────┘    └──────────────────┘    └──────────────────┘
+```
+
+### 1. Impact on the SDD (Software Design Description)
+
+Your [SDD](/standards/sdd) describes *how* the system will be built. Every use case in the SRS directly dictates:
+
+- **Sequence Diagrams (1:1 Mapping):** Every step-by-step description in Section 3.2 translates directly into a UML Sequence Diagram. Step 1 (User clicks) → Step 2 (Frontend calls API endpoint) → Step 3 (Controller validates input) → Step 4 (Service queries Database) → Step 5 (External API returns token) → Step 6 (DB commits transaction and returns JSON).
+- **Activity & State Machine Diagrams:** Use cases with lifecycle stages (e.g., `Set Delivery Status` with states: *Confirmed → Processing → Ready → Out for Delivery → Completed*) become the state diagrams in SDD Section 2.
+- **Class Diagram & Database Schema (ERD):** The nouns in your use case descriptions become tables and models. For instance, `Add to Cart` and `Manage Orders` necessitate `orders`, `order_items`, `products`, `delivery_zones`, and `transactions` tables.
+- **Architecture & Interfaces:** Secondary actors (Semaphore, Leaflet, Gemini AI) become interface components in the SDD Component Diagram.
+
+### 2. Impact on the STD (Software Test Documentation)
+
+Your [STD](/standards/std) proves that the software works. QA does not invent test cases out of thin air—they derive them directly from Section 3.2 of the SRS:
+
+- **Happy-Path Cases:** The numbered Initial Step-By-Step sequence becomes your primary positive test suite (e.g., `TC-ORD-001: Place valid Zone 1 order via KingWallet`).
+- **Negative & Edge Cases:** The constraints and preconditions become your negative test cases (e.g., `TC-ORD-002: Attempt checkout with insufficient KingWallet balance`, `TC-ORD-003: Location coordinates outside all defined polygons`).
+- **Test Assertions:** The **Post-Process Description** is the exact expected result that the tester must assert. If the post-process states *"SMS receipt is dispatched and order status is Confirmed"*, the test fails if the SMS gateway does not respond.
+
+### 3. Impact on the SPMP (Software Project Management Plan)
+
+Your [SPMP](/standards/spmp) coordinates the team and schedule. A project manager cannot build a realistic timeline without the Use Case Diagram:
+
+- **Work Breakdown Structure (WBS):** Level 2 of your WBS represents system modules; Level 3 is the exact list of use cases from the diagram.
+- **Story Points & Estimation:** The developer and QA estimate difficulty per use case (e.g., `Manage Products` = 3 points; `Update Service Area with GeoJSON Polygons` = 8 points).
+- **Milestone Slicing:** Use cases are mapped into sprints across Capstone 1 (core auth, catalog, cart) and Capstone 2 (AI chatbot, fee reconciliation, analytics).
+- **Role Ownership:** The PM tracks the deliverable, the Developer builds the endpoints, and QA writes test cases simultaneously for that specific use case.
+
+### 4. Requirements Traceability Matrix (RTM)
+
+The golden thread tying this together is the [Traceability Matrix](/standards/traceability). A single row demonstrates total cohesion:
+
+| Objective | SRS Use Case | SDD Design Element | Code Module | STD Test Case | Defense Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Automate delivery fee computation | UC-05: Add to Cart (Sec 3.2.5) | `GeoSpatialFeeService.ts` / SEQ-05 | `/api/cart/checkout` | `TC-CHK-004` (Zone 2 per-km fee test) | Live checkout demo with simulated GPS pin |
+
+---
+
+## 6. Panel Defense Traps & How to Survive Them
+
+During the defense, panels love to interrogate the SRS because inconsistencies reveal whether the team actually built the system together or cobbled it together the night before.
+
+### Trap 1: The Disconnected Ellipse
+> *"You have 'Chatbot Ordering' in your diagram on Figure 2, but where is its specification in Section 3.2? And why is there no test case for it in the STD?"*
+- **Defense Strategy:** Perform a cross-check audit before printing. Ensure the count of ellipses in Figure 2 matches the count of subsections in Section 3.2 and the test suites in your STD.
+
+### Trap 2: The Ambiguous `<<extend>>`
+> *"Why did you mark Delivery Zone Override as an `<<include>>` instead of an `<<extend>>`?"*
+- **Defense Strategy:** Know your UML definitions cold. Explain that an override only triggers conditionally when a manager manually flags an address discrepancy, meaning it extends the base workflow rather than executing on every single order.
+
+### Trap 3: The Untestable Non-Functional Requirement
+> *"In Section 3.3, you wrote 'The system shall be user-friendly and fast.' How do you test 'user-friendly'?"*
+- **Defense Strategy:** Never use subjective adjectives in Section 3.3 or 3.5. Write measurable ISO 25010 metrics: *"Response latency shall not exceed 2.0 seconds under 30 concurrent users"* or *"A first-time customer completes checkout in under 3 minutes with zero assistance during usability testing."*
+
+<TemplateCard
+  title="Saint Columban College Aligned SRS Template"
+  description="A complete markdown template featuring document control, Change History Log, 4-part use case specifications, and ISO 25010 attributes."
+  href="/templates/standards/srs.md"
+  cta="Download SRS template"
+/>

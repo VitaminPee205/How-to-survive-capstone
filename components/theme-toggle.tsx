@@ -1,0 +1,34 @@
+"use client";
+
+import { Moon, Sun } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
+export function ThemeToggle() {
+  function toggleTheme() {
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
+    document.documentElement.style.colorScheme = next ? "dark" : "light";
+
+    try {
+      window.localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // The theme still applies for this page even when storage is unavailable.
+    }
+  }
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
+      className="rounded-full"
+    >
+      <Sun aria-hidden="true" className="hidden size-4 dark:block" />
+      <Moon aria-hidden="true" className="block size-4 dark:hidden" />
+    </Button>
+  );
+}
