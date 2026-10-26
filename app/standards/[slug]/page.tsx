@@ -14,6 +14,7 @@ import {
 import { RoleIcon } from "@/components/content-icons";
 import { DetailSkeleton } from "@/components/detail-skeleton";
 import { SchoolDocumentCallout } from "@/components/school-document-callout";
+import { UseCaseDiagramSample } from "@/components/use-case-diagram-sample";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { roleBySlug } from "@/content/roles";
@@ -124,6 +125,12 @@ async function StandardContent({ params }: PageProps) {
 
             <SchoolDocumentCallout standardSlug={doc.slug} />
           </header>
+
+          {doc.slug === "srs" && (
+            <section className="mt-8" aria-label="Use case diagram specimen and guide">
+              <UseCaseDiagramSample />
+            </section>
+          )}
 
           <section className="mt-8" aria-labelledby="sections-heading">
             <h2 id="sections-heading" className="font-serif text-2xl font-semibold">

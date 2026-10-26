@@ -7,6 +7,7 @@ import { useSchool } from "@/hooks/use-school";
 
 const exploreLinks = [
   { href: "/guides", label: "All guides" },
+  { href: "/diagrams", label: "Diagram reference" },
   { href: "/roadmap", label: "Phase roadmap" },
   { href: "/scc", label: "SCC IT edition" },
   { href: "/scc/srs", label: "SCC SRS" },

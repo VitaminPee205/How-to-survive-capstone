@@ -153,6 +153,38 @@ export function getSearchIndex(): SearchEntry[] {
     headings: guide.headings.map((heading) => heading.text),
   }));
 
+  const diagrams: SearchEntry[] = [
+    {
+      slug: "use-case-diagram",
+      href: "/diagrams",
+      kind: "diagram",
+      title: "Use Case Diagram Reference",
+      description:
+        "How to make a UML use case diagram: actors, use cases, system boundaries, include and extend, a sample SVG, and a defense checklist.",
+      tags: [
+        "diagram",
+        "UML",
+        "use case",
+        "class diagram",
+        "sequence diagram",
+        "activity diagram",
+        "collaboration diagram",
+        "actor",
+        "include",
+        "extend",
+        "system boundary",
+      ],
+      headings: [
+        "What it is for",
+        "Notation",
+        "How to make one",
+        "The other diagrams the panel expects",
+        "Defense-ready checklist",
+        "Templates and standards",
+      ],
+    },
+  ];
+
   const standards: SearchEntry[] = standardsDocs.map((doc) => ({
     slug: doc.slug,
     href: `/standards/${doc.slug}`,
@@ -229,7 +261,7 @@ export function getSearchIndex(): SearchEntry[] {
     headings: [doc.subtitle, ...doc.highlights],
   }));
 
-  return [...guides, ...standards, ...roles, ...scc, ...sccDocs];
+  return [...guides, ...diagrams, ...standards, ...roles, ...scc, ...sccDocs];
 }
 
 export function getGuideStats() {

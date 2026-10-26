@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="100%" height="100%" style="background:#ffffff; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <!-- Arrowhead for Include (Filled open arrow) -->
+    <marker id="arrow-include" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <!-- Arrowhead for Extend (Filled open arrow) -->
+    <marker id="arrow-extend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <!-- Soft drop shadow for elements -->
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <!-- ================= TOP HEADER BANNER ================= -->
+  <rect x="0" y="0" width="1120" height="52" fill="#0f172a" />
+  <circle cx="28" cy="26" r="6" fill="#3b82f6" />
+  <text x="44" y="31" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0.5">UML USE CASE DIAGRAM SPECIMEN</text>
+  <text x="1080" y="31" text-anchor="end" fill="#94a3b8" font-size="12" font-weight="500">ISO/IEC/IEEE 29148 Standard · CampusHub Architecture Specimen</text>
+
+  <!-- ================= SYSTEM BOUNDARY RECTANGLE ================= -->
+  <!-- Bounding Box: from x=200 to x=910 (width 710), y=70 to y=605 (height 535) -->
+  <rect x="200" y="70" width="710" height="535" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+  
+  <!-- Boundary Header Bar -->
+  <path d="M 200 84 Q 200 70 214 70 L 896 70 Q 910 70 910 84 L 910 110 L 200 110 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+  <text x="555" y="91" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700" letter-spacing="0.3">SYSTEM BOUNDARY: CampusHub Ordering &amp; Logistics Platform</text>
+  <text x="555" y="104" text-anchor="middle" fill="#64748b" font-size="10.5" font-style="italic">(Everything inside the box is software built by the development team)</text>
+
+  <!-- Subtle Column Dividers (Guidance Dotted Lines) -->
+  <line x1="455" y1="125" x2="455" y2="590" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />
+  <line x1="685" y1="125" x2="685" y2="590" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />
+  
+  <text x="325" y="126" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="0.5">PRIMARY USER USE CASES</text>
+  <text x="570" y="126" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="0.5">SUBROUTINES &amp; SERVICES</text>
+  <text x="795" y="126" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="0.5">ADMINISTRATIVE USE CASES</text>
+
+  <!-- ================= ASSOCIATION LINES (Drawn behind ovals) ================= -->
+  <!-- Student (Hub at 135, 320) connections -->
+  <!-- 1. To Browse Menu Items (325, 185) -->
+  <line x1="135" y1="310" x2="242" y2="195" stroke="#64748b" stroke-width="1.8" />
+  <!-- 2. To Place Order (325, 290) - Core flow line in bold blue -->
+  <line x1="135" y1="320" x2="230" y2="290" stroke="#2563eb" stroke-width="2.5" />
+  <!-- 3. To Track Order Status (325, 525) -->
+  <line x1="135" y1="335" x2="242" y2="515" stroke="#64748b" stroke-width="1.8" />
+
+  <!-- Administrator (Hub at 980, 200) connections -->
+  <!-- 1. To Manage Menu Items (795, 185) -->
+  <line x1="980" y1="195" x2="882" y2="188" stroke="#64748b" stroke-width="1.8" />
+  <!-- 2. To Generate Sales Reports (795, 295) -->
+  <line x1="980" y1="210" x2="882" y2="290" stroke="#64748b" stroke-width="1.8" />
+
+  <!-- Payment Gateway API (Hub at 935, 475) connection -->
+  <!-- To Process Payment (570, 395) -->
+  <line x1="935" y1="475" x2="660" y2="405" stroke="#059669" stroke-width="2" />
+
+  <!-- ================= RELATIONSHIP ARROWS (<<include>> and <<extend>>) ================= -->
+  <!-- <<include>> 1: Place Order (325, 290) -> Validate Cart Items (570, 250) -->
+  <!-- Base to Included: Arrowhead at Validate Cart -->
+  <path d="M 418 280 Q 465 260 482 255" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-include)" />
+  <rect x="420" y="248" width="68" height="17" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+  <text x="454" y="260" text-anchor="middle" fill="#2563eb" font-size="9.5" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- <<include>> 2: Place Order (325, 290) -> Process Payment (570, 395) -->
+  <!-- Base to Included: Arrowhead at Process Payment -->
+  <path d="M 410 310 Q 450 355 480 378" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-include)" />
+  <rect x="420" y="348" width="68" height="17" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+  <text x="454" y="360" text-anchor="middle" fill="#2563eb" font-size="9.5" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- <<extend>>: Apply Promo Voucher (325, 410) -> Place Order (325, 290) -->
+  <!-- CRITICAL UML RULE: Arrow points BACKWARD from Extension to Base! -->
+  <line x1="325" y1="382" x2="325" y2="328" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-extend)" />
+  <!-- Extend tag badge placed cleanly in the middle of arrow -->
+  <rect x="291" y="347" width="68" height="17" rx="4" fill="#ffffff" stroke="#fcd34d" stroke-width="1" />
+  <text x="325" y="359" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="700">&lt;&lt;extend&gt;&gt;</text>
+  <!-- Explicit condition note beside arrow with clear spacing -->
+  <g transform="translate(365, 344)">
+    <rect x="0" y="0" width="85" height="23" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" />
+    <text x="5" y="11" fill="#92400e" font-size="8" font-weight="700">Extension Condition:</text>
+    <text x="5" y="19" fill="#b45309" font-size="7.5" font-style="italic">[Valid Code Entered]</text>
+  </g>
+
+  <!-- ================= USE CASE OVALS (Inside Boundary) ================= -->
+  <!-- COLUMN 1: PRIMARY USER FLOWS -->
+  <!-- UC-1: Browse Menu Items -->
+  <g filter="url(#shadow)">
+    <ellipse cx="325" cy="185" rx="84" ry="25" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+    <text x="325" y="189" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Browse Menu Items</text>
+  </g>
+
+  <!-- UC-2: FOCAL BASE USE CASE: Place Order -->
+  <g filter="url(#shadow)">
+    <ellipse cx="325" cy="290" rx="92" ry="29" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+    <text x="325" y="289" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Place Order</text>
+    <text x="325" y="304" text-anchor="middle" fill="#2563eb" font-size="9" font-weight="600">(Core Sunny Path)</text>
+  </g>
+
+  <!-- UC-3: EXTENDING USE CASE: Apply Promo Voucher -->
+  <g filter="url(#shadow)">
+    <ellipse cx="325" cy="410" rx="86" ry="25" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <text x="325" y="414" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Apply Promo Voucher</text>
+  </g>
+
+  <!-- UC-4: Track Order Status -->
+  <g filter="url(#shadow)">
+    <ellipse cx="325" cy="525" rx="84" ry="25" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+    <text x="325" y="529" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Track Order Status</text>
+  </g>
+
+  <!-- COLUMN 2: SUBROUTINES & SERVICES -->
+  <!-- UC-5: Included: Validate Cart Items -->
+  <g filter="url(#shadow)">
+    <ellipse cx="570" cy="250" rx="84" ry="25" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+    <text x="570" y="249" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Validate Cart Items</text>
+    <text x="570" y="262" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="600">[Mandatory Step]</text>
+  </g>
+
+  <!-- UC-6: Included: Process Payment -->
+  <g filter="url(#shadow)">
+    <ellipse cx="570" cy="395" rx="88" ry="27" fill="#f0fdf4" stroke="#059669" stroke-width="2.2" />
+    <text x="570" y="394" text-anchor="middle" fill="#064e3b" font-size="12.5" font-weight="700">Process Payment</text>
+    <text x="570" y="407" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="600">[External Rail Hook]</text>
+  </g>
+
+  <!-- COLUMN 3: ADMINISTRATIVE FLOWS -->
+  <!-- UC-7: Manage Menu Items (Grouped CRUD) -->
+  <g filter="url(#shadow)">
+    <ellipse cx="795" cy="185" rx="84" ry="25" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="795" y="184" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Manage Menu Items</text>
+    <text x="795" y="197" text-anchor="middle" fill="#64748b" font-size="8.5">(Grouped CRUD)</text>
+  </g>
+
+  <!-- UC-8: Generate Sales Reports -->
+  <g filter="url(#shadow)">
+    <ellipse cx="795" cy="295" rx="84" ry="25" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="795" y="294" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Generate Reports</text>
+    <text x="795" y="307" text-anchor="middle" fill="#64748b" font-size="8.5">(Analytics &amp; Export)</text>
+  </g>
+
+  <!-- ================= ACTOR 1: Primary Actor (Student / Customer) ================= -->
+  <!-- Left Side: Center X = 105, Y = 280 -->
+  <g id="actor-student" transform="translate(105, 270)">
+    <!-- Stick Figure Body -->
+    <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+    <line x1="0" y1="16" x2="0" y2="54" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Arms -->
+    <line x1="-24" y1="30" x2="24" y2="30" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Legs -->
+    <line x1="0" y1="54" x2="-20" y2="94" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="0" y1="54" x2="20" y2="94" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Label -->
+    <text x="0" y="116" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Student / User</text>
+    <rect x="-48" y="123" width="96" height="19" rx="5" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1" />
+    <text x="0" y="136" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">PRIMARY ACTOR</text>
+  </g>
+
+  <!-- ================= ACTOR 2: Administrator ================= -->
+  <!-- Right Side Top: Center X = 1005, Y = 150 -->
+  <g id="actor-admin" transform="translate(1005, 150)">
+    <!-- Stick Figure Body -->
+    <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+    <line x1="0" y1="16" x2="0" y2="54" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Arms -->
+    <line x1="-24" y1="30" x2="24" y2="30" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Legs -->
+    <line x1="0" y1="54" x2="-20" y2="94" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="0" y1="54" x2="20" y2="94" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Label -->
+    <text x="0" y="116" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Administrator</text>
+    <rect x="-44" y="123" width="88" height="19" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="136" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">ADMIN ACTOR</text>
+  </g>
+
+  <!-- ================= ACTOR 3: Secondary Actor (Payment Gateway) ================= -->
+  <!-- Right Side Bottom: Center X = 1005, Y = 445 -->
+  <g id="actor-payment-gateway" transform="translate(1005, 445)">
+    <!-- Server / Gateway Box -->
+    <rect x="-56" y="-30" width="112" height="60" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="2.2" filter="url(#shadow)" />
+    <!-- Console Rack Lines & LEDs -->
+    <line x1="-42" y1="-14" x2="22" y2="-14" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+    <circle cx="36" cy="-14" r="2.5" fill="#059669" />
+    <line x1="-42" y1="-2" x2="22" y2="-2" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+    <circle cx="36" cy="-2" r="2.5" fill="#059669" />
+    <line x1="-42" y1="10" x2="22" y2="10" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+    <circle cx="36" cy="10" r="2.5" fill="#059669" />
+    <!-- Labels -->
+    <text x="0" y="46" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Payment Gateway</text>
+    <text x="0" y="59" text-anchor="middle" fill="#64748b" font-size="9.5">(PayMongo / GCash API)</text>
+    <rect x="-56" y="66" width="112" height="19" rx="5" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1" />
+    <text x="0" y="79" text-anchor="middle" fill="#15803d" font-size="9" font-weight="700">SECONDARY SYSTEM</text>
+  </g>
+
+  <!-- ================= LEGEND / DEFENSE CHEAT SHEET AT BOTTOM ================= -->
+  <!-- Positioned cleanly below the boundary rectangle (y=620 to 695) -->
+  <g transform="translate(40, 622)">
+    <rect x="0" y="0" width="1040" height="74" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="18" y="24" fill="#0f172a" font-size="11.5" font-weight="700" letter-spacing="0.5">PANEL DEFENSE CHEAT SHEET &amp; UML 2.5 NOTATION RULES:</text>
+    
+    <!-- Rule 1: Boundary Box -->
+    <g transform="translate(18, 38)">
+      <rect x="0" y="2" width="14" height="14" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+      <text x="22" y="14" fill="#334155" font-size="11.5"><tspan font-weight="700">System Boundary:</tspan> Scope box. Code you write is inside; users/APIs stay outside.</text>
+    </g>
+
+    <!-- Rule 2: Include -->
+    <g transform="translate(470, 38)">
+      <line x1="0" y1="9" x2="28" y2="9" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2" />
+      <polygon points="26,6 33,9 26,12" fill="#2563eb" />
+      <text x="40" y="14" fill="#2563eb" font-size="11.5"><tspan font-weight="700">&lt;&lt;include&gt;&gt;:</tspan> Mandatory sub-routine (Base ──► Included)</text>
+    </g>
+
+    <!-- Rule 3: Extend -->
+    <g transform="translate(790, 38)">
+      <line x1="0" y1="9" x2="28" y2="9" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2" />
+      <polygon points="26,6 33,9 26,12" fill="#d97706" />
+      <text x="40" y="14" fill="#b45309" font-size="11.5"><tspan font-weight="700">&lt;&lt;extend&gt;&gt;:</tspan> Optional branch (Extending ──► Base)</text>
+    </g>
+  </g>
+</svg>

@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Search,
   Users,
+  Workflow,
 } from "lucide-react";
 
 import { phaseMeta } from "@/content/phases";
@@ -25,6 +26,12 @@ const quickLinks = [
     label: "Phase roadmap",
     description: "Find out what to do next",
     icon: FileText,
+  },
+  {
+    href: "/diagrams",
+    label: "Diagram reference",
+    description: "Use case notation and how to draw one",
+    icon: Workflow,
   },
   {
     href: "/scc",
@@ -223,6 +230,7 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
                           "bg-phase-defend",
                         entry.kind === "standard" && "bg-primary",
                         entry.kind === "role" && "bg-muted-foreground",
+                        entry.kind === "diagram" && "bg-primary/60",
                         entry.kind === "scc" && "bg-phase-document",
                       )}
                     />
@@ -237,7 +245,9 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
                             ? "Standard · "
                             : entry.kind === "role"
                               ? "Role · "
-                              : "SCC · "}
+                              : entry.kind === "diagram"
+                                ? "Diagram · "
+                                : "SCC · "}
                         {entry.description}
                       </span>
                     </span>

@@ -34,7 +34,7 @@ export interface Guide extends GuideFrontmatter {
 
 export type GuideSummary = Omit<Guide, "content" | "headings">;
 
-export type SearchKind = "guide" | "standard" | "role" | "scc";
+export type SearchKind = "guide" | "standard" | "role" | "scc" | "diagram";
 
 export interface SearchEntry {
   slug: string;
@@ -91,6 +91,11 @@ export interface TemplateMeta {
   file: string;
   format: string;
   category: string;
+  code?: "MOA" | "SRS" | "SDD" | "SPMP" | "STD";
+  guideSlug?: string;
+  secondaryGuideSlug?: string;
+  standardSlug?: "srs" | "sdd" | "std" | "spmp";
+  schoolGuideUrl?: string;
 }
 
 export interface StandardSection {

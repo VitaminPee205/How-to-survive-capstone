@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 export const navItems = [
   { href: "/guides", label: "Guides" },
+  { href: "/diagrams", label: "Diagrams" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/scc", label: "SCC" },
   { href: "/standards", label: "Standards" },

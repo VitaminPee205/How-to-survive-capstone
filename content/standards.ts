@@ -394,6 +394,7 @@ export const standardsDocs: StandardsDoc[] = [
     template: "/reference/scc/ramstone-spmp.pdf",
     relatedGuides: [
       "how-to-write-an-srs-and-use-cases",
+      "choosing-an-sdlc-model",
       "team-charter-and-roles",
       "adviser-communication",
       "scoping-to-an-mvp",

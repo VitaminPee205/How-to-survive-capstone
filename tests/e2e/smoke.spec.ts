@@ -26,6 +26,7 @@ test("core pages render without console errors", async ({ page }) => {
     "/guides",
     "/guides/what-capstone-actually-is",
     "/guides/free-apis-and-cheap-hosting",
+    "/diagrams",
     "/roadmap",
     "/standards",
     "/standards/srs",

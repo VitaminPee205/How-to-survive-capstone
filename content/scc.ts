@@ -441,6 +441,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
     deliverables: [
       "2–3 candidate titles with a one-sentence innovation claim",
       "Problem, primary user, and scope summary for each title",
+      "Client lead and access notes (SCC office or external client)",
       "Panel feedback and approved working title",
       "Title revision log",
       "Group roles and adviser",
@@ -470,7 +471,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
       "Approved proposal",
       "Innovation claim and approved final title",
       "Proposal defense presentation and panel response",
-      "Signed client MOA",
+      "Confirmed client (SCC office or external) and signed MOA",
       "Group roles and adviser",
       "Initial scope, users, and constraints",
     ],
@@ -479,6 +480,7 @@ export const sccTimeline: SccTimelineMilestone[] = [
       "choosing-a-problem-worth-solving",
       "scoping-to-an-mvp",
       "writing-a-proposal-that-gets-approved",
+      "choosing-an-sdlc-model",
       "team-charter-and-roles",
     ],
     templateSlugs: ["scc-ramstone-moa"],
@@ -553,7 +555,12 @@ export const sccTimeline: SccTimelineMilestone[] = [
       "RAMSTONE SPMP template cross-check",
     ],
     documents: ["SPMP", "Document control"],
-    guideSlugs: ["team-charter-and-roles", "adviser-communication", "scoping-to-an-mvp"],
+    guideSlugs: [
+      "team-charter-and-roles",
+      "adviser-communication",
+      "scoping-to-an-mvp",
+      "choosing-an-sdlc-model",
+    ],
     templateSlugs: ["scc-ramstone-spmp"],
     roleFocus: {
       pm: "Owns the WBS, schedule, resources, risks, and change control.",

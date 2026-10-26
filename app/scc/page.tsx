@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  Building2,
   CalendarDays,
   CheckCircle2,
   Download,
   FileText,
   GraduationCap,
+  Handshake,
   ListChecks,
   Map,
   ShieldCheck,
@@ -268,6 +270,64 @@ export default function SccEditionPage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <section className="border-border bg-card/40 border-y">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
+              Client setup
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+              Who is your client?
+            </h2>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              The SCC edition needs a real client who can validate requirements, meet at
+              least twice, and sign the MOA. You have two common options:
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="border-border bg-card rounded-2xl border p-5">
+              <Building2 aria-hidden="true" className="text-primary size-5" />
+              <h3 className="mt-3 font-medium">Use the school as the client</h3>
+              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+                Work with an SCC office, department, library, clinic, registrar, or
+                student organization. The staff member who owns the process is the client,
+                provides the real workflow, and signs off.
+              </p>
+            </div>
+            <div className="border-border bg-card rounded-2xl border p-5">
+              <Handshake aria-hidden="true" className="text-primary size-5" />
+              <h3 className="mt-3 font-medium">Find a client you can reach</h3>
+              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+                Ask the PM or any teammate for a business, organization, or community
+                contact they already know. The client must be able to meet, explain the
+                current workaround, and confirm the scope.
+              </p>
+            </div>
+          </div>
+
+          <p className="text-muted-foreground mt-4 max-w-3xl text-xs leading-relaxed">
+            The PM owns client hunting and the MOA, but any team member can source the
+            lead. Avoid a client who cannot meet twice, cannot describe the workflow, or
+            expects the team to fund the project. See the{" "}
+            <Link
+              href="/roles/project-manager"
+              className="text-primary font-medium hover:underline"
+            >
+              PM playbook
+            </Link>{" "}
+            and the{" "}
+            <Link
+              href="/guides/writing-a-proposal-that-gets-approved"
+              className="text-primary font-medium hover:underline"
+            >
+              proposal guide
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

@@ -1,0 +1,76 @@
+[  -60505ms] [ERROR] Access to fetch at 'https://api.rlcdn.com/api/identity/envelope?pid=1258' from origin 'https://www.geeksforgeeks.org' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.geeksforgeeks.org/system-design/use-case-diagram/:0
+[  -60503ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.rlcdn.com/api/identity/envelope?pid=1258:0
+[  -61540ms] [LOG] Data Prefixing Patch Active: Requests will include /gfg-assets @ https://assets.geeksforgeeks.org/gfg-assets/_next/static/chunks/pages/_app-d79212caf51ec65d.js:5
+[  -60277ms] [LOG] Not enough<p>tags found.Expected:5,Found:0 @ https://cdnads.geeksforgeeks.org/gfg_ads.min.js?ver=0.1:67
+[  -60277ms] [LOG] Not enough<p>tags found.Expected:10,Found:0 @ https://cdnads.geeksforgeeks.org/gfg_ads.min.js?ver=0.1:67
+[  -59955ms] [WARNING] [GPT] PubAdsService.disableInitialLoad is deprecated, use googletag.setConfig({disableInitialLoad: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:22
+[  -59092ms] [LOG] Acceptable Ads: false @ https://assets.geeksforgeeks.org/gfg-assets/_next/static/chunks/pages/_app-d79212caf51ec65d.js:5
+[  -59090ms] [LOG] Acceptable Ads: false @ https://assets.geeksforgeeks.org/gfg-assets/_next/static/chunks/pages/_app-d79212caf51ec65d.js:5
+[  -58869ms] [WARNING] [GPT] Using deprecated googletag.encryptedSignalProviders. Please use googletag.secureSignalProviders instead.
+https://goo.gle/gpt-message#155 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:22
+[  -57654ms] [WARNING] Google Deploy of the SharedId library has been deprecated. Please select another option in the GAM UI. If you use Prebid, we suggest the Prebid.js UserId option. If you do not, you may configure GAM to allow Google to share a first party user identifier with OB and AB participants, which is either the publisherProvidedId or the __gads value when that is missing. @ https://cdn.jsdelivr.net/gh/prebid/shared-id/pubcid.js/docs/pubcid.min.js:0
+[  -56987ms] [WARNING] [GPT] Using deprecated googletag.encryptedSignalProviders. Please use googletag.secureSignalProviders instead.
+https://goo.gle/gpt-message#155 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:22
+[  -56562ms] [LOG] %cNovatiq: %c%s color:blue color:#997300 Novatiq core integration library version: 2.3.cdn @ https://cdn.fusion-platform.com/static/js/novatiq_gam_integration.min.js:0
+[  -54035ms] [WARNING] Invalid GPT fixed size specification: [] @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:18
+[  -54023ms] [WARNING] Invalid GPT fixed size specification: [] @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:18
+[  -54019ms] [WARNING] Invalid GPT fixed size specification: [] @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:18
+[  -50075ms] [WARNING] [GPT] Slot.updateTargetingFromMap is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610200101/pubads_impl.js?cb=122881774:22
+[  -45299ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ chrome-error://chromewebdata/:0
+[  -45205ms] [ERROR] Refused to display 'https://csync-apac.smilewanted.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'. @ chrome-error://chromewebdata/:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[     254ms] Failed to read a named property 'addEventListener' from 'Window': Blocked a frame with origin "https://370ade28844d4c701deea05a5ef8c8d6.safeframe.googlesyndication.com" from accessing a cross-origin frame.
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[     805ms] Failed to read a named property 'addEventListener' from 'Window': Blocked a frame with origin "https://370ade28844d4c701deea05a5ef8c8d6.safeframe.googlesyndication.com" from accessing a cross-origin frame.
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -42647ms] [ERROR] Failed to load resource: the server responded with a status of 451 () @ https://pippio.com/api/sync?pid=710914&_=2&it=4&iv=01cd3347f2db2c455e6264090bd098a1&it=4&iv=ebd02f3b4c53183d6539f7034e38b695c733c0a9&it=4&iv=de428ef7afc50b8dda966de99d3ea096c4d8a5ff2801bb114d454b2a8d3f1ba6&gdpr=0:0
+[  -42510ms] [ERROR] Failed to load resource: the server responded with a status of 451 () @ https://pippio.com/api/sync?pid=710914&_=4&it=4&it=4&it=4&iv=c45e57896afa3d4fe3498c36e4b63cbcc0d7fc404c0a6ff39201e6afa8547e06&gdpr=0:0
+[  -42647ms] [ERROR] Failed to load resource: the server responded with a status of 451 () @ https://pippio.com/api/sync?pid=710914&_=2&it=4&iv=01cd3347f2db2c455e6264090bd098a1&it=4&iv=ebd02f3b4c53183d6539f7034e38b695c733c0a9&it=4&iv=de428ef7afc50b8dda966de99d3ea096c4d8a5ff2801bb114d454b2a8d3f1ba6&gdpr=0:0
+[  -42510ms] [ERROR] Failed to load resource: the server responded with a status of 451 () @ https://pippio.com/api/sync?pid=710914&_=4&it=4&it=4&it=4&iv=c45e57896afa3d4fe3498c36e4b63cbcc0d7fc404c0a6ff39201e6afa8547e06&gdpr=0:0
+[    1255ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://visitor.omnitagjs.com/visitor/sync?uid=3496f2c9155784213a7b528f78bb441a&visitor=MN183BV9-1J-K3B1&name=RUBICON&gdpr=0&us_privacy=1---:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[  -47286ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v108.js:126
+[  -47277ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v108.js:111
+[  -44267ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.googletagservices.com/dcm/impl_v107.js:124
+[  -44255ms] [WARNING] Unrecognized feature: 'attribution-reporting'. @ https://www.googletagservices.com/dcm/impl_v107.js:109
+[  -37761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fw.adsafeprotected.com/amtjs?ias_tId=187&ias_cId=139252&ias_campId=9074272&ias_placementId=9202136&ias_advId=9970632&ias_creativeId=10917439&ias_impId=1560190657245609989&custom=dfc8f91d-ff5f-429f-b103-ed4739b353d5&custom2=05d6afa3-cb44-4e4c-9a03-05cd86c74cfb&custom3=p-55NyECWFJDPCA&xbundleId=&bidurl=https%3A%2F%2Fwww.geeksforgeeks.org%2Fsystem-design%2Fuse-case-diagram&ias_bundleId=:0
+[    4657ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://exchange.mediavine.com/usersync/redirect?partner=rubicon&partnerId=MN183BV9-1J-K3B1&gdpr=0&us_privacy=1---:0
+[   42290ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://secure.adnxs.com/getuidnb?https%3A%2F%2Fpixel.rubiconproject.com%2Ftap.php%3Fv%3D4894%26nid%3D1986%26put%3D$UID%26expires%3D30&gdpr=0&us_privacy=1---:0

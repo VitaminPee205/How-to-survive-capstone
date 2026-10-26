@@ -4,7 +4,8 @@ A practical, student-written field guide for capstone students, with an SCC IT e
 
 The site is an interactive guide hub with:
 
-- 17 MDX guides across four pillars: Process, Technical, Team, and Docs & Defense
+- 18 MDX guides across four pillars: Process, Technical, Team, and Docs & Defense
+- A diagram reference for UML use-case notation, a sample SVG, and a defense checklist
 - A first-visit school picker (school + place) that personalizes the header and the SCC edition
 - Email/password accounts with Supabase Auth (`/register`, `/login`, `/account`)
 - A profile with saved guides synced to Supabase

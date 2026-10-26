@@ -1,0 +1,164 @@
+---
+title: "Choosing an SDLC Model at the Start"
+description: "How to choose an SDLC model for a capstone, write the decision into the proposal and SPMP, and show the panel evidence that it is real."
+pillar: process
+phase: plan
+order: 5
+updated: "2026-10-25"
+tags: ["sdlc", "methodology", "agile", "scrum", "waterfall", "planning", "proposal", "spmp"]
+featured: false
+draft: false
+---
+
+Most capstone teams write "Agile" in the methodology section and then work however they already worked. The panel notices. A model is not a label you pick to satisfy a rubric; it is a commitment about how work moves from a requirement to evidence. Decide it in the first two weeks, write it down, and make the artifacts match.
+
+This guide covers the models worth considering, a short decision framework, where the decision belongs, and the evidence that proves you actually followed it.
+
+## What the panel is really asking
+
+When a panel asks about your SDLC model, they are not testing whether you memorized definitions. They are checking four things:
+
+- **How will you break the work down?** What is an iteration or phase, and what comes out of it?
+- **How will you know you are on schedule?** Which artifact shows progress before the deadline?
+- **What happens when a requirement changes?** Who approves it, and what gets re-estimated?
+- **Where is the evidence that this process ran?** Demos, logs, change history, test results.
+
+Answer those four and you can defend almost any model you choose. Skip them and "Agile" is just a word in a document.
+
+## The models without the mythology
+
+| Model | What it looks like | Fits when | Main capstone risk |
+| --- | --- | --- | --- |
+| Waterfall | Sequential phases with sign-off between them | Requirements are stable, the client is unavailable, the program expects formal phase gates | Late feedback; change is expensive |
+| Incremental | The system is delivered in complete slices | Scope is broad and you need working features early | Poorly chosen slices create integration debt |
+| Iterative | Requirements and design are refined in repeated cycles | The problem or UI is not fully understood yet | Endless refinement and scope creep |
+| Agile / Scrum | Timeboxed sprints with a review and retrospective | Requirements change and the team can demo weekly | Ceremony theater; "Agile" with no sprint evidence |
+| Kanban | Continuous flow with work-in-progress limits | Work arrives steadily, such as support or maintenance | Weak mapping to academic milestones |
+| Spiral | Risk-driven cycles, each ending in a review | One technical risk dominates the project | Overkill and heavy documentation for one term |
+| V-Model | Every build stage is paired with a test stage | The program is test-heavy or quality-critical | Documentation load; the demo comes late |
+| Prototype / RAD | Build a prototype, refine it with users | The client cannot state requirements without seeing something | A prototype mistaken for the finished product |
+| Hybrid / iterative-incremental | A documented baseline plus iterative build cycles | Most capstone projects | Boundaries blur if the hybrid is not written down |
+
+Two honest notes:
+
+- **Waterfall is not automatically wrong.** If requirements are fixed, the client is hard to reach, and your school expects phase gates, a sequential plan can be the lower-risk choice. Just protect time for feedback before the demo.
+- **Agile is not automatically right.** A three-person team with a fixed defense date does not need SAFe, story-point velocity, or four ceremonies a week. It needs short cycles, a working slice at the end of each one, and a record of what changed.
+
+## A decision you can defend
+
+Score each question for your team, then pick the model that fits the constraints rather than the one that sounds most modern.
+
+1. **How stable are the requirements?** Fixed and signed off points to Waterfall or V-Model. Changing or unclear points to iterative, Agile, or prototyping.
+2. **How often can you reach the client or adviser?** Weekly access supports short cycles. Rare access supports a documented baseline and fewer, larger reviews.
+3. **What is the team's experience?** A first capstone with three to five students is not the place for Spiral, SAFe, or a custom process. Pick something the team can run without a coach.
+4. **How formal is the documentation requirement?** If your program requires an SRS, SDD, STD, and SPMP, you need a baseline and change control even if you build iteratively. The model changes the cadence, not the obligation to document.
+5. **Where is the biggest risk?** If one technical unknown could sink the project, do that work first, whatever the model is called. If the UI is the unknown, prototype early.
+
+Write the answers down. They become the justification paragraph in your proposal and the assumptions section of your SPMP.
+
+## The default that fits most capstones
+
+For a typical capstone, an **iterative-incremental process with a documented baseline and a weekly demo** gives you the best trade-off:
+
+- **Baseline once, at the end of requirements.** Approve the SRS scope before the build accelerates. Changes after that go through a change log.
+- **Build in vertical slices.** Each cycle should produce something demonstrable: one use case end to end, not half of five layers.
+- **Demo every week.** A working slice and a five-line status beat a long explanation.
+- **Update documents at review gates.** The SRS, SDD, STD, and SPMP do not need daily edits; they need to be current at each gate.
+- **Keep the schedule visible.** Use the [SCC timeline](/scc/timeline) or your own milestone list, and mark what is done with evidence rather than optimism.
+
+This is a hybrid, and that is fine. Name it honestly in the proposal: "iterative-incremental with a documented baseline," not "Agile" followed by no iterations.
+
+<Callout type="tip" title="Pick one sentence and live by it">
+
+"The model is how we decide what to build next and how we prove it works." If a ceremony, tool, or document does not help with one of those two jobs, it is optional.
+
+</Callout>
+
+## Write it in two places, not everywhere
+
+The decision belongs in the proposal and the project management plan. It does not belong in the SRS or SDD, which describe the product.
+
+### 1. Proposal methodology
+
+Add a short subsection with six lines:
+
+- **Model:** the name and a one-sentence description.
+- **Why:** the constraint that made this the right fit.
+- **Cycle:** the length of an iteration or phase.
+- **Roles:** who runs the review, who owns the backlog, who tests.
+- **Artifacts:** what each cycle produces.
+- **Change rule:** how a new requirement enters the plan.
+
+A paragraph you can adapt:
+
+> We will use a two-week iterative-incremental process with a documented baseline. Each iteration ends with a working vertical slice and a demo to the adviser. Requirements are baselined in the SRS at the requirements review; changes go through the change log and are re-estimated in the SPMP. Quality gates follow the entry and exit criteria in the STD.
+
+That paragraph connects the process to the documents the panel already expects. See [Writing a Proposal That Gets Approved](/guides/writing-a-proposal-that-gets-approved) for the rest of the methodology section.
+
+### 2. SPMP baseline
+
+The [SPMP](/standards/spmp) is where the model becomes a plan. Reflect the choice in:
+
+- **WBS and schedule:** iterations or phases with dates, not a feature list with no cadence.
+- **Review gates:** the requirement, design, test-readiness, and plan-baseline reviews.
+- **Risk register:** the risks the model is supposed to reduce.
+- **Communication plan:** the weekly demo or status report the model depends on.
+- **Change control:** who approves a change and where the record lives.
+
+### Why not the SRS or SDD?
+
+Those documents answer "what must the system do" and "how is it designed." Your sprint calendar does not belong in either. The SRS change history and the SDD decision log are evidence that the process ran, but the process narrative belongs in the proposal and SPMP.
+
+## Evidence that the model was real
+
+Panels do not grade your tool. They grade whether the artifacts match the claims. Keep a small evidence trail:
+
+- **Iteration log:** date, planned slice, what was actually demoed, what slipped.
+- **Decision log:** the decision, the alternatives, the owner, and the date.
+- **Change history:** every scope change with who requested it and what was re-estimated.
+- **Test evidence:** the test cases and results produced in that iteration.
+- **Weekly status:** five lines shared with the adviser or client.
+- **Board screenshot:** done, doing, and blocked, included in the appendix if your program allows it.
+
+If the model is Waterfall, the evidence is phase sign-offs and review minutes. If it is Scrum, the evidence is sprint reviews and a backlog that changed. Either way, the artifacts must exist.
+
+## Model choice changes the schedule
+
+| Model | What must appear in the timeline | What can wait |
+| --- | --- | --- |
+| Waterfall | Phase gates, sign-offs, document reviews | A working demo until late in the build |
+| Incremental | Slice order, integration points, demo dates | Final polish until the last slice |
+| Agile / Scrum | Sprint dates, reviews, retrospectives | A complete document set until the gates |
+| Kanban | Flow metrics and milestone mapping | Sprint-style reporting |
+| V-Model | A test stage paired with every build stage | Late integration and demo |
+| Prototype / RAD | User testing rounds and revisions | Production hardening |
+
+Build the timeline backward from the defense date. If the model cannot fit the academic calendar, the model is wrong for the capstone, not the other way around.
+
+## Common mistakes
+
+- **Naming a model without changing behavior.** If nothing about your meetings, work order, or evidence changed, you did not adopt a model.
+- **Claiming Scrum with no sprints.** No reviews, no roles, no backlog, no evidence.
+- **Choosing Spiral or SAFe to sound advanced.** Complexity is a cost, and the panel can ask you to explain it.
+- **Letting the model override the academic calendar.** The defense date does not move because an iteration is unfinished.
+- **Documenting ceremonies nobody attends.** A retro log written the night before the defense is not evidence.
+- **Skipping change control.** The first client change exposes whether the process was real.
+
+## Panel questions to prepare
+
+- Why did you choose this model for this project and this team?
+- Walk me through one iteration from planned work to demo evidence.
+- What happens when the client changes a requirement after the baseline?
+- How would your project have failed differently under Waterfall?
+- Which artifacts prove the process ran, not just the product?
+- What would you change about the process if you started again?
+
+<KeyTakeaway>
+
+Choose the SDLC model that fits your requirements, client access, team experience, and documentation obligations. Write it in the proposal and SPMP, run it visibly, and keep the evidence. The panel is checking whether your process is real, not whether it is fashionable.
+
+</KeyTakeaway>
+
+## Next step
+
+Write the methodology into the proposal with [Writing a Proposal That Gets Approved](/guides/writing-a-proposal-that-gets-approved), assign the roles in [Team Charter and Roles](/guides/team-charter-and-roles), then baseline the cadence in the [SPMP](/standards/spmp).

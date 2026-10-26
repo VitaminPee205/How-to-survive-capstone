@@ -1,0 +1,447 @@
+- generic [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link "Capstone Survival Guide" [ref=f1e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]: Capstone
+          - generic [ref=f1e12]: Survival Guide
+      - navigation "Main navigation" [ref=f1e13]:
+        - list [ref=f1e14]:
+          - listitem [ref=f1e15]:
+            - link "Guides" [ref=f1e16] [cursor=pointer]:
+              - /url: /guides
+          - listitem [ref=f1e17]:
+            - link "Diagrams" [ref=f1e18] [cursor=pointer]:
+              - /url: /diagrams
+          - listitem [ref=f1e19]:
+            - link "Roadmap" [ref=f1e20] [cursor=pointer]:
+              - /url: /roadmap
+          - listitem [ref=f1e543]:
+            - link "SCC" [ref=f1e544] [cursor=pointer]:
+              - /url: /scc
+          - listitem [ref=f1e21]:
+            - link "Standards" [ref=f1e22] [cursor=pointer]:
+              - /url: /standards
+          - listitem [ref=f1e23]:
+            - link "Templates" [ref=f1e24] [cursor=pointer]:
+              - /url: /templates
+      - generic [ref=f1e25]:
+        - link "Profile for cpidor72@gmail.com" [ref=f1e545] [cursor=pointer]:
+          - /url: /account
+          - generic [aria-hidden] [ref=f1e546]: C
+        - button "SCC — Saint Columban College — Pagadian City — change school" [ref=f1e547]:
+          - generic [ref=f1e31]: SCC
+        - button "Search the site" [ref=f1e32]
+        - button "Toggle color theme" [ref=f1e37]
+  - main [ref=f1e38]:
+    - generic [ref=f1e39]:
+      - generic [ref=f1e42]:
+        - generic [ref=f1e43]: Diagram reference · UML
+        - heading "Draw the use case diagram before you build." [level=1] [ref=f1e48]: Draw the use case diagrambefore you build.
+        - paragraph [ref=f1e49]: A use case diagram is the fastest way to show what your system does, who uses it, and where the scope ends. Use this reference to build one the panel can audit against your SRS.
+        - generic [ref=f1e50]:
+          - link "Jump to the steps" [ref=f1e51] [cursor=pointer]:
+            - /url: "#how-to-make-one"
+          - link "Read the SRS guide" [ref=f1e52] [cursor=pointer]:
+            - /url: /guides/how-to-write-an-srs-and-use-cases
+          - link "GeeksforGeeks reference" [ref=f1e53] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/system-design/use-case-diagram/
+        - paragraph [ref=f1e54]: The notation summary below is adapted from the GeeksforGeeks UML reference. Your adviser and program handbook decide the required format.
+      - generic [ref=f1e56]:
+        - generic [ref=f1e57]:
+          - heading "What it is for" [level=2] [ref=f1e58]
+          - paragraph [ref=f1e59]: "A UML use case diagram shows how actors interact with the system and which goals the system supports. It is a behavioral view: it does not show class structure, database tables, or the order of requests inside a flow."
+          - generic [ref=f1e60]:
+            - generic [ref=f1e61]:
+              - heading "Requirements gathering" [level=3] [ref=f1e62]
+              - paragraph [ref=f1e63]: Turn interviews and observation notes into a short list of goals the system must support.
+            - generic [ref=f1e64]:
+              - heading "Stakeholder communication" [level=3] [ref=f1e65]
+              - paragraph [ref=f1e66]: Give the client and panel one picture that shows what the system does without implementation detail.
+            - generic [ref=f1e67]:
+              - heading "System design and planning" [level=3] [ref=f1e68]
+              - paragraph [ref=f1e69]: Use the use cases as the unit for estimation, sprint slicing, and test planning.
+            - generic [ref=f1e70]:
+              - heading "Defining system boundaries" [level=3] [ref=f1e71]
+              - paragraph [ref=f1e72]: Show what is inside your scope and which external services or people stay outside it.
+        - figure [ref=f1e73]:
+          - paragraph [ref=f1e75]: Sample diagram · System boundary and actors
+          - img "Sample UML use case diagram showing actors outside a system boundary and use cases inside, with include and extend relationships." [ref=f1e77]
+          - generic [ref=f1e78]:
+            - text: Figure 1. A use case diagram specimen. Replace the actors and use cases with your own capstone scope; keep the conventions.
+            - link "Open the full-size SVG" [ref=f1e79] [cursor=pointer]:
+              - /url: /diagrams/use-case-diagram-sample.svg
+      - generic [ref=f1e85]:
+        - generic [ref=f1e86]:
+          - paragraph [ref=f1e87]: Notation
+          - heading "The seven symbols that matter" [level=2] [ref=f1e88]
+          - paragraph [ref=f1e89]: Learn the symbol, the meaning, and the rule. Most lost points come from mixing up include, extend, and plain associations.
+        - table [ref=f1e91]:
+          - rowgroup [ref=f1e92]:
+            - row [ref=f1e93]:
+              - columnheader "Element" [ref=f1e94]
+              - columnheader "Notation" [ref=f1e95]
+              - columnheader "Meaning" [ref=f1e96]
+              - columnheader "Rule" [ref=f1e97]
+          - rowgroup [ref=f1e98]:
+            - row [ref=f1e99]:
+              - cell "Actor" [ref=f1e100]
+              - cell "Stick figure (human) or labelled box (external system)" [ref=f1e101]
+              - 'cell "An external entity that interacts with the system: a user role, another system, or a device." [ref=f1e102]'
+              - cell "Actors stay outside the system boundary. Name roles, not individuals." [ref=f1e103]
+            - row [ref=f1e104]:
+              - cell "Use case" [ref=f1e105]
+              - cell "Oval with a verb + noun name" [ref=f1e106]
+              - cell "A complete goal an actor can achieve with the system, such as Manage Products or Place Order." [ref=f1e107]
+              - cell "Name the highest-level goal, not a screen or a single CRUD step." [ref=f1e108]
+            - row [ref=f1e109]:
+              - cell "System boundary" [ref=f1e110]
+              - cell "Rectangle with the system name at the top" [ref=f1e111]
+              - cell "The scope of the software you are responsible for building." [ref=f1e112]
+              - cell "Only use cases go inside. Never put actors, databases, or third-party services inside." [ref=f1e113]
+            - row [ref=f1e114]:
+              - cell "Association" [ref=f1e115]
+              - cell "Solid line between an actor and a use case" [ref=f1e116]
+              - cell "Shows that the actor communicates with the use case." [ref=f1e117]
+              - cell "Do not connect two use cases with a plain association line." [ref=f1e118]
+            - row [ref=f1e119]:
+              - cell "Include" [ref=f1e120]
+              - 'cell "Dashed arrow labelled <<include>>: base → included" [ref=f1e121]'
+              - cell "Mandatory shared behavior. The base use case cannot complete without the included one." [ref=f1e122]
+              - cell "Arrow points from the base use case to the included use case." [ref=f1e123]
+            - row [ref=f1e124]:
+              - cell "Extend" [ref=f1e125]
+              - 'cell "Dashed arrow labelled <<extend>>: extension → base" [ref=f1e126]'
+              - cell "Optional or conditional behavior that runs only at an extension point." [ref=f1e127]
+              - cell "Arrow points from the extending use case back to the base use case." [ref=f1e128]
+            - row [ref=f1e129]:
+              - cell "Generalization" [ref=f1e130]
+              - cell "Solid line with a hollow triangular arrowhead to the parent" [ref=f1e131]
+              - cell "An is-a relationship where a child specializes a parent actor or use case." [ref=f1e132]
+              - cell "Use sparingly. A wrong generalization is worse than no generalization." [ref=f1e133]
+        - generic [ref=f1e134]:
+          - 'heading "The panel question: include vs extend" [level=3] [ref=f1e135]'
+          - generic [ref=f1e140]:
+            - generic [ref=f1e141]:
+              - code [ref=f1e142]: <<include>>
+              - paragraph [ref=f1e143]: Base use case → Included use case
+              - paragraph [ref=f1e144]: "Mandatory. The base goal cannot finish without it. Example: Process Checkout → Validate Cart Items."
+            - generic [ref=f1e145]:
+              - code [ref=f1e146]: <<extend>>
+              - paragraph [ref=f1e147]: Extending use case → Base use case
+              - paragraph [ref=f1e148]: "Optional or conditional. It runs only at an extension point. Example: Apply Discount → Compute Total."
+      - generic [ref=f1e149]:
+        - generic [ref=f1e150]:
+          - paragraph [ref=f1e151]: Step by step
+          - heading "How to make one" [level=2] [ref=f1e152]
+          - paragraph [ref=f1e153]: Do this before the build starts and update it at every requirements review. The diagram should be readable in under a minute.
+        - list [ref=f1e154]:
+          - listitem [ref=f1e155]:
+            - generic [ref=f1e156]: "01"
+            - generic [ref=f1e157]:
+              - heading "Write the scope in one sentence" [level=3] [ref=f1e158]
+              - paragraph [ref=f1e159]: Name the system, the primary user, and the problem it solves. If the sentence is vague, the diagram will be vague too.
+          - listitem [ref=f1e160]:
+            - generic [ref=f1e161]: "02"
+            - generic [ref=f1e162]:
+              - heading "List the actors" [level=3] [ref=f1e163]
+              - paragraph [ref=f1e164]: Separate primary actors (the people who start a goal) from secondary actors (services or devices the system depends on). Keep every actor outside the boundary.
+          - listitem [ref=f1e165]:
+            - generic [ref=f1e166]: "03"
+            - generic [ref=f1e167]:
+              - heading "Name the use cases at goal level" [level=3] [ref=f1e168]
+              - paragraph [ref=f1e169]: Use a verb and a noun. Prefer Manage Products over Display Product, and one Manage use case over four CRUD ellipses.
+          - listitem [ref=f1e170]:
+            - generic [ref=f1e171]: "04"
+            - generic [ref=f1e172]:
+              - heading "Draw the system boundary" [level=3] [ref=f1e173]
+              - paragraph [ref=f1e174]: Put the system name at the top and place only the use cases inside the rectangle. If a database or API is inside, move it out.
+          - listitem [ref=f1e175]:
+            - generic [ref=f1e176]: "05"
+            - generic [ref=f1e177]:
+              - heading "Connect actors to the use cases they trigger" [level=3] [ref=f1e178]
+              - paragraph [ref=f1e179]: Draw a solid association line only where the actor actually communicates with the system. Actors do not need a line to every use case.
+          - listitem [ref=f1e180]:
+            - generic [ref=f1e181]: "06"
+            - generic [ref=f1e182]:
+              - heading "Add include and extend only where they are true" [level=3] [ref=f1e183]
+              - paragraph [ref=f1e184]: If the base goal cannot finish without the behavior, use include. If the behavior is optional or conditional, use extend. Get the arrow direction right.
+          - listitem [ref=f1e185]:
+            - generic [ref=f1e186]: "07"
+            - generic [ref=f1e187]:
+              - heading "Check every ellipse against Section 3.2" [level=3] [ref=f1e188]
+              - paragraph [ref=f1e189]: Each use case in the diagram needs a matching specification with an actor, preconditions, main flow, alternates, and postconditions. A diagram without specifications is decoration.
+          - listitem [ref=f1e190]:
+            - generic [ref=f1e191]: "08"
+            - generic [ref=f1e192]:
+              - heading "Caption, version, and re-check" [level=3] [ref=f1e193]
+              - paragraph [ref=f1e194]: Add a figure number and caption, put the diagram in the SRS appendix, and update it whenever a requirement changes. An outdated diagram is a defense trap.
+        - paragraph [ref=f1e196]: "Tools: Draw.io is free, open source, and works offline. Lucidchart, Microsoft Visio, and SmartDraw are common alternatives. The tool does not matter; the notation and the traceable use cases do."
+      - generic [ref=f1e197]:
+        - generic [ref=f1e198]:
+          - paragraph [ref=f1e199]: The full diagram set
+          - heading "The other diagrams the panel expects" [level=2] [ref=f1e200]
+          - paragraph [ref=f1e201]: The Developer role owns five diagrams. The use case diagram sets the scope; the other four live in the SDD and explain how the system is built. Reuse the same names in the SRS, SDD, STD, and code.
+          - link "Open the Developer playbook" [ref=f1e202] [cursor=pointer]:
+            - /url: /roles/developer
+        - generic [ref=f1e205]:
+          - article [ref=f1e206]:
+            - generic [ref=f1e213]:
+              - generic [ref=f1e214]:
+                - heading "Use case diagram" [level=3] [ref=f1e215]
+                - generic [ref=f1e216]: SRS
+              - paragraph [ref=f1e217]: Defines the system boundary, the actors, and the functional scope the panel will grade.
+            - generic [ref=f1e218]:
+              - generic [ref=f1e219]:
+                - term [ref=f1e220]: Answers
+                - definition [ref=f1e221]: Who uses the system, what goals does it support, and where is the scope boundary?
+              - generic [ref=f1e222]:
+                - term [ref=f1e223]: Produces
+                - definition [ref=f1e224]: Actors, system boundary, use case ovals, and include or extend relationships.
+            - generic [ref=f1e225]:
+              - link "SRS standard" [ref=f1e226] [cursor=pointer]:
+                - /url: /standards/srs
+              - link "SRS template (PDF)" [ref=f1e229] [cursor=pointer]:
+                - /url: /reference/scc/ramstone-srs.pdf
+              - link "SRS guide" [ref=f1e233] [cursor=pointer]:
+                - /url: /guides/how-to-write-an-srs-and-use-cases
+          - article [ref=f1e234]:
+            - generic [ref=f1e247]:
+              - generic [ref=f1e248]:
+                - heading "Class diagram" [level=3] [ref=f1e249]
+                - generic [ref=f1e250]: SDD
+              - paragraph [ref=f1e251]: Turns the nouns in the requirements into models, tables, relationships, and constraints.
+            - generic [ref=f1e252]:
+              - generic [ref=f1e253]:
+                - term [ref=f1e254]: Answers
+                - definition [ref=f1e255]: What are the entities in the domain, what do they hold, and how are they related?
+              - generic [ref=f1e256]:
+                - term [ref=f1e257]: Produces
+                - definition [ref=f1e258]: Classes or entities, attributes, methods, multiplicities, and associations.
+            - generic [ref=f1e259]:
+              - link "SDD standard" [ref=f1e260] [cursor=pointer]:
+                - /url: /standards/sdd
+              - link "SDD template (PDF)" [ref=f1e263] [cursor=pointer]:
+                - /url: /reference/scc/ramstone-sdd.pdf
+              - link "Architecture guide" [ref=f1e267] [cursor=pointer]:
+                - /url: /guides/architecture-101-for-capstones
+          - article [ref=f1e268]:
+            - generic [ref=f1e275]:
+              - generic [ref=f1e276]:
+                - heading "Sequence diagram" [level=3] [ref=f1e277]
+                - generic [ref=f1e278]: SDD
+              - paragraph [ref=f1e279]: Shows the step-by-step message flow for one use case, including frontend, API, service, and database calls.
+            - generic [ref=f1e280]:
+              - generic [ref=f1e281]:
+                - term [ref=f1e282]: Answers
+                - definition [ref=f1e283]: In what order do the parts of the system talk to each other for one use case?
+              - generic [ref=f1e284]:
+                - term [ref=f1e285]: Produces
+                - definition [ref=f1e286]: Lifelines, messages, activation bars, and alternate or error paths.
+            - generic [ref=f1e287]:
+              - link "SDD standard" [ref=f1e288] [cursor=pointer]:
+                - /url: /standards/sdd
+              - link "SDD template (PDF)" [ref=f1e291] [cursor=pointer]:
+                - /url: /reference/scc/ramstone-sdd.pdf
+              - link "Architecture guide" [ref=f1e295] [cursor=pointer]:
+                - /url: /guides/architecture-101-for-capstones
+          - article [ref=f1e296]:
+            - generic [ref=f1e303]:
+              - generic [ref=f1e304]:
+                - heading "Activity diagram" [level=3] [ref=f1e305]
+                - generic [ref=f1e306]: SDD
+              - paragraph [ref=f1e307]: Shows the workflow, decisions, and alternate paths for a business process.
+            - generic [ref=f1e308]:
+              - generic [ref=f1e309]:
+                - term [ref=f1e310]: Answers
+                - definition [ref=f1e311]: What decisions, parallel paths, and handoffs exist inside a workflow?
+              - generic [ref=f1e312]:
+                - term [ref=f1e313]: Produces
+                - definition [ref=f1e314]: Initial and final nodes, actions, decision diamonds, guards, and swimlanes.
+            - generic [ref=f1e315]:
+              - link "SDD standard" [ref=f1e316] [cursor=pointer]:
+                - /url: /standards/sdd
+              - link "SDD template (PDF)" [ref=f1e319] [cursor=pointer]:
+                - /url: /reference/scc/ramstone-sdd.pdf
+              - link "Architecture guide" [ref=f1e323] [cursor=pointer]:
+                - /url: /guides/architecture-101-for-capstones
+          - article [ref=f1e324]:
+            - generic [ref=f1e333]:
+              - generic [ref=f1e334]:
+                - heading "Collaboration diagram" [level=3] [ref=f1e335]
+                - generic [ref=f1e336]: SDD
+              - paragraph [ref=f1e337]: Shows how objects work together to carry out a use case when the relationships matter more than the timeline.
+            - generic [ref=f1e338]:
+              - generic [ref=f1e339]:
+                - term [ref=f1e340]: Answers
+                - definition [ref=f1e341]: Which objects cooperate to carry out a use case, and through which links?
+              - generic [ref=f1e342]:
+                - term [ref=f1e343]: Produces
+                - definition [ref=f1e344]: Objects, links, and numbered messages that show how they work together.
+            - generic [ref=f1e345]:
+              - link "SDD standard" [ref=f1e346] [cursor=pointer]:
+                - /url: /standards/sdd
+              - link "SDD template (PDF)" [ref=f1e349] [cursor=pointer]:
+                - /url: /reference/scc/ramstone-sdd.pdf
+              - link "Architecture guide" [ref=f1e353] [cursor=pointer]:
+                - /url: /guides/architecture-101-for-capstones
+        - generic [ref=f1e354]:
+          - text: The use case diagram is covered in full
+          - link "above" [ref=f1e355] [cursor=pointer]:
+            - /url: "#use-case-diagram"
+          - text: . The other four belong in the SDD design views.
+      - generic [ref=f1e357]:
+        - generic [ref=f1e358]:
+          - heading "Defense-ready checklist" [level=2] [ref=f1e359]
+          - list [ref=f1e363]:
+            - listitem [ref=f1e364]: Every actor is outside the system boundary.
+            - listitem [ref=f1e368]: Every use case is inside the boundary and named as a goal.
+            - listitem [ref=f1e372]: Each use case has a Section 3.2 specification and at least one test case.
+            - listitem [ref=f1e376]: Include and extend arrows point in the correct direction.
+            - listitem [ref=f1e380]: "There is no CRUD explosion: one Manage style use case instead of four per entity."
+            - listitem [ref=f1e384]: Actor and use case names match the SRS, SDD, and STD.
+            - listitem [ref=f1e388]: The figure has a number, caption, and legend.
+            - listitem [ref=f1e392]: The diagram is current after the latest requirement change.
+        - generic [ref=f1e396]:
+          - heading "Common mistakes" [level=2] [ref=f1e397]
+          - list [ref=f1e398]:
+            - listitem [ref=f1e399]:
+              - generic [aria-hidden] [ref=f1e400]: ×
+              - text: Adding too much detail until the picture becomes unreadable.
+            - listitem [ref=f1e401]:
+              - generic [aria-hidden] [ref=f1e402]: ×
+              - text: Drawing unclear or missing association lines.
+            - listitem [ref=f1e403]:
+              - generic [aria-hidden] [ref=f1e404]: ×
+              - text: Using different names for the same actor or use case across documents.
+            - listitem [ref=f1e405]:
+              - generic [aria-hidden] [ref=f1e406]: ×
+              - text: Misusing generalization and inheritance.
+            - listitem [ref=f1e407]:
+              - generic [aria-hidden] [ref=f1e408]: ×
+              - text: Failing to define the system boundary, which makes the scope look unlimited.
+            - listitem [ref=f1e409]:
+              - generic [aria-hidden] [ref=f1e410]: ×
+              - text: Treating the diagram as a one-time artifact and never updating it.
+      - generic [ref=f1e412]:
+        - generic [ref=f1e413]:
+          - paragraph [ref=f1e414]: Templates and standards
+          - heading "Wire the diagram to the document" [level=2] [ref=f1e415]
+          - paragraph [ref=f1e416]: The use case diagram belongs in the SRS; the class, sequence, activity, and collaboration diagrams belong in the SDD. Open the matching PDF example and standard before you draw, and keep the names identical across all of them.
+        - generic [ref=f1e417]:
+          - link [ref=f1e418] [cursor=pointer]:
+            - /url: /templates
+            - heading "All templates" [level=3] [ref=f1e422]
+            - paragraph [ref=f1e423]: The five RAMSTONE PDF examples, wired with their writing guides, standards, and review criteria.
+            - generic [ref=f1e424]: Browse the set
+          - link [ref=f1e427] [cursor=pointer]:
+            - /url: /reference/scc/ramstone-srs.pdf
+            - heading "SRS example · 42p" [level=3] [ref=f1e431]
+            - paragraph [ref=f1e432]: Use-case specifications and Appendix 4.1, wired to the SRS standard.
+            - generic [ref=f1e433]: Open the SRS PDF
+          - link [ref=f1e438] [cursor=pointer]:
+            - /url: /reference/scc/ramstone-sdd.pdf
+            - heading "SDD example · 135p" [level=3] [ref=f1e442]
+            - paragraph [ref=f1e443]: Class, sequence, activity, and collaboration diagrams, plus the ERD and API contracts.
+            - generic [ref=f1e444]: Open the SDD PDF
+        - generic [ref=f1e449]:
+          - link "SRS standard" [ref=f1e450] [cursor=pointer]:
+            - /url: /standards/srs
+          - link "SDD standard" [ref=f1e451] [cursor=pointer]:
+            - /url: /standards/sdd
+          - link "SCC SRS guide" [ref=f1e452] [cursor=pointer]:
+            - /url: /scc/srs
+          - link "Architecture guide" [ref=f1e453] [cursor=pointer]:
+            - /url: /guides/architecture-101-for-capstones
+      - generic [ref=f1e454]:
+        - generic [ref=f1e455]:
+          - link [ref=f1e456] [cursor=pointer]:
+            - /url: /guides/how-to-write-an-srs-and-use-cases
+            - heading "Use cases in the SRS" [level=2] [ref=f1e462]
+            - paragraph [ref=f1e463]: How each ellipse becomes a Section 3.2 specification and ripples into the SDD and STD.
+            - generic [ref=f1e464]: Read the guide
+          - link [ref=f1e467] [cursor=pointer]:
+            - /url: /standards/srs
+            - heading "SRS review gate" [level=2] [ref=f1e471]
+            - paragraph [ref=f1e472]: The requirements checklist, entry and exit criteria, and the panel questions for the SRS.
+            - generic [ref=f1e473]: Open the standard
+          - link [ref=f1e476] [cursor=pointer]:
+            - /url: /scc/srs
+            - heading "SCC SRS and PDF" [level=2] [ref=f1e480]
+            - paragraph [ref=f1e481]: The SCC BSIT SRS skeleton and the RAMSTONE PDF example with use-case specifications.
+            - generic [ref=f1e482]: Open the SCC edition
+        - paragraph [ref=f1e486]:
+          - text: "Reference: the notation summary and common mistakes on this page are adapted from"
+          - 'link "GeeksforGeeks: Use Case Diagram" [ref=f1e487] [cursor=pointer]':
+            - /url: https://www.geeksforgeeks.org/system-design/use-case-diagram/
+          - text: . Use it to check notation, then write the content specific to your own capstone.
+  - contentinfo [ref=f1e488]:
+    - generic [ref=f1e489]:
+      - generic [ref=f1e490]:
+        - link "Capstone Survival Guide" [ref=f1e491] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f1e496]:
+            - generic [ref=f1e497]: Capstone
+            - generic [ref=f1e498]: Survival Guide
+        - paragraph [ref=f1e499]: A practical field guide for capstone students, with an SCC IT edition. Plan the work, build the smallest thing that proves the point, and walk into the defense prepared.
+        - paragraph [ref=f1e500]: Unofficial student resource. Not affiliated with or endorsed by SCC. Always follow your official capstone handbook and your adviser's instructions.
+      - navigation "Explore" [ref=f1e501]:
+        - heading "Explore" [level=2] [ref=f1e502]
+        - list [ref=f1e503]:
+          - listitem [ref=f1e504]:
+            - link "All guides" [ref=f1e505] [cursor=pointer]:
+              - /url: /guides
+          - listitem [ref=f1e506]:
+            - link "Diagram reference" [ref=f1e507] [cursor=pointer]:
+              - /url: /diagrams
+          - listitem [ref=f1e508]:
+            - link "Phase roadmap" [ref=f1e509] [cursor=pointer]:
+              - /url: /roadmap
+          - listitem [ref=f1e548]:
+            - link "SCC IT edition" [ref=f1e549] [cursor=pointer]:
+              - /url: /scc
+          - listitem [ref=f1e550]:
+            - link "SCC SRS" [ref=f1e551] [cursor=pointer]:
+              - /url: /scc/srs
+          - listitem [ref=f1e552]:
+            - link "SCC timeline" [ref=f1e553] [cursor=pointer]:
+              - /url: /scc/timeline
+          - listitem [ref=f1e510]:
+            - link "Standards track" [ref=f1e511] [cursor=pointer]:
+              - /url: /standards
+          - listitem [ref=f1e512]:
+            - link "Templates" [ref=f1e513] [cursor=pointer]:
+              - /url: /templates
+      - navigation "Resources" [ref=f1e514]:
+        - heading "Resources" [level=2] [ref=f1e515]
+        - list [ref=f1e516]:
+          - listitem [ref=f1e517]:
+            - link "Role playbooks" [ref=f1e518] [cursor=pointer]:
+              - /url: /roles
+          - listitem [ref=f1e519]:
+            - link "Traceability matrix" [ref=f1e520] [cursor=pointer]:
+              - /url: /standards/traceability
+          - listitem [ref=f1e521]:
+            - link "Readiness quiz" [ref=f1e522] [cursor=pointer]:
+              - /url: /quiz
+          - listitem [ref=f1e523]:
+            - link "FAQ" [ref=f1e524] [cursor=pointer]:
+              - /url: /faq
+          - listitem [ref=f1e525]:
+            - link "Glossary" [ref=f1e526] [cursor=pointer]:
+              - /url: /glossary
+          - listitem [ref=f1e527]:
+            - link "About this project" [ref=f1e528] [cursor=pointer]:
+              - /url: /about
+    - generic [ref=f1e530]:
+      - paragraph [ref=f1e531]: Created by Rendonn Clyde M. Pidor.
+      - paragraph [ref=f1e532]:
+        - text: Open for collaboration and updates.
+        - link "Email me" [ref=f1e533] [cursor=pointer]:
+          - /url: mailto:cpidor72@gmail.com
+        - text: when requirements change.
+  - button "Open Next.js Dev Tools" [ref=f1e539] [cursor=pointer]
+  - alert [ref=f1e554]

@@ -84,6 +84,7 @@ describe("guide content", () => {
     const internalPaths = new Set([
       "/",
       "/guides",
+      "/diagrams",
       "/roadmap",
       "/standards",
       "/standards/traceability",
