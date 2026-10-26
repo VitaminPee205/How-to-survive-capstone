@@ -1,10 +1,23 @@
 "use client";
 
+import { useLayoutEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
+  useLayoutEffect(() => {
+    try {
+      const theme = window.localStorage.getItem("theme");
+      if (theme !== "dark" && theme !== "light") return;
+
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.style.colorScheme = theme;
+    } catch {
+      // Keep the server-rendered theme when storage is unavailable.
+    }
+  }, []);
+
   function toggleTheme() {
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);

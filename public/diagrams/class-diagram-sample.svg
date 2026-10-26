@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="100%" height="100%" style="background:#ffffff; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <marker id="dependency-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#7c3aed" stroke-width="1.6" />
+    </marker>
+    <filter id="class-shadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="840" fill="#ffffff" />
+
+  <!-- ================= HEADER ================= -->
+  <rect x="0" y="0" width="1120" height="52" fill="#0f172a" />
+  <circle cx="28" cy="26" r="6" fill="#3b82f6" />
+  <text x="44" y="31" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0.5">UML CLASS DIAGRAM SPECIMEN</text>
+  <text x="1080" y="31" text-anchor="end" fill="#94a3b8" font-size="12" font-weight="500">SDD Design View - CampusHub Domain Model</text>
+
+  <!-- ================= MAIN PANEL ================= -->
+  <rect x="20" y="64" width="1080" height="666" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="40" y="90" fill="#0f172a" font-size="13" font-weight="700" letter-spacing="0.4">SYSTEM-WIDE DOMAIN CLASS MODEL</text>
+  <text x="40" y="106" fill="#64748b" font-size="10" font-style="italic">Scope option B - one class diagram for the whole system. For scope option A, show only the classes that participate in one use case.</text>
+
+  <!-- ================= RELATIONSHIPS (drawn first, behind boxes) ================= -->
+
+  <!-- Student -|&gt; User (generalization) -->
+  <line x1="135" y1="375" x2="135" y2="329" stroke="#1e40af" stroke-width="2" />
+  <polygon points="135,315 127,329 143,329" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+
+  <!-- Administrator -|&gt; User (generalization, routed around Student) -->
+  <path d="M 400 375 L 400 345 L 240 345 L 240 329" fill="none" stroke="#1e40af" stroke-width="2" />
+  <polygon points="240,315 232,329 248,329" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+
+  <!-- Student places Order (association, routed below the actor classes) -->
+  <path d="M 135 525 L 135 545 L 560 545 L 560 215 L 590 215" fill="none" stroke="#475569" stroke-width="2" />
+  <rect x="334" y="536" width="52" height="17" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="360" y="548" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">places</text>
+  <text x="145" y="541" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">1</text>
+  <text x="566" y="207" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">0..*</text>
+
+  <!-- Order to OrderItem (composition) -->
+  <line x1="715" y1="341" x2="715" y2="385" stroke="#047857" stroke-width="2" />
+  <polygon points="715,325 723,333 715,341 707,333" fill="#047857" stroke="#047857" stroke-width="1.5" />
+  <text x="724" y="352" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">1</text>
+  <text x="724" y="379" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">1..*</text>
+
+  <!-- OrderItem -&gt; MenuItem (association, outer lane) -->
+  <path d="M 840 415 L 870 415 L 870 215 L 880 215" fill="none" stroke="#475569" stroke-width="2" />
+  <text x="845" y="409" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">0..*</text>
+  <text x="873" y="207" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">1</text>
+
+  <!-- Order -&gt; Payment (association, inner lane) -->
+  <path d="M 840 255 L 855 255 L 855 400 L 880 400" fill="none" stroke="#475569" stroke-width="2" />
+  <text x="845" y="248" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">1</text>
+  <text x="858" y="393" fill="#0f172a" font-size="11" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">0..1</text>
+
+  <!-- Payment ..&gt; PaymentGateway (dependency) -->
+  <line x1="990" y1="520" x2="990" y2="574" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#dependency-arrow)" />
+  <rect x="1000" y="538" width="48" height="17" rx="4" fill="#ffffff" stroke="#c4b5fd" stroke-width="1" />
+  <text x="1024" y="550" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="700">&lt;&lt;use&gt;&gt;</text>
+
+  <!-- ================= CLASS: USER (abstract) ================= -->
+  <g transform="translate(50,125)" filter="url(#class-shadow)">
+    <rect width="250" height="190" rx="7" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 243 Q 250 0 250 7 V 44 H 0 Z" fill="#1e40af" />
+    <text x="125" y="20" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-style="italic">User</text>
+    <text x="125" y="34" text-anchor="middle" fill="#bfdbfe" font-size="9" font-weight="600">&lt;&lt;abstract&gt;&gt;</text>
+    <line x1="0" y1="44" x2="250" y2="44" stroke="#1e40af" stroke-width="1.5" />
+    <text x="12" y="62" fill="#334155" font-size="10.5">- userId: UUID</text>
+    <text x="12" y="78" fill="#334155" font-size="10.5">- name: String</text>
+    <text x="12" y="94" fill="#334155" font-size="10.5">- email: String</text>
+    <text x="12" y="110" fill="#334155" font-size="10.5">- passwordHash: String</text>
+    <line x1="0" y1="118" x2="250" y2="118" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="136" fill="#1e40af" font-size="10.5">+ login(): Boolean</text>
+    <text x="12" y="152" fill="#1e40af" font-size="10.5">+ logout(): void</text>
+    <text x="12" y="168" fill="#1e40af" font-size="10.5">+ updateProfile(): void</text>
+  </g>
+
+  <!-- ================= CLASS: STUDENT ================= -->
+  <g transform="translate(20,375)" filter="url(#class-shadow)">
+    <rect width="230" height="150" rx="7" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 223 Q 230 0 230 7 V 36 H 0 Z" fill="#1e40af" />
+    <text x="115" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Student</text>
+    <line x1="0" y1="36" x2="230" y2="36" stroke="#1e40af" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- studentNumber: String</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- program: String</text>
+    <line x1="0" y1="80" x2="230" y2="80" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="98" fill="#1e40af" font-size="10.5">+ placeOrder(): Order</text>
+    <text x="12" y="114" fill="#1e40af" font-size="10.5">+ viewOrders(): List&lt;Order&gt;</text>
+  </g>
+
+  <!-- ================= CLASS: ADMINISTRATOR ================= -->
+  <g transform="translate(280,375)" filter="url(#class-shadow)">
+    <rect width="240" height="150" rx="7" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 233 Q 240 0 240 7 V 36 H 0 Z" fill="#1e40af" />
+    <text x="120" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Administrator</text>
+    <line x1="0" y1="36" x2="240" y2="36" stroke="#1e40af" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- adminId: String</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- department: String</text>
+    <line x1="0" y1="80" x2="240" y2="80" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="98" fill="#1e40af" font-size="10.5">+ manageMenu(): void</text>
+    <text x="12" y="114" fill="#1e40af" font-size="10.5">+ processOrder(o: Order): void</text>
+  </g>
+
+  <!-- ================= CLASS: ORDER ================= -->
+  <g transform="translate(590,125)" filter="url(#class-shadow)">
+    <rect width="250" height="200" rx="7" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 243 Q 250 0 250 7 V 36 H 0 Z" fill="#047857" />
+    <text x="125" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Order</text>
+    <line x1="0" y1="36" x2="250" y2="36" stroke="#047857" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- orderId: UUID</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- orderDate: DateTime</text>
+    <text x="12" y="86" fill="#334155" font-size="10.5">- status: OrderStatus</text>
+    <text x="12" y="102" fill="#334155" font-size="10.5">- total: Decimal</text>
+    <line x1="0" y1="112" x2="250" y2="112" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="130" fill="#047857" font-size="10.5">+ addItem(i: MenuItem, q: int): void</text>
+    <text x="12" y="146" fill="#047857" font-size="10.5">+ computeTotal(): Decimal</text>
+    <text x="12" y="162" fill="#047857" font-size="10.5">+ checkout(): Payment</text>
+  </g>
+
+  <!-- ================= CLASS: ORDER ITEM ================= -->
+  <g transform="translate(590,385)" filter="url(#class-shadow)">
+    <rect width="250" height="150" rx="7" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 243 Q 250 0 250 7 V 36 H 0 Z" fill="#047857" />
+    <text x="125" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">OrderItem</text>
+    <line x1="0" y1="36" x2="250" y2="36" stroke="#047857" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- quantity: int</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- unitPrice: Decimal</text>
+    <line x1="0" y1="80" x2="250" y2="80" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="98" fill="#047857" font-size="10.5">+ lineTotal(): Decimal</text>
+    <text x="12" y="114" fill="#047857" font-size="10.5">+ updateQuantity(q: int): void</text>
+  </g>
+
+  <!-- ================= CLASS: MENU ITEM ================= -->
+  <g transform="translate(880,125)" filter="url(#class-shadow)">
+    <rect width="220" height="170" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 213 Q 220 0 220 7 V 36 H 0 Z" fill="#b45309" />
+    <text x="110" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">MenuItem</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#b45309" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- itemId: UUID</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- name: String</text>
+    <text x="12" y="86" fill="#334155" font-size="10.5">- price: Decimal</text>
+    <text x="12" y="102" fill="#334155" font-size="10.5">- available: Boolean</text>
+    <line x1="0" y1="112" x2="220" y2="112" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="130" fill="#b45309" font-size="10.5">+ updatePrice(p: Decimal): void</text>
+    <text x="12" y="146" fill="#b45309" font-size="10.5">+ toggleAvailability(): void</text>
+  </g>
+
+  <!-- ================= CLASS: PAYMENT ================= -->
+  <g transform="translate(880,360)" filter="url(#class-shadow)">
+    <rect width="220" height="160" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 213 Q 220 0 220 7 V 36 H 0 Z" fill="#6d28d9" />
+    <text x="110" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Payment</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#6d28d9" stroke-width="1.5" />
+    <text x="12" y="54" fill="#334155" font-size="10.5">- paymentId: UUID</text>
+    <text x="12" y="70" fill="#334155" font-size="10.5">- method: PaymentMethod</text>
+    <text x="12" y="86" fill="#334155" font-size="10.5">- amount: Decimal</text>
+    <text x="12" y="102" fill="#334155" font-size="10.5">- status: PaymentStatus</text>
+    <line x1="0" y1="112" x2="220" y2="112" stroke="#cbd5e1" stroke-width="1" />
+    <text x="12" y="130" fill="#6d28d9" font-size="10.5">+ process(): Boolean</text>
+    <text x="12" y="146" fill="#6d28d9" font-size="10.5">+ refund(): void</text>
+  </g>
+
+  <!-- ================= INTERFACE: PAYMENT GATEWAY ================= -->
+  <g transform="translate(880,575)" filter="url(#class-shadow)">
+    <rect width="220" height="100" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+    <path d="M 0 7 Q 0 0 7 0 H 213 Q 220 0 220 7 V 44 H 0 Z" fill="#0f766e" />
+    <text x="110" y="18" text-anchor="middle" fill="#99f6e4" font-size="9" font-weight="600">&lt;&lt;interface&gt;&gt;</text>
+    <text x="110" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-style="italic">PaymentGateway</text>
+    <line x1="0" y1="44" x2="220" y2="44" stroke="#0f766e" stroke-width="1.5" />
+    <text x="12" y="62" fill="#0f766e" font-size="10.5">+ charge(amount: Decimal): Boolean</text>
+    <text x="12" y="80" fill="#0f766e" font-size="10.5">+ refund(txnId: String): Boolean</text>
+  </g>
+
+  <!-- ================= SCOPE NOTE ================= -->
+  <g transform="translate(50,565)">
+    <rect width="500" height="150" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" />
+    <text x="16" y="24" fill="#92400e" font-size="11" font-weight="700" letter-spacing="0.3">READING THE SAMPLE</text>
+    <text x="16" y="44" fill="#78350f" font-size="10.5">- One Order owns one or more OrderItems (composition).</text>
+    <text x="16" y="60" fill="#78350f" font-size="10.5">- Each OrderItem refers to exactly one MenuItem.</text>
+    <text x="16" y="76" fill="#78350f" font-size="10.5">- A Student places many Orders; each Order belongs to one Student.</text>
+    <text x="16" y="92" fill="#78350f" font-size="10.5">- Payment is optional until checkout, and uses the PaymentGateway.</text>
+    <line x1="16" y1="104" x2="484" y2="104" stroke="#fcd34d" stroke-width="1" />
+    <text x="16" y="122" fill="#92400e" font-size="10" font-weight="600">Scope reminder:</text>
+    <text x="96" y="122" fill="#78350f" font-size="10">this is a system-wide sample, not your required submission format.</text>
+    <text x="16" y="138" fill="#78350f" font-size="10">If your instructor asks for a class diagram per use case, draw only the classes</text>
+    <text x="16" y="151" fill="#78350f" font-size="10">that participate in that use case and the relationships between them.</text>
+  </g>
+
+  <!-- ================= LEGEND ================= -->
+  <g transform="translate(20,740)">
+    <rect width="1080" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="16" y="20" fill="#0f172a" font-size="11" font-weight="700" letter-spacing="0.4">UML CLASS DIAGRAM NOTATION - PANEL CHEAT SHEET</text>
+
+    <g transform="translate(16,34)">
+      <rect x="0" y="2" width="18" height="24" rx="2" fill="#ffffff" stroke="#1e40af" stroke-width="1.5" />
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#1e40af" stroke-width="1.5" />
+      <line x1="0" y1="17" x2="18" y2="17" stroke="#cbd5e1" stroke-width="1" />
+      <text x="26" y="18" fill="#334155" font-size="10.5"><tspan font-weight="700">Class:</tspan> name / attributes / operations</text>
+    </g>
+
+    <g transform="translate(310,34)">
+      <line x1="0" y1="14" x2="24" y2="14" stroke="#1e40af" stroke-width="1.8" />
+      <polygon points="24,6 34,14 24,22" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+      <text x="42" y="18" fill="#334155" font-size="10.5"><tspan font-weight="700">Generalization:</tspan> is-a (open triangle)</text>
+    </g>
+
+    <g transform="translate(600,34)">
+      <line x1="0" y1="14" x2="34" y2="14" stroke="#475569" stroke-width="1.8" />
+      <text x="0" y="8" fill="#0f172a" font-size="9" font-weight="700">1</text>
+      <text x="26" y="8" fill="#0f172a" font-size="9" font-weight="700">0..*</text>
+      <text x="42" y="18" fill="#334155" font-size="10.5"><tspan font-weight="700">Association:</tspan> multiplicity at both ends</text>
+    </g>
+
+    <g transform="translate(866,34)">
+      <line x1="14" y1="14" x2="34" y2="14" stroke="#047857" stroke-width="1.8" />
+      <polygon points="0,14 7,7 14,14 7,21" fill="#047857" stroke="#047857" stroke-width="1.2" />
+      <text x="42" y="18" fill="#334155" font-size="10.5"><tspan font-weight="700">Composition:</tspan> owns</text>
+    </g>
+
+    <g transform="translate(16,56)">
+      <line x1="0" y1="10" x2="30" y2="10" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3" />
+      <polygon points="26,5 34,10 26,15" fill="none" stroke="#7c3aed" stroke-width="1.4" />
+      <text x="42" y="14" fill="#334155" font-size="10.5"><tspan font-weight="700">Dependency:</tspan> uses (dashed arrow)</text>
+    </g>
+
+    <g transform="translate(330,56)">
+      <text x="0" y="14" fill="#334155" font-size="10.5"><tspan font-weight="700">Visibility:</tspan> + public   - private   # protected   ~ package</text>
+    </g>
+  </g>
+</svg>

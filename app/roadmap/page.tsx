@@ -1,179 +1,126 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Flag, Map } from "lucide-react";
+import { ArrowRight, FileText, Flag, Layers, Map, Trophy } from "lucide-react";
 
-import { PhaseIcon } from "@/components/content-icons";
+import { InteractiveRoadmap } from "@/components/roadmap/interactive-roadmap";
 import { Badge } from "@/components/ui/badge";
-import { phaseMeta, phases } from "@/content/phases";
-import { getGuidesByPhase } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Phase Roadmap",
+  title: "Interactive Capstone Roadmap",
   description:
-    "A phase-by-phase capstone roadmap: plan, build, document, defend. See what to do, what to avoid, and which guide to read next.",
+    "An interactive roadmap covering two defenses in the 1st semester (Title & Proposal Defense), Final Defense in the 2nd semester, and the Research Festival.",
 };
 
 export default function RoadmapPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+          <li>
+            <Link href="/" className="hover:text-foreground">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="text-foreground/80" aria-current="page">
+            Interactive Roadmap
+          </li>
+        </ol>
+      </nav>
+
+      {/* Page Header */}
       <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <Map aria-hidden="true" className="size-3" />
-          The roadmap
-        </Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="gap-1.5 font-mono">
+            <Flag aria-hidden="true" className="size-3 text-amber-500" />3 Major Defenses
+            + Research Festival
+          </Badge>
+          <Badge variant="secondary" className="gap-1.5">
+            <Trophy aria-hidden="true" className="size-3 text-amber-500" />
+            roadmap.sh Architecture
+          </Badge>
+        </div>
         <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
-          Plan → Build → Document → Defend
+          The Capstone Roadmap
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
-          Four phases, four different failure modes. Use this page to figure out what
-          matters this week, then read the guide for that phase.
+          From your first concept to public exhibition: start with{" "}
+          <strong className="text-foreground">two defenses in the 1st semester</strong>{" "}
+          (Title Defense &amp; Proposal Defense), execute the build and verification for
+          the{" "}
+          <strong className="text-foreground">Final Defense in the 2nd semester</strong>,
+          and showcase your work at the grand{" "}
+          <strong className="text-foreground">Research Festival &amp; Expo</strong>.
         </p>
       </div>
 
+      {/* Guide Callout Banner */}
       <div className="border-border bg-muted/40 text-muted-foreground mt-8 rounded-2xl border p-5 text-sm leading-relaxed sm:p-6">
-        <p className="text-foreground flex items-center gap-2 font-medium">
-          <Map aria-hidden="true" className="text-primary size-4" />
-          How to use this roadmap
-        </p>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>Pick the phase that matches your current week.</li>
-          <li>Read the first guide for that phase, then do one thing from it.</li>
-          <li>Phases overlap in real projects. A phase is a lens, not a gate.</li>
-        </ul>
+        <div className="flex items-start gap-3">
+          <span className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl">
+            <Map aria-hidden="true" className="size-4" />
+          </span>
+          <div>
+            <p className="text-foreground font-semibold">
+              How to navigate your defense roadmap:
+            </p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs sm:text-sm">
+              <li>
+                <strong className="text-foreground">1st Semester Defenses:</strong> First
+                pass{" "}
+                <strong className="text-foreground">
+                  Defense 1 (Title &amp; Concept)
+                </strong>
+                , then baseline your SRS, SDD, and SPMP for{" "}
+                <strong className="text-foreground">Defense 2 (Proposal Defense)</strong>.
+              </li>
+              <li>
+                <strong className="text-foreground">2nd Semester Final Defense:</strong>{" "}
+                Build the software, generate STD test evidence, and defend the live system
+                at <strong className="text-foreground">Defense 3 (Final Defense)</strong>.
+              </li>
+              <li>
+                <strong className="text-foreground">Post-Defense Culmination:</strong>{" "}
+                Clear revisions, bind hardbound manuscripts, and present research posters
+                and live demo booths at the{" "}
+                <strong className="text-foreground">Research Festival 🏆</strong>.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <div className="before:bg-border relative mt-12 space-y-8 before:absolute before:top-4 before:bottom-8 before:left-4 before:w-px sm:before:left-6">
-        {phases.map((phase) => {
-          const guides = getGuidesByPhase(phase.id);
+      {/* Main Interactive Roadmap Component */}
+      <InteractiveRoadmap />
 
-          return (
-            <section
-              key={phase.id}
-              id={`phase-${phase.id}`}
-              className="relative scroll-mt-24 pl-12 sm:pl-20"
-              aria-labelledby={`phase-${phase.id}-heading`}
-            >
-              <span
-                className={cn(
-                  "bg-background absolute top-4 left-0 flex size-8 items-center justify-center rounded-full border text-xs font-semibold sm:size-12 sm:text-sm",
-                  phase.id === "plan" && "border-phase-plan/30 text-phase-plan",
-                  phase.id === "build" && "border-phase-build/30 text-phase-build",
-                  phase.id === "document" &&
-                    "border-phase-document/30 text-phase-document",
-                  phase.id === "defend" && "border-phase-defend/30 text-phase-defend",
-                )}
-              >
-                0{phase.order}
-              </span>
-
-              <div className="border-border bg-card rounded-3xl border p-5 shadow-sm sm:p-7">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <PhaseIcon
-                        phase={phase.id}
-                        className={cn(
-                          "size-4",
-                          phase.id === "plan" && "text-phase-plan",
-                          phase.id === "build" && "text-phase-build",
-                          phase.id === "document" && "text-phase-document",
-                          phase.id === "defend" && "text-phase-defend",
-                        )}
-                      />
-                      <h2
-                        id={`phase-${phase.id}-heading`}
-                        className="font-serif text-2xl font-semibold sm:text-3xl"
-                      >
-                        {phase.name}
-                      </h2>
-                    </div>
-                    <p className="text-muted-foreground mt-1 text-sm font-medium">
-                      {phase.tagline}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground mt-4 max-w-2xl text-sm leading-relaxed">
-                  {phase.description}
-                </p>
-
-                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="border-border bg-background/60 rounded-2xl border p-4">
-                    <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                      You are here if...
-                    </h3>
-                    <ul className="mt-3 space-y-2">
-                      {phase.youAreHere.map((item) => (
-                        <li
-                          key={item}
-                          className="text-foreground/85 flex items-start gap-2 text-sm leading-relaxed"
-                        >
-                          <CheckCircle2
-                            aria-hidden="true"
-                            className="text-primary mt-0.5 size-3.5 shrink-0"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="border-border bg-muted/40 rounded-2xl border p-4">
-                    <h3 className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase">
-                      <Flag aria-hidden="true" className="size-3" />
-                      Milestone
-                    </h3>
-                    <p className="text-foreground/85 mt-3 text-sm leading-relaxed">
-                      {phase.milestone}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6">
-                  <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Guides for this phase
-                  </h3>
-                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {guides.map((guide) => (
-                      <Link
-                        key={guide.slug}
-                        href={`/guides/${guide.slug}`}
-                        className="group border-border bg-background/60 hover:border-primary/30 hover:bg-muted/40 flex items-start justify-between gap-3 rounded-xl border p-3 transition-colors"
-                      >
-                        <span className="min-w-0">
-                          <span className="group-hover:text-primary block text-sm leading-snug font-medium">
-                            {guide.title}
-                          </span>
-                          <span className="text-muted-foreground mt-0.5 block text-[11px]">
-                            {guide.readingTime} min read
-                          </span>
-                        </span>
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="text-muted-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
-                        />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground border-border mt-6 border-t pt-4 text-xs">
-                  {phaseMeta[phase.id].youAreHere.length} signals you are here
-                </p>
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      <div className="border-border bg-muted/40 text-muted-foreground mt-12 rounded-2xl border p-5 text-sm leading-relaxed">
-        <p>
-          <span className="text-foreground font-medium">Reality check:</span> most teams
-          are in two phases at once by the final month — fixing features while writing
-          chapters and rehearsing the demo. Protect time for the phase you keep
-          postponing.
-        </p>
+      {/* Bottom Cross-links Banner */}
+      <div className="border-border bg-muted/40 mt-14 grid gap-4 rounded-3xl border p-6 sm:grid-cols-2 sm:items-center">
+        <div>
+          <h3 className="font-serif text-lg font-semibold">
+            Ready to inspect the formal specifications?
+          </h3>
+          <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+            Download the real-world RAMSTONE PDF templates or study the ISO/IEC/IEEE
+            document standards.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+          <Button asChild variant="outline" className="rounded-full text-xs">
+            <Link href="/templates">
+              <FileText aria-hidden="true" className="size-3.5" />
+              Download Templates
+            </Link>
+          </Button>
+          <Button asChild className="rounded-full text-xs">
+            <Link href="/standards">
+              <Layers aria-hidden="true" className="size-3.5" />
+              Browse Standards
+              <ArrowRight aria-hidden="true" className="size-3" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </div>
   );

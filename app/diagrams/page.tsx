@@ -189,6 +189,8 @@ type DiagramDetail = {
   templateLabel: string;
   guideHref: string;
   guideLabel: string;
+  pageHref?: string;
+  pageLabel?: string;
 };
 
 const diagramDetails: Record<string, DiagramDetail> = {
@@ -216,6 +218,8 @@ const diagramDetails: Record<string, DiagramDetail> = {
     templateLabel: "SDD template (PDF)",
     guideHref: "/guides/architecture-101-for-capstones",
     guideLabel: "Architecture guide",
+    pageHref: "/diagrams/class-diagram",
+    pageLabel: "Open the class diagram reference",
   },
   "Sequence diagram": {
     document: "SDD",
@@ -254,7 +258,9 @@ const diagramDetails: Record<string, DiagramDetail> = {
 };
 
 const developerDiagrams = roleBySlug.developer.diagrams ?? [];
-const nextDiagrams = developerDiagrams.filter((diagram) => diagram.name !== "Use case diagram");
+const nextDiagrams = developerDiagrams.filter(
+  (diagram) => diagram.name !== "Use case diagram",
+);
 
 function DiagramIcon({ name, className }: { name: string; className?: string }) {
   switch (name) {
@@ -349,7 +355,7 @@ export default function DiagramsPage() {
             </span>
           </a>
           <a
-            href="#next-diagrams"
+            href="/diagrams/class-diagram"
             className="group border-border bg-background/60 hover:border-primary/35 rounded-2xl border p-4 transition-colors"
           >
             <span className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
@@ -363,7 +369,7 @@ export default function DiagramsPage() {
               finalized use cases are built, so they come after the scope is locked.
             </p>
             <span className="text-primary mt-2 inline-flex items-center gap-1 text-xs font-medium">
-              Preview the next diagrams
+              Start with the class diagram
               <ArrowRight aria-hidden="true" className="size-3" />
             </span>
           </a>
@@ -389,8 +395,8 @@ export default function DiagramsPage() {
             </p>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               Treat this as the scope lock for the whole project. The panel will grade the
-              rest of your diagrams against it, so finish this one before starting the
-              SDD views.
+              rest of your diagrams against it, so finish this one before starting the SDD
+              views.
             </p>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {whenToUse.map((item) => (
@@ -407,37 +413,69 @@ export default function DiagramsPage() {
             </div>
           </div>
 
-          <figure className="border-border bg-card overflow-hidden rounded-3xl border shadow-sm">
-            <div className="bg-muted/40 border-border border-b px-5 py-3">
-              <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                Sample diagram · System boundary and actors
+          <div className="space-y-4">
+            <figure className="border-border bg-card overflow-hidden rounded-3xl border shadow-sm">
+              <div className="bg-muted/40 border-border border-b px-5 py-3">
+                <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
+                  Sample diagram · System boundary and actors
+                </p>
+              </div>
+              <div className="p-3 sm:p-4">
+                <Image
+                  src="/diagrams/use-case-diagram-sample.svg"
+                  alt="Sample UML use case diagram showing actors outside a system boundary and use cases inside, with include and extend relationships."
+                  width={1000}
+                  height={680}
+                  unoptimized
+                  className="h-auto w-full rounded-xl"
+                />
+              </div>
+              <figcaption className="border-border text-muted-foreground border-t px-5 py-3 text-xs leading-relaxed">
+                <span className="text-foreground font-medium">Figure 1.</span> A sample
+                only. Replace the actors and use cases with your own capstone scope; keep
+                the conventions.{" "}
+                <a
+                  href="/diagrams/use-case-diagram-sample.svg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                >
+                  Open the full-size SVG
+                  <ExternalLink aria-hidden="true" className="size-3" />
+                </a>
+              </figcaption>
+            </figure>
+
+            <div className="border-primary/25 bg-primary/5 rounded-2xl border p-4">
+              <h3 className="flex items-center gap-2 text-sm font-semibold">
+                <BookOpen aria-hidden="true" className="text-primary size-4" />
+                This sample is not your system
+              </h3>
+              <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
+                The actors and ovals in Figure 1 are illustrative. Your diagram must come
+                from your own client interviews and data gathering, so use the sample only
+                to learn the conventions. Refer to{" "}
+                <a
+                  href="https://www.geeksforgeeks.org/system-design/use-case-diagram/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-medium hover:underline"
+                >
+                  GeeksforGeeks
+                </a>{" "}
+                or your adviser when the notation is unclear.
+              </p>
+              <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+                For example, if the system you gathered requirements for needs
+                registration and login, draw{" "}
+                <span className="text-foreground">Register</span> and{" "}
+                <span className="text-foreground">Log In</span> as use cases. If a goal
+                reads or writes stored data, such as accounts, products, orders, or
+                records, model that goal too. The database stays outside the boundary; the
+                use case that depends on it does not.
               </p>
             </div>
-            <div className="p-3 sm:p-4">
-              <Image
-                src="/diagrams/use-case-diagram-sample.svg"
-                alt="Sample UML use case diagram showing actors outside a system boundary and use cases inside, with include and extend relationships."
-                width={1000}
-                height={680}
-                unoptimized
-                className="h-auto w-full rounded-xl"
-              />
-            </div>
-            <figcaption className="border-border text-muted-foreground border-t px-5 py-3 text-xs leading-relaxed">
-              <span className="text-foreground font-medium">Figure 1.</span> A use case
-              diagram specimen. Replace the actors and use cases with your own capstone
-              scope; keep the conventions.{" "}
-              <a
-                href="/diagrams/use-case-diagram-sample.svg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
-              >
-                Open the full-size SVG
-                <ExternalLink aria-hidden="true" className="size-3" />
-              </a>
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -580,8 +618,8 @@ export default function DiagramsPage() {
             </h2>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               The use case diagram is the input to every other diagram. Move on only when
-              the scope is stable, every actor is named as a role, and every oval maps to a
-              written specification. If the panel can find a use case that has no
+              the scope is stable, every actor is named as a role, and every oval maps to
+              a written specification. If the panel can find a use case that has no
               specification, the diagram is not finished.
             </p>
             <ul className="mt-4 space-y-2">
@@ -727,6 +765,13 @@ export default function DiagramsPage() {
             Open the Developer playbook
             <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
+          <Link
+            href="/diagrams/class-diagram"
+            className="text-primary mt-2 ml-0 inline-flex items-center gap-1.5 text-sm font-medium hover:underline sm:ml-4"
+          >
+            Start with the class diagram reference
+            <ArrowRight aria-hidden="true" className="size-3.5" />
+          </Link>
         </div>
 
         <div className="border-primary/25 bg-primary/5 mt-5 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -736,12 +781,7 @@ export default function DiagramsPage() {
             without specifications, fix it first. These four diagrams inherit every one of
             those decisions.
           </p>
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="shrink-0 rounded-full"
-          >
+          <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
             <a href="#use-case-checklist">
               Check the use case
               <ArrowRight aria-hidden="true" className="size-3.5" />
@@ -765,10 +805,26 @@ export default function DiagramsPage() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-serif text-lg font-semibold">{diagram.name}</h3>
+                      <h3 className="font-serif text-lg font-semibold">
+                        {detail.pageHref ? (
+                          <Link
+                            href={detail.pageHref}
+                            className="hover:text-primary hover:underline"
+                          >
+                            {diagram.name}
+                          </Link>
+                        ) : (
+                          diagram.name
+                        )}
+                      </h3>
                       <Badge variant="outline" className="font-mono text-[10px]">
                         {detail.document}
                       </Badge>
+                      {detail.pageHref ? (
+                        <Badge variant="build" className="text-[10px]">
+                          Start here
+                        </Badge>
+                      ) : null}
                     </div>
                     <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
                       {diagram.purpose}
@@ -792,9 +848,22 @@ export default function DiagramsPage() {
                 </dl>
 
                 <div className="border-border mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-3 text-xs">
+                  {detail.pageHref ? (
+                    <Link
+                      href={detail.pageHref}
+                      className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                    >
+                      {detail.pageLabel}
+                      <ArrowRight aria-hidden="true" className="size-3" />
+                    </Link>
+                  ) : null}
                   <Link
                     href={detail.standardHref}
-                    className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                    className={
+                      detail.pageHref
+                        ? "text-muted-foreground hover:text-foreground inline-flex items-center gap-1 underline underline-offset-4"
+                        : "text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                    }
                   >
                     {detail.standardLabel}
                     <ArrowRight aria-hidden="true" className="size-3" />

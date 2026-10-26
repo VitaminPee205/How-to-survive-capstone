@@ -30,7 +30,7 @@ const quickLinks = [
   {
     href: "/diagrams",
     label: "Diagram reference",
-    description: "Use case notation and how to draw one",
+    description: "Use case and class diagram notation, steps, and samples",
     icon: Workflow,
   },
   {
