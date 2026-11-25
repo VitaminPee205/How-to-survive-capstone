@@ -156,7 +156,7 @@ export function RoadmapDrawer({
 
           {/* Interactive Status Switcher (roadmap.sh style) */}
           <div className="border-border bg-muted/30 rounded-2xl border p-4">
-            <label className="text-muted-foreground block text-[10px] font-semibold tracking-wider uppercase">
+            <label className="text-muted-foreground block text-xs font-semibold tracking-wider uppercase">
               Your Milestone Status
             </label>
             <div className="mt-2.5 grid grid-cols-3 gap-2">
@@ -203,7 +203,7 @@ export function RoadmapDrawer({
 
           {/* Interactive Checklist */}
           <div>
-            <h3 className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+            <h3 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               Defense Checklist (
               {node.checklist.filter((item) => checkedItems[item.id]).length}/
               {node.checklist.length})
@@ -217,10 +217,10 @@ export function RoadmapDrawer({
                     type="button"
                     onClick={() => onToggleChecklist(item.id)}
                     className={cn(
-                      "flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3 text-left transition-all",
+                      "flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
                       isChecked
                         ? "text-foreground border-emerald-500/30 bg-emerald-500/5"
-                        : "border-border bg-card hover:bg-muted/40 text-muted-foreground",
+                        : "border-border bg-card hover:bg-muted/40 text-foreground/90",
                     )}
                   >
                     <span
@@ -235,8 +235,8 @@ export function RoadmapDrawer({
                     </span>
                     <span
                       className={cn(
-                        "text-xs leading-relaxed",
-                        isChecked && "line-through opacity-85",
+                        "text-sm leading-relaxed",
+                        isChecked && "line-through opacity-80",
                       )}
                     >
                       {item.label}
@@ -253,18 +253,18 @@ export function RoadmapDrawer({
               <Sparkles className="size-3.5" />
               Why It Matters for Defense
             </h4>
-            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+            <p className="text-foreground/90 mt-2 text-sm leading-relaxed">
               {node.whyItMatters}
             </p>
           </div>
 
           {/* Panel Trap to Avoid */}
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
+            <h4 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
               <AlertTriangle className="size-3.5" />
               Critical Panel Trap to Avoid
             </h4>
-            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+            <p className="text-foreground/90 mt-2 text-sm leading-relaxed">
               {node.panelTrap}
             </p>
           </div>

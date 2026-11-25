@@ -39,58 +39,62 @@ export default function RoadmapPage() {
           </Badge>
           <Badge variant="secondary" className="gap-1.5">
             <Trophy aria-hidden="true" className="size-3 text-amber-500" />
-            roadmap.sh Architecture
+            Interactive Node Graph
           </Badge>
         </div>
         <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           The Capstone Roadmap
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
-          From your first concept to public exhibition: start with{" "}
-          <strong className="text-foreground">two defenses in the 1st semester</strong>{" "}
-          (Title Defense &amp; Proposal Defense), execute the build and verification for
-          the{" "}
-          <strong className="text-foreground">Final Defense in the 2nd semester</strong>,
-          and showcase your work at the grand{" "}
-          <strong className="text-foreground">Research Festival &amp; Expo</strong>.
+          Do not try to finish the whole diagram at once. Focus on one defense gate at a
+          time: pass{" "}
+          <strong className="text-foreground">Title Defense</strong> and{" "}
+          <strong className="text-foreground">Proposal Defense</strong> in your first
+          capstone term, then execute the build and testing for{" "}
+          <strong className="text-foreground">Final Defense</strong> and the{" "}
+          <strong className="text-foreground">Research Festival</strong>.
         </p>
       </div>
 
-      {/* Guide Callout Banner */}
-      <div className="border-border bg-muted/40 text-muted-foreground mt-8 rounded-2xl border p-5 text-sm leading-relaxed sm:p-6">
-        <div className="flex items-start gap-3">
-          <span className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl">
-            <Map aria-hidden="true" className="size-4" />
+      {/* Collapsible Overview Banner (Progressive Disclosure) */}
+      <details className="border-border bg-muted/40 text-muted-foreground group mt-6 rounded-2xl border p-4 text-sm leading-relaxed sm:p-5">
+        <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-3 font-medium">
+          <span className="flex items-center gap-2.5">
+            <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-xl">
+              <Map aria-hidden="true" className="size-4" />
+            </span>
+            <span>How the 4 stages work (click to expand overview)</span>
           </span>
-          <div>
-            <p className="text-foreground font-semibold">
-              How to navigate your defense roadmap:
-            </p>
-            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs sm:text-sm">
-              <li>
-                <strong className="text-foreground">1st Semester Defenses:</strong> First
-                pass{" "}
-                <strong className="text-foreground">
-                  Defense 1 (Title &amp; Concept)
-                </strong>
-                , then baseline your SRS, SDD, and SPMP for{" "}
-                <strong className="text-foreground">Defense 2 (Proposal Defense)</strong>.
-              </li>
-              <li>
-                <strong className="text-foreground">2nd Semester Final Defense:</strong>{" "}
-                Build the software, generate STD test evidence, and defend the live system
-                at <strong className="text-foreground">Defense 3 (Final Defense)</strong>.
-              </li>
-              <li>
-                <strong className="text-foreground">Post-Defense Culmination:</strong>{" "}
-                Clear revisions, bind hardbound manuscripts, and present research posters
-                and live demo booths at the{" "}
-                <strong className="text-foreground">Research Festival 🏆</strong>.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+          <span className="text-muted-foreground text-xs group-open:hidden">
+            Show summary ▾
+          </span>
+          <span className="text-muted-foreground hidden text-xs group-open:inline">
+            Hide ▴
+          </span>
+        </summary>
+        <ul className="border-border/60 mt-4 list-disc space-y-2 border-t pt-3 pl-5 text-sm">
+          <li>
+            <strong className="text-foreground">Stage 1 — Title Defense:</strong> Validate
+            a real client problem, sign the bilateral MOA, and pass{" "}
+            <strong className="text-foreground">Defense 1 (Title &amp; Concept)</strong>.
+          </li>
+          <li>
+            <strong className="text-foreground">Stage 2 — Proposal Defense:</strong>{" "}
+            Baseline your SRS, Master Use Case Diagram, SDD, and SPMP for{" "}
+            <strong className="text-foreground">Defense 2 (Proposal Defense)</strong>.
+          </li>
+          <li>
+            <strong className="text-foreground">Stage 3 — Final Defense:</strong> Build
+            the software, generate STD test evidence, and defend the live system at{" "}
+            <strong className="text-foreground">Defense 3 (Final Defense)</strong>.
+          </li>
+          <li>
+            <strong className="text-foreground">Stage 4 — Research Festival:</strong>{" "}
+            Clear revisions, bind hardbound manuscripts, and showcase your poster and live
+            demo booth at the <strong className="text-foreground">Research Festival</strong>.
+          </li>
+        </ul>
+      </details>
 
       {/* Main Interactive Roadmap Component */}
       <InteractiveRoadmap />

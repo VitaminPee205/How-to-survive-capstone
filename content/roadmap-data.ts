@@ -695,6 +695,18 @@ export const roadmapNodes: RoadmapNodeData[] = [
       { id: "c42", label: "Mapped every REQ-xx to verification Test Case ID (TC-xx)" },
     ],
     deliverables: ["Requirements Traceability Matrix (RTM Table)"],
+    guides: [
+      {
+        slug: "documentation-map",
+        title: "The Capstone Documentation Map",
+        readingTime: 12,
+      },
+      {
+        slug: "how-to-write-an-srs-and-use-cases",
+        title: "How to Write an SRS and Use Cases",
+        readingTime: 15,
+      },
+    ],
     standards: [
       { slug: "traceability", code: "RTM", name: "Traceability Matrix Specification" },
     ],

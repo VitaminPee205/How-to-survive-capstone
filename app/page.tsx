@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { RoleIcon } from "@/components/content-icons";
+import { ContinueJourney } from "@/components/continue-journey";
 import { GuideCard } from "@/components/guide-card";
 import { PhaseCards } from "@/components/phase-cards";
 import { SchoolEditionSections } from "@/components/school-edition-sections";
@@ -86,7 +87,7 @@ function SccHomeSection() {
               <span className="group-hover:text-primary mt-3 block text-sm font-semibold">
                 {item.title}
               </span>
-              <span className="text-muted-foreground mt-1 block text-[11px] leading-relaxed">
+              <span className="text-muted-foreground mt-1 block text-xs leading-relaxed">
                 {item.copy}
               </span>
             </Link>
@@ -252,6 +253,8 @@ export default function HomePage() {
     (guide) => guide.slug === "free-apis-and-cheap-hosting",
   );
 
+  const allSummaries = guides.map(toGuideSummary);
+
   return (
     <>
       <section className="border-border relative overflow-hidden border-b">
@@ -266,7 +269,9 @@ export default function HomePage() {
         />
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <ContinueJourney guides={allSummaries} />
+
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">

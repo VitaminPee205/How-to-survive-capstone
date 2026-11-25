@@ -182,6 +182,25 @@ test("mobile navigation opens and routes", async ({ page }) => {
   await mobileNav.getByRole("link", { name: "Roadmap" }).click();
   await expect(page).toHaveURL(/\/roadmap$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Plan → Build → Document → Defend",
+    "The Capstone Roadmap",
   );
+});
+
+test("roadmap shapes open the milestone drawer and toggle status", async ({ page }) => {
+  await page.goto("/roadmap");
+
+  const shape = page.getByRole("button", {
+    name: /Problem Worth Solving \(pending\)/i,
+  });
+  await expect(shape).toBeVisible();
+  await shape.click();
+
+  const dialog = page.getByRole("dialog", { name: "Problem Worth Solving" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
+  await dialog.getByRole("button", { name: "Close drawer" }).click();
+
+  await expect(
+    page.getByRole("button", { name: /Problem Worth Solving \(completed\)/i }),
+  ).toBeVisible();
 });

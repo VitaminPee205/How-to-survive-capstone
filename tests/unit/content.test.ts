@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { describe, expect, it } from "vitest";
 
 import { quizQuestions } from "@/content/quiz";
+import { roadmapNodes } from "@/content/roadmap-data";
 import { rolePlaybooks } from "@/content/roles";
 import {
   sccFrontMatter,
@@ -85,6 +86,7 @@ describe("guide content", () => {
       "/",
       "/guides",
       "/diagrams",
+      "/diagrams/class-diagram",
       "/roadmap",
       "/standards",
       "/standards/traceability",
@@ -311,5 +313,46 @@ describe("template downloads", () => {
     }
 
     expect(fs.existsSync(path.join(process.cwd(), "public", "templates"))).toBe(false);
+  });
+});
+
+describe("interactive roadmap nodes", () => {
+  it("defines unique node IDs and checklist item IDs", () => {
+    const nodeIds = roadmapNodes.map((node) => node.id);
+    expect(new Set(nodeIds).size).toBe(nodeIds.length);
+
+    const checklistIds = roadmapNodes.flatMap((node) =>
+      node.checklist.map((item) => item.id),
+    );
+    expect(new Set(checklistIds).size).toBe(checklistIds.length);
+  });
+
+  it("links every roadmap shape to real guides, standards, and template files", () => {
+    const guideSlugs = new Set(guides.map((guide) => guide.slug));
+    const standardSlugs = new Set([
+      ...standardsDocs.map((doc) => doc.slug),
+      "traceability",
+    ]);
+
+    for (const node of roadmapNodes) {
+      expect(node.checklist.length, node.id).toBeGreaterThan(0);
+      expect(node.deliverables.length, node.id).toBeGreaterThan(0);
+
+      for (const guide of node.guides) {
+        expect(guideSlugs.has(guide.slug), `${node.id} -> ${guide.slug}`).toBe(true);
+      }
+
+      for (const std of node.standards ?? []) {
+        expect(standardSlugs.has(std.slug), `${node.id} -> ${std.slug}`).toBe(true);
+      }
+
+      for (const tmpl of node.templates ?? []) {
+        const relativePath = tmpl.file.replace(/^\//, "");
+        expect(
+          fs.existsSync(path.join(process.cwd(), "public", relativePath)),
+          `${node.id} -> ${tmpl.file}`,
+        ).toBe(true);
+      }
+    }
   });
 });
