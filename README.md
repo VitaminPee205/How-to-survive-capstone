@@ -297,6 +297,12 @@ Created and maintained by **Rendonn Clyde M. Pidor** — [cpidor72@gmail.com](ma
 
 The project is open for collaboration, corrections, and updates. For questions and ideas, use **GitHub Discussions**; for bugs or syllabus/format updates, open an **Issue** (or email if capstone requirements change). For security disclosures, see [SECURITY.md](SECURITY.md).
 
+## Support
+
+If this guide helped your team survive capstone, you can support the project here:
+
+- [Buy Me a Coffee](https://buymeacoffee.com/vitaminpee)
+
 ## License
 
 Content and code are for educational use. Do not present this site as official SCC material.
