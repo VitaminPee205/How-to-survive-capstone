@@ -56,12 +56,73 @@ export default function RolesPage() {
         <p className="text-muted-foreground mt-3 text-base leading-relaxed">
           On a small capstone team, one person may wear two or three hats. That is normal.
           What matters is that every role has an owner, a set of documents they are
-          accountable for, and clear handoffs. Before any of that, every team has the same
-          first job: find a client and learn what they actually need.
+          accountable for, and clear handoffs. Pick your primary role below, then review
+          the shared client discovery checklist.
         </p>
       </div>
 
-      <section className="mt-12" aria-labelledby="discovery-heading">
+      {/* PRIMARY ACTION FIRST: Pick Your Hat (3 Role Playbook Cards) */}
+      <section className="mt-8" aria-labelledby="choose-hat-heading">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="choose-hat-heading" className="font-serif text-2xl font-semibold">
+            Pick your hat
+          </h2>
+          <span className="text-muted-foreground text-xs">
+            Assign one owner per role even on a 2–3 person team
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
+          {rolePlaybooks.map((role) => (
+            <Link
+              key={role.slug}
+              href={`/roles/${role.slug}`}
+              className="group border-border bg-card hover:border-primary/35 focus-visible:ring-ring focus-visible:ring-offset-background flex h-full flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
+              <div className="flex items-center justify-between">
+                <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
+                  <RoleIcon role={role.slug} className="size-5" />
+                </span>
+                <span className="text-muted-foreground text-xs tracking-[0.08em] uppercase">
+                  {role.phaseFocus.length} phases
+                </span>
+              </div>
+              <h3 className="group-hover:text-primary mt-4 font-serif text-2xl font-semibold">
+                {role.name}
+              </h3>
+              <p className="text-muted-foreground mt-1 text-xs font-medium tracking-[0.08em] uppercase">
+                {role.short}
+              </p>
+              <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
+                {role.mission}
+              </p>
+              <ul className="border-border mt-4 space-y-1.5 border-t pt-4">
+                {role.owns.slice(0, 3).map((item) => (
+                  <li
+                    key={item}
+                    className="text-muted-foreground flex items-start gap-2 text-xs leading-relaxed"
+                  >
+                    <CheckCircle2
+                      aria-hidden="true"
+                      className="text-primary mt-0.5 size-3.5 shrink-0"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+                Open the playbook
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby="discovery-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <Badge variant="outline" className="gap-2">
@@ -235,81 +296,6 @@ export default function RolesPage() {
           </div>
         </div>
       </section>
-
-      <div className="mt-12">
-        <Badge variant="outline" className="gap-2">
-          <Users aria-hidden="true" className="size-3" />
-          Choose your hat
-        </Badge>
-        <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-          Then pick your hat
-        </h2>
-        <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          Each playbook carries the discovery work, document responsibilities, phase
-          focus, and handoffs for that role.
-        </p>
-      </div>
-
-      <div className="border-border bg-muted/40 text-muted-foreground mt-6 rounded-2xl border p-4 text-sm leading-relaxed">
-        <p className="flex items-start gap-2">
-          <CheckCircle2
-            aria-hidden="true"
-            className="text-primary mt-0.5 size-4 shrink-0"
-          />
-          Assign an owner for each role even if the same person fills two. The point is
-          not job titles; it is making sure no document, test, or decision is silently
-          unowned.
-        </p>
-      </div>
-
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        {rolePlaybooks.map((role) => (
-          <Link
-            key={role.slug}
-            href={`/roles/${role.slug}`}
-            className="group border-border bg-card hover:border-primary/35 focus-visible:ring-ring focus-visible:ring-offset-background flex h-full flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            <div className="flex items-center justify-between">
-              <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-                <RoleIcon role={role.slug} className="size-5" />
-              </span>
-              <span className="text-muted-foreground text-[10px] tracking-[0.12em] uppercase">
-                {role.phaseFocus.length} phases
-              </span>
-            </div>
-            <h2 className="group-hover:text-primary mt-4 font-serif text-2xl font-semibold">
-              {role.name}
-            </h2>
-            <p className="text-muted-foreground mt-1 text-xs font-medium tracking-[0.1em] uppercase">
-              {role.short}
-            </p>
-            <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
-              {role.mission}
-            </p>
-            <ul className="border-border mt-4 space-y-1.5 border-t pt-4">
-              {role.owns.slice(0, 3).map((item) => (
-                <li
-                  key={item}
-                  className="text-muted-foreground flex items-start gap-2 text-xs leading-relaxed"
-                >
-                  <CheckCircle2
-                    aria-hidden="true"
-                    className="text-primary mt-0.5 size-3 shrink-0"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              Open the playbook
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
-          </Link>
-        ))}
-      </div>
 
       <div className="border-border bg-muted/40 mt-10 flex flex-col gap-4 rounded-3xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>

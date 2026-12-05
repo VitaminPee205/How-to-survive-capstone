@@ -108,8 +108,40 @@ export default function SccSrsPage() {
 
       <SccSchoolNote />
 
-      <section className="mt-10" aria-labelledby="front-matter-heading">
-        <h2 id="front-matter-heading" className="font-serif text-2xl font-semibold">
+      {/* Quick-Jump Section Bar to reduce scrolling fatigue */}
+      <nav
+        aria-label="SRS page sections"
+        className="border-border bg-card/85 sticky top-16 z-20 mt-8 rounded-2xl border p-3 shadow-2xs backdrop-blur-md"
+      >
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="text-muted-foreground mr-1 font-mono text-[11px] font-semibold uppercase">
+            Jump to:
+          </span>
+          {[
+            { href: "#front-matter-heading", label: "Front Matter" },
+            { href: "#sections-heading", label: "Document Skeleton (1–4)" },
+            { href: "#use-case-heading", label: "Use Cases (3.2)" },
+            { href: "#use-case-diagram-heading", label: "Diagram Rules" },
+            { href: "#ripple-effect-heading", label: "Ripple Effect" },
+            { href: "#questions-heading", label: "Panel Q&A" },
+            { href: "#downloads-heading", label: "PDF Set" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground rounded-full border px-3 py-1 font-medium transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section className="mt-10 scroll-mt-28" aria-labelledby="front-matter-heading">
+        <h2
+          id="front-matter-heading"
+          className="scroll-mt-28 font-serif text-2xl font-semibold"
+        >
           Front matter is part of the grade
         </h2>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">

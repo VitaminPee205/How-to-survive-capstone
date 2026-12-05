@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, ChevronDown, Clock, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, List } from "lucide-react";
 
 import { BookmarkButton } from "@/components/bookmark-button";
 import { DetailSkeleton } from "@/components/detail-skeleton";
 import { GuideCard } from "@/components/guide-card";
 import { GuideFlow } from "@/components/guide-flow";
+import { DesktopGuideToc, MobileGuideToc } from "@/components/guide-toc";
 import { MdxContent } from "@/components/mdx/mdx-content";
 import { PillarIcon } from "@/components/content-icons";
 import { Badge } from "@/components/ui/badge";
@@ -167,29 +168,7 @@ async function GuideContent({ params }: PageProps) {
             )}
           </header>
 
-          {guide.headings.length > 0 && (
-            <details className="border-border bg-card mt-6 rounded-xl border p-4 lg:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium">
-                <span>On this page</span>
-                <ChevronDown aria-hidden="true" className="size-4" />
-              </summary>
-              <ul className="mt-3 space-y-2 text-sm">
-                {guide.headings.map((heading) => (
-                  <li
-                    key={heading.id}
-                    className={heading.level === 3 ? "pl-4" : undefined}
-                  >
-                    <a
-                      href={`#${heading.id}`}
-                      className="text-muted-foreground hover:text-foreground hover:underline"
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
+          <MobileGuideToc headings={guide.headings} />
 
           <GuideFlow headings={guide.headings} phase={guide.phase} />
 
@@ -250,38 +229,7 @@ async function GuideContent({ params }: PageProps) {
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              On this page
-            </p>
-            <nav aria-label="Table of contents" className="mt-3">
-              <ul className="border-border space-y-2 border-l pl-4 text-sm">
-                {guide.headings.length === 0 && (
-                  <li className="text-muted-foreground text-xs">
-                    This guide has no sections yet.
-                  </li>
-                )}
-                {guide.headings.map((heading) => (
-                  <li
-                    key={heading.id}
-                    className={heading.level === 3 ? "pl-3" : undefined}
-                  >
-                    <a
-                      href={`#${heading.id}`}
-                      className="text-muted-foreground hover:text-foreground block transition-colors"
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="border-border bg-muted/40 text-muted-foreground mt-6 rounded-xl border p-3 text-xs leading-relaxed">
-              <p className="text-foreground font-medium">Keep it handy</p>
-              <p className="mt-1">Saved guides stay in this browser.</p>
-            </div>
-          </div>
+          <DesktopGuideToc headings={guide.headings} />
         </aside>
       </div>
     </>

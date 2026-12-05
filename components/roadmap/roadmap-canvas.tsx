@@ -96,7 +96,7 @@ const STAGE_BANNERS: Record<
       "Clear panel revisions, bind hardbound manuscripts, and present your poster and live booth.",
     icon: Trophy,
     colorClass:
-      "border-purple-500/40 bg-purple-500/10 text-purple-800 dark:text-purple-200 shadow-2xs",
+      "border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200 shadow-2xs",
   },
 };
 
@@ -209,7 +209,7 @@ export function RoadmapCanvas({
           className="pointer-events-none absolute top-14 bottom-14 left-1/2 -ml-[1.5px] hidden w-[3px] lg:block"
           aria-hidden="true"
         >
-          <div className="from-primary/50 h-full w-full rounded-full bg-linear-to-b via-amber-500/45 to-purple-500/50" />
+          <div className="from-primary/50 h-full w-full rounded-full bg-linear-to-b via-amber-500/45 to-rose-500/50" />
         </div>
 
         <div className="relative space-y-10 lg:space-y-12">
@@ -790,9 +790,9 @@ function RoadmapShapeBox({
           "border-amber-600/75 bg-amber-50/95 shadow-sm dark:border-amber-400/75 dark:bg-amber-950/40",
         variant === "branch" && "border-primary/70 bg-card shadow-sm",
         variant === "defense" &&
-          "border-rose-600/80 bg-linear-to-r from-rose-500/10 via-amber-500/10 to-rose-500/10 shadow-sm dark:border-rose-400/80",
+          "border-rose-600/80 bg-rose-50/90 shadow-sm dark:border-rose-400/80 dark:bg-rose-950/35",
         variant === "festival" &&
-          "border-purple-600/85 bg-linear-to-r from-purple-500/15 via-amber-500/10 to-purple-500/15 shadow-sm dark:border-purple-400",
+          "border-amber-600/85 bg-amber-50/95 shadow-sm dark:border-amber-400 dark:bg-amber-950/45",
         // Completed / In-progress state overrides
         status === "completed" &&
           "border-emerald-600 bg-emerald-50/90 dark:border-emerald-400 dark:bg-emerald-950/35",
@@ -846,7 +846,7 @@ function RoadmapShapeBox({
           {node.isFestival ? (
             <Badge
               variant="outline"
-              className="gap-1 border-purple-500/50 bg-purple-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-purple-800 dark:text-purple-200"
+              className="gap-1 border-amber-600/50 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-800 dark:text-amber-200"
             >
               <Trophy className="size-3 text-amber-500" />
               EXPO GATE

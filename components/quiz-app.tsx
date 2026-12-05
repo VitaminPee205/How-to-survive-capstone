@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, RotateCcw, Sparkles, XCircle } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { quizQuestions } from "@/content/quiz";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 import { cn } from "@/lib/utils";
 
 interface QuizGuide {
@@ -36,8 +37,11 @@ function getBand(score: number) {
   };
 }
 
+const EMPTY_ANSWERS: Record<string, number> = {};
+
 export function QuizApp({ guides }: { guides: QuizGuide[] }) {
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const { value: answers = EMPTY_ANSWERS, setValue: setAnswers } =
+    useLocalStorage<Record<string, number>>("csg:quiz-answers:v1", EMPTY_ANSWERS);
   const [submitted, setSubmitted] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
 
