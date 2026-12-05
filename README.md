@@ -301,7 +301,9 @@ The project is open for collaboration, corrections, and updates. For questions a
 
 If this guide helped your team survive capstone, you can support the project here:
 
-- [Buy Me a Coffee](https://buymeacoffee.com/vitaminpee)
+<a href="https://buymeacoffee.com/vitaminpee" target="_blank" rel="noopener noreferrer">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45" width="163" />
+</a>
 
 ## License
 
