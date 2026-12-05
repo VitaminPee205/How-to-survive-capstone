@@ -25,7 +25,19 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
+
+# local IDE, MCP, and AI tool state
+.vscode/
+.mcp.json
+.commandcode/
+.freebuff/
+.playwright-mcp/
+
+# local duplicate reference drafts in repo root
+/sdd ramstone.docx (1).pdf
 
 # debug
 npm-debug.log*

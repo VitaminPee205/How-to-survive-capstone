@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a broken page, UI issue, or incorrect link on the site
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and which page or route it occurred on.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '/roadmap'
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Device (optional)
+      placeholder: e.g., Chrome Desktop, Safari iOS

@@ -5,7 +5,7 @@ A practical, student-written field guide for capstone students, with an SCC IT e
 The site is an interactive guide hub with:
 
 - 18 MDX guides across four pillars: Process, Technical, Team, and Docs & Defense
-- A diagram reference for UML use-case notation, a sample SVG, and a defense checklist
+- A diagram reference for UML use-case and class notation (`/diagrams`, `/diagrams/class-diagram`), sample SVGs, and a defense checklist
 - A first-visit school picker (school + place) that personalizes the header and the SCC edition
 - Email/password accounts with Supabase Auth (`/register`, `/login`, `/account`)
 - A profile with saved guides synced to Supabase
@@ -13,7 +13,7 @@ The site is an interactive guide hub with:
 - A free-tier and cheap-hosting guide covering Z.com, Leaflet, Semaphore, Gmail API, Gemini, and Google Cloud
 - An SCC IT edition built around the College of Computing Studies BSIT SRS structure, with a filterable academic-year timeline
 - Role playbooks for the project manager, developer, and QA
-- A phase roadmap (Plan → Build → Document → Defend)
+- An interactive stage-grouped roadmap (`/roadmap`: Title Defense → Proposal Defense → Build & Final Defense → Research Festival) with progress checklists
 - A 10-question readiness quiz with recommended reading
 - A downloadable RAMSTONE PDF document set: MOA, SRS, SDD, SPMP, and STD
 - Full-text fuzzy search (`Ctrl/Cmd + K`)
@@ -25,7 +25,7 @@ The site is an interactive guide hub with:
 
 | Layer         | Choice                                          |
 | ------------- | ----------------------------------------------- |
-| Framework     | Next.js 16 (App Router, Cache Components)       |
+| Framework     | Next.js 16.5 (App Router, Cache Components)     |
 | Language      | TypeScript (strict)                             |
 | Styling       | Tailwind CSS v4 + CSS variables                 |
 | Content       | MDX files + `next-mdx-remote/rsc`               |
@@ -37,6 +37,7 @@ The site is an interactive guide hub with:
 | Local data    | `localStorage` for school and guest bookmarks   |
 | Fonts         | Self-hosted Inter and Newsreader via Fontsource |
 | Tests         | Vitest + Testing Library, Playwright + axe-core |
+| Observability | Vercel Web Analytics + Vercel Speed Insights    |
 | Deployment    | Vercel                                          |
 
 Supabase Auth handles email/password accounts. Bookmarks, the selected school, and quiz answers stay in the browser until cross-device sync is added.
@@ -68,11 +69,13 @@ The academic calendar labels are editable defaults in `content/scc.ts`: `sccTime
 ## Quick start
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 # Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.
 npm run dev
 ```
+
+_(If you add or update packages with npm 11+, use `npm install --force` if npm raises an `ERESOLVE` optional-peer conflict between `@vercel/*` and `vitest`'s `vite@7`.)_
 
 Open [http://localhost:3000](http://localhost:3000).
 
@@ -219,7 +222,7 @@ Document PDFs live in `public/reference/scc/` and are served statically at `/ref
 
 ## Privacy
 
-Supabase Auth handles account emails and session cookies. Signed-in profile data and saved guides live in Supabase under Row Level Security. The school picker and guest bookmarks use `localStorage` under `csg:school:v1`, `csg:school-prompt:v1`, and `csg:bookmarks:v1`; the quiz keeps answers in component state. There is no analytics by default. Clearing site data removes local preferences; deleting your account removes the Supabase auth record and its profile/bookmark rows.
+Supabase Auth handles account emails and session cookies. Signed-in profile data and saved guides live in Supabase under Row Level Security. The school picker, guest bookmarks, and roadmap progress use `localStorage` (`csg:school:v1`, `csg:school-prompt:v1`, `csg:bookmarks:v1`, `csg-roadmap-status-map`, `csg-roadmap-checklist-map`); the quiz keeps answers in component state. When deployed on Vercel, `@vercel/analytics` and `@vercel/speed-insights` collect privacy-friendly, cookie-less aggregate pageview and Core Web Vitals metrics. Clearing site data removes local preferences; deleting your account removes the Supabase auth record and its profile/bookmark rows.
 
 ## Testing
 
@@ -241,23 +244,32 @@ npm run test:e2e
 2. Import it into Vercel.
 3. Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 4. Add the production URL and its `/auth/callback` to Supabase **Authentication → URL Configuration**.
-5. Deploy. `npm run build` is the only build command required.
+5. Enable **Web Analytics** and **Speed Insights** in your Vercel project dashboard if you want traffic and Web Vitals metrics.
+6. Deploy. `npm run build` is the only build command required.
 
 The sitemap and robots routes are generated from `NEXT_PUBLIC_SITE_URL`. Preview deployments will use whatever environment value you configure for that environment.
 
 ## Project structure
 
 ```
+.github/             CI workflow and issue templates
 app/                 Routes, layout, metadata, sitemap, robots, OG image
   account/           Signed-in account page
   auth/              Supabase auth callback route
+  diagrams/          UML use-case and class diagram references
+  faq/               Frequently asked questions
+  glossary/          Capstone & standards glossary
+  guides/            Guides index and MDX guide detail pages
   login/             Log in
+  quiz/              Readiness quiz
   register/          Create account
-  standards/         Standards overview, SRS/SDD/STD/SPMP detail, traceability
+  roadmap/           Interactive capstone roadmap
   roles/             Role overview and PM/developer/QA playbooks
   scc/               SCC IT edition, SCC SRS guide, and timeline filter
-components/          UI, guide cards, search, auth, profile, quiz, MDX components
-content/             Guides, standards, roles, and structured content
+  standards/         Standards overview, SRS/SDD/STD/SPMP detail, traceability
+  templates/         Downloadable RAMSTONE PDF specimen pages
+components/          UI, guide cards, roadmap canvas, search, auth, quiz, MDX components
+content/             Guides, roadmap, standards, roles, and structured content
 hooks/               Local storage, auth, and bookmark hooks
 supabase/migrations/ Profiles, bookmarks, RLS, and the new-user trigger
 lib/                 Content loading, markdown helpers, schemas
@@ -279,11 +291,11 @@ tests/               Vitest unit tests and Playwright end-to-end tests
 - Term-based content review process
 - Optional student tip submissions with moderation (structured data, never MDX)
 
-## Author and updates
+## Author, collaboration, and security
 
 Created and maintained by **Rendonn Clyde M. Pidor** — [cpidor72@gmail.com](mailto:cpidor72@gmail.com).
 
-The project is open for collaboration, corrections, and updates. If capstone requirements, templates, or the academic calendar change, email to have the guide updated.
+The project is open for collaboration, corrections, and updates. For questions and ideas, use **GitHub Discussions**; for bugs or syllabus/format updates, open an **Issue** (or email if capstone requirements change). For security disclosures, see [SECURITY.md](SECURITY.md).
 
 ## License
 

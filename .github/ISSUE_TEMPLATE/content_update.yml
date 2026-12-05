@@ -1,0 +1,19 @@
+name: Guide / Curriculum Update
+description: Suggest an update to a capstone guide, template note, or SCC timeline
+title: "[Content]: "
+labels: ["content"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Affected route or guide
+      placeholder: e.g., /scc/srs or /guides/writing-a-proposal-that-gets-approved
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs to be updated or clarified?
+      description: Please share what changed (without uploading confidential school forms).
+    validations:
+      required: true
