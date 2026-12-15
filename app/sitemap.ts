@@ -3,8 +3,9 @@ import type { MetadataRoute } from "next";
 import { rolePlaybooks } from "@/content/roles";
 import { standardsDocs } from "@/content/standards";
 import { getAllGuides } from "@/lib/content";
+import { getSiteUrl } from "@/lib/site-url";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const guides = getAllGuides();

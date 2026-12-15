@@ -84,9 +84,8 @@ export default function PrivacyPage() {
           <h2 className="font-serif text-2xl font-semibold">4. Third-party services</h2>
           <ul className="text-muted-foreground list-disc space-y-1.5 pl-5">
             <li>
-              <strong className="text-foreground">Supabase:</strong> Hosts
-              authentication, session cookies, and Postgres storage for profiles and
-              bookmarks.
+              <strong className="text-foreground">Supabase:</strong> Hosts authentication,
+              session cookies, and Postgres storage for profiles and bookmarks.
             </li>
             <li>
               <strong className="text-foreground">Google OAuth:</strong> Used only when
