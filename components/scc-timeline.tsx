@@ -5,12 +5,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Download,
   RotateCcw,
   SlidersHorizontal,
 } from "lucide-react";
 
-import { PhaseIcon, RoleIcon } from "@/components/content-icons";
+import { RoleIcon } from "@/components/content-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { phaseMeta } from "@/content/phases";
@@ -172,81 +173,81 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
               data-milestone={milestone.id}
               data-term={milestone.term}
               aria-labelledby={`milestone-${milestone.id}`}
-              className="border-border bg-card rounded-2xl border p-5 shadow-sm sm:p-6"
+              className="border-border bg-card rounded-2xl border p-5"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant={milestone.phase}>{phaseMeta[milestone.phase].name}</Badge>
-                <span className="text-muted-foreground text-[10px] font-medium tracking-[0.12em] uppercase">
-                  {milestone.termLabel} · {milestone.timing}
-                </span>
-                <span className="text-muted-foreground ml-auto inline-flex items-center gap-1.5 text-[10px]">
-                  <PhaseIcon phase={milestone.phase} className="size-3.5" />
-                  {phaseMeta[milestone.phase].name} phase
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant={milestone.phase}>
+                    {phaseMeta[milestone.phase].name}
+                  </Badge>
+                  <span className="text-muted-foreground text-xs font-medium">
+                    {milestone.termLabel} · {milestone.timing}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {milestone.documents.map((document) => (
+                    <button
+                      key={document}
+                      type="button"
+                      onClick={() =>
+                        setDocumentFilter((current) =>
+                          current === document ? "all" : document,
+                        )
+                      }
+                      aria-pressed={documentFilter === document}
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 font-mono text-xs transition-colors",
+                        documentFilter === document
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
+                      )}
+                    >
+                      {document}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <h2
                 id={`milestone-${milestone.id}`}
-                className="mt-3 font-serif text-2xl font-semibold"
+                className="mt-2.5 font-serif text-xl font-semibold sm:text-2xl"
               >
                 {milestone.title}
               </h2>
-              <p className="text-muted-foreground mt-2 max-w-3xl text-sm leading-relaxed">
+              <p className="text-muted-foreground mt-1.5 max-w-3xl text-sm leading-relaxed">
                 {milestone.focus}
               </p>
 
-              <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-                <div>
-                  <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Deliverables
-                  </h3>
-                  <ul className="mt-2 space-y-1.5">
-                    {milestone.deliverables.map((deliverable) => (
-                      <li
-                        key={deliverable}
-                        className="text-foreground/85 flex items-start gap-2 text-sm leading-relaxed"
-                      >
-                        <CheckCircle2
-                          aria-hidden="true"
-                          className="text-primary mt-0.5 size-3.5 shrink-0"
-                        />
-                        {deliverable}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <ul className="mt-3.5 grid gap-1.5 sm:grid-cols-2">
+                {milestone.deliverables.map((deliverable) => (
+                  <li
+                    key={deliverable}
+                    className="text-foreground/85 flex items-start gap-2 text-sm leading-relaxed"
+                  >
+                    <CheckCircle2
+                      aria-hidden="true"
+                      className="text-primary mt-0.5 size-3.5 shrink-0"
+                    />
+                    {deliverable}
+                  </li>
+                ))}
+              </ul>
 
-                <div>
-                  <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Documents
-                  </h3>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {milestone.documents.map((document) => (
-                      <button
-                        key={document}
-                        type="button"
-                        onClick={() =>
-                          setDocumentFilter((current) =>
-                            current === document ? "all" : document,
-                          )
-                        }
-                        aria-pressed={documentFilter === document}
-                        className={cn(
-                          "rounded-full border px-2.5 py-1 text-xs transition-colors",
-                          documentFilter === document
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
-                        )}
-                      >
-                        {document}
-                      </button>
-                    ))}
-                  </div>
+              <details className="border-border/70 group mt-4 border-t pt-3">
+                <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium transition-colors">
+                  <span>
+                    Role breakdown (PM, Dev, QA) &amp; {milestone.guides.length}{" "}
+                    {milestone.guides.length === 1 ? "guide" : "guides"}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-3.5 transition-transform group-open:rotate-180"
+                  />
+                </summary>
 
-                  <h3 className="text-muted-foreground mt-4 text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Who does what
-                  </h3>
-                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="mt-3 space-y-4">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <RoleNote
                       role="project-manager"
                       label="PM"
@@ -259,57 +260,51 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
                     />
                     <RoleNote role="qa" label="QA" text={milestone.roleFocus.qa} />
                   </div>
-                </div>
-              </div>
 
-              <div className="border-border mt-5 grid gap-4 border-t pt-4 sm:grid-cols-2">
-                <div>
-                  <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Guides
-                  </h3>
-                  <ul className="mt-2 space-y-1.5">
-                    {milestone.guides.map((guide) => (
-                      <li key={guide.slug}>
-                        <Link
-                          href={`/guides/${guide.slug}`}
-                          className="group hover:text-primary flex items-start justify-between gap-2 text-sm"
-                        >
-                          <span>{guide.title}</span>
-                          <ArrowRight
-                            aria-hidden="true"
-                            className="text-muted-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
-                          />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <h3 className="text-muted-foreground text-xs font-semibold">
+                        Guides
+                      </h3>
+                      <ul className="mt-1.5 space-y-1">
+                        {milestone.guides.map((guide) => (
+                          <li key={guide.slug}>
+                            <Link
+                              href={`/guides/${guide.slug}`}
+                              className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
+                            >
+                              <span>{guide.title}</span>
+                              <ArrowRight aria-hidden="true" className="size-3" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                {milestone.templates.length > 0 && (
-                  <div>
-                    <h3 className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                      PDF documents
-                    </h3>
-                    <ul className="mt-2 space-y-1.5">
-                      {milestone.templates.map((template) => (
-                        <li key={template.slug}>
-                          <a
-                            href={template.file}
-                            download
-                            className="hover:text-primary flex items-start justify-between gap-2 text-sm"
-                          >
-                            <span>{template.title}</span>
-                            <Download
-                              aria-hidden="true"
-                              className="text-muted-foreground mt-0.5 size-3.5 shrink-0"
-                            />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {milestone.templates.length > 0 && (
+                      <div>
+                        <h3 className="text-muted-foreground text-xs font-semibold">
+                          PDF specimens
+                        </h3>
+                        <ul className="mt-1.5 space-y-1">
+                          {milestone.templates.map((template) => (
+                            <li key={template.slug}>
+                              <a
+                                href={template.file}
+                                download
+                                className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
+                              >
+                                <Download aria-hidden="true" className="size-3" />
+                                <span>{template.title}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                </div>
+              </details>
             </article>
           ))}
         </div>

@@ -28,58 +28,41 @@ export function GuideFlow({
 
   return (
     <section
-      className="border-border bg-card mt-8 rounded-2xl border p-4 shadow-sm sm:p-5"
+      className="border-border bg-card/60 mt-6 rounded-xl border px-4 py-3"
       aria-labelledby="guide-flow-heading"
     >
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-            Guide flow
-          </p>
-          <h2 id="guide-flow-heading" className="mt-1 font-serif text-lg font-semibold">
-            The path through this guide
-          </h2>
-        </div>
-        <span className="text-muted-foreground text-[11px]">
-          {steps.length} steps · {phaseMeta[phase].name} · Scroll →
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="guide-flow-heading" className="text-muted-foreground text-xs font-medium">
+          In this guide · {steps.length} steps ({phaseMeta[phase].name})
+        </h2>
       </div>
 
       <div
-        className="mt-4 overflow-x-auto pb-1"
+        className="mt-2.5 overflow-x-auto pb-1"
         tabIndex={0}
         role="region"
         aria-label="Guide flow. Scroll horizontally to see every step."
       >
-        <ol className="flex min-w-max items-stretch">
+        <ol className="flex min-w-max items-center gap-1.5">
           {steps.map((step, index) => (
-            <li key={step.id} className="flex items-stretch">
+            <li key={step.id} className="flex items-center gap-1.5">
               <a
                 href={`#${step.id}`}
                 className={cn(
-                  "group flex min-h-28 w-44 flex-col rounded-xl border p-3 transition-colors",
+                  "group inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors",
                   styles,
                 )}
               >
-                <span className="flex items-center gap-2">
-                  <span className="border-border bg-background text-foreground flex size-6 items-center justify-center rounded-full border font-mono text-[10px] font-semibold">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-muted-foreground text-[10px] font-semibold tracking-[0.12em] uppercase">
-                    Step {index + 1}
-                  </span>
+                <span className="text-muted-foreground font-mono text-[10px] font-semibold">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-foreground mt-3 block text-sm leading-snug font-medium">
-                  {step.text}
-                </span>
+                <span className="text-foreground font-medium">{step.text}</span>
               </a>
               {index < steps.length - 1 && (
-                <span
+                <ArrowRight
                   aria-hidden="true"
-                  className="flex w-8 shrink-0 items-center justify-center"
-                >
-                  <ArrowRight className="text-muted-foreground size-4" />
-                </span>
+                  className="text-muted-foreground/60 size-3.5 shrink-0"
+                />
               )}
             </li>
           ))}

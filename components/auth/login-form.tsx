@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
+import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 import { Button } from "@/components/ui/button";
 import { friendlyAuthError, safeNextPath } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/client";
@@ -48,54 +49,64 @@ export function LoginForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="login-email" className="text-xs font-medium">
-          Email
-        </label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@school.edu"
-          className={inputClassName}
-        />
+    <div className="space-y-5">
+      <GoogleOAuthButton nextPath={nextPath} />
+
+      <div className="relative flex items-center gap-3 text-xs">
+        <span className="bg-border h-px flex-1" aria-hidden="true" />
+        <span className="text-muted-foreground uppercase">or</span>
+        <span className="bg-border h-px flex-1" aria-hidden="true" />
       </div>
 
-      <div>
-        <label htmlFor="login-password" className="text-xs font-medium">
-          Password
-        </label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="Your password"
-          className={inputClassName}
-        />
-      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="login-email" className="text-xs font-medium">
+            Email
+          </label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@school.edu"
+            className={inputClassName}
+          />
+        </div>
 
-      {error ? (
-        <p role="alert" className="text-destructive text-sm leading-relaxed">
-          {error}
-        </p>
-      ) : null}
+        <div>
+          <label htmlFor="login-password" className="text-xs font-medium">
+            Password
+          </label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Your password"
+            className={inputClassName}
+          />
+        </div>
 
-      {notice ? (
-        <p className="text-muted-foreground text-sm leading-relaxed">{notice}</p>
-      ) : null}
+        {error ? (
+          <p role="alert" className="text-destructive text-sm leading-relaxed">
+            {error}
+          </p>
+        ) : null}
 
-      <Button type="submit" disabled={loading} className="w-full rounded-full">
-        {loading ? "Logging in..." : "Log in"}
-      </Button>
-    </form>
+        {notice ? (
+          <p className="text-muted-foreground text-sm leading-relaxed">{notice}</p>
+        ) : null}
+
+        <Button type="submit" disabled={loading} className="w-full rounded-full">
+          {loading ? "Logging in..." : "Log in"}
+        </Button>
+      </form>
+    </div>
   );
 }

@@ -47,6 +47,7 @@ test("core pages render without console errors", async ({ page }) => {
     "/faq",
     "/glossary",
     "/about",
+    "/privacy",
   ];
 
   for (const route of routes) {

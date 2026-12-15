@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Target } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 
 import { SchoolWelcomeBadge } from "@/components/school-welcome-badge";
 import { Button } from "@/components/ui/button";
@@ -43,34 +43,26 @@ const sccSteps = [
   },
 ];
 
-export function SchoolHero({
-  guideCount,
-  phaseCount,
-  templateCount,
-}: {
-  guideCount: number;
-  phaseCount: number;
-  templateCount: number;
-}) {
+export function SchoolHero({ guideCount }: { guideCount: number }) {
   const { school } = useSchool();
   const isScc = school?.edition === "scc";
   const steps = isScc ? sccSteps : generalSteps;
 
   return (
-    <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
+    <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:py-20">
       <div>
         <SchoolWelcomeBadge />
 
-        <h1 className="mt-5 max-w-2xl font-serif text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.06] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
           Survive capstone.
           <br />
           <span className="text-primary italic">Actually enjoy it.</span>
         </h1>
 
-        <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-relaxed">
+        <p className="text-muted-foreground mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
           {isScc
-            ? "The SCC IT edition: the SRS, use cases, timeline, and document set your panel expects — plus the general guides for the build, testing, and defense."
-            : "A school-agnostic path from problem to defense: scope the work, build the smallest thing that proves the point, document the evidence, and rehearse the demo. Adapt the examples to your school's handbook."}
+            ? "The SRS structure, timeline, and RAMSTONE specimens your SCC panel expects — paired with practical build and defense guides."
+            : "Scope a real problem, build the smallest proof that works, document the evidence, and walk into your defense prepared."}
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -87,77 +79,36 @@ export function SchoolHero({
             Browse all {guideCount} guides
           </Link>
         </div>
-
-        <dl className="border-border mt-10 grid max-w-lg grid-cols-3 gap-4 border-t pt-5">
-          <div>
-            <dt className="text-muted-foreground text-[10px] font-medium tracking-[0.14em] uppercase">
-              Guides
-            </dt>
-            <dd className="mt-1 font-serif text-2xl font-semibold">{guideCount}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground text-[10px] font-medium tracking-[0.14em] uppercase">
-              Phases
-            </dt>
-            <dd className="mt-1 font-serif text-2xl font-semibold">{phaseCount}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground text-[10px] font-medium tracking-[0.14em] uppercase">
-              Documents
-            </dt>
-            <dd className="mt-1 font-serif text-2xl font-semibold">{templateCount}</dd>
-          </div>
-        </dl>
       </div>
 
-      <div className="relative mx-auto w-full max-w-md lg:mx-0">
-        <div
-          aria-hidden="true"
-          className="bg-primary/5 absolute -inset-4 -z-10 rounded-[2rem] blur-2xl"
-        />
-        <div className="border-border bg-card rounded-3xl border p-5 shadow-xl sm:p-6">
-          <div className="flex items-center justify-between">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
-              Start here
-            </p>
-            <span className="border-border bg-background text-muted-foreground rounded-full border px-2 py-0.5 text-[10px]">
-              3 steps
-            </span>
-          </div>
+      <div className="mx-auto w-full max-w-md lg:mx-0">
+        <div className="border-border bg-card rounded-2xl border p-4 sm:p-5">
+          <h2 className="font-serif text-lg font-semibold">Where to start</h2>
 
-          <ol className="mt-4 space-y-1">
+          <ol className="divide-border/70 mt-2 divide-y">
             {steps.map((step, index) => (
               <li key={step.href}>
                 <Link
                   href={step.href}
-                  className="group hover:bg-muted/60 flex items-start gap-3 rounded-xl px-2 py-3 transition-colors"
+                  className="group hover:text-primary flex items-center gap-3 py-3 transition-colors"
                 >
-                  <span className="border-border bg-background text-primary flex size-8 shrink-0 items-center justify-center rounded-lg border font-mono text-[11px] font-semibold">
-                    0{index + 1}
+                  <span className="border-border bg-muted/60 text-primary flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold">
+                    {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">{step.title}</span>
-                    <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">
+                    <span className="text-muted-foreground block text-xs">
                       {step.body}
                     </span>
                   </span>
                   <ChevronRight
                     aria-hidden="true"
-                    className="text-muted-foreground mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                   />
                 </Link>
               </li>
             ))}
           </ol>
-
-          <div className="border-border bg-muted/50 text-muted-foreground mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed">
-            <Target
-              aria-hidden="true"
-              className="text-primary mt-0.5 size-3.5 shrink-0"
-            />
-            The last week is for rehearsal, not features. Plan backwards from the defense
-            date.
-          </div>
         </div>
       </div>
     </div>

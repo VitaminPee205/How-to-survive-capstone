@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { PhaseIcon } from "@/components/content-icons";
 import { phaseMeta } from "@/content/phases";
@@ -20,7 +19,7 @@ export function PhaseCards() {
           <Link
             key={phaseId}
             href={`/roadmap#phase-${phaseId}`}
-            className="group border-border bg-card hover:border-primary/30 focus-visible:ring-ring focus-visible:ring-offset-background relative flex flex-col overflow-hidden rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group border-border bg-card hover:border-primary/40 focus-visible:ring-ring focus-visible:ring-offset-background relative flex flex-col overflow-hidden rounded-2xl border p-5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <div
               className={cn(
@@ -47,23 +46,17 @@ export function PhaseCards() {
               >
                 <PhaseIcon phase={phaseId} className="size-4" />
               </span>
-              <span className="text-muted-foreground text-[10px] font-medium tracking-[0.16em] uppercase">
+              <span className="text-muted-foreground font-mono text-xs">
                 0{meta.order}
               </span>
             </div>
 
-            <h3 className="mt-4 font-serif text-xl font-semibold">{meta.name}</h3>
-            <p className="text-muted-foreground mt-1.5 flex-1 text-sm leading-relaxed">
+            <h3 className="group-hover:text-primary mt-3.5 font-serif text-xl font-semibold transition-colors">
+              {meta.name}
+            </h3>
+            <p className="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
               {meta.tagline}
             </p>
-
-            <div className="text-muted-foreground mt-5 flex items-center justify-between text-xs">
-              <span>Explore the phase</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </div>
           </Link>
         );
       })}

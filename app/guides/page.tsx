@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { GuideBrowser } from "@/components/guide-browser";
-import { Badge } from "@/components/ui/badge";
 import { getAllGuides, toGuideSummary } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -18,22 +17,14 @@ export default function GuidesPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <BookOpen aria-hidden="true" className="size-3" />
-          The guide library
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="max-w-2xl">
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           All the guides
         </h1>
-        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
-          {guides.length} practical guides across the four pillars of capstone. Read them
-          in order, or search for the problem you have right now.
+        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+          {guides.length} practical guides ({readingMinutes} min total) across the four
+          pillars. Read in order or search the exact problem you hit today.
         </p>
-        <div className="text-muted-foreground mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs">
-          <span>{readingMinutes} minutes of reading</span>
-          <span>Updated for the current term</span>
-        </div>
       </div>
 
       <div className="mt-8">

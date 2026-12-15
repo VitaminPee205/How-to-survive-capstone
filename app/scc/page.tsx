@@ -5,7 +5,6 @@ import {
   Building2,
   CalendarDays,
   CheckCircle2,
-  Download,
   FileText,
   GraduationCap,
   Handshake,
@@ -112,135 +111,83 @@ export default function SccEditionPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/scc/srs"
-            className="group border-border bg-card hover:border-primary/35 flex flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="group border-border bg-card hover:border-primary/40 flex flex-col rounded-2xl border p-5 transition-colors"
           >
-            <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-              <FileText aria-hidden="true" className="size-5" />
+            <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-xl">
+              <FileText aria-hidden="true" className="size-4" />
             </span>
-            <h2 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold">
+            <h2 className="group-hover:text-primary mt-3.5 font-serif text-xl font-semibold">
               SCC IT SRS
             </h2>
-            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              The exact document skeleton: cover, signatures, change history, preface,
-              Introduction, Overall Description, use cases, and appendices.
+            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+              Cover, signatures, change history, preface, and use-case requirements.
             </p>
-            <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              Open the SRS guide
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
           </Link>
 
           <Link
             href="/scc/timeline"
-            className="group border-border bg-card hover:border-primary/35 flex flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="group border-border bg-card hover:border-primary/40 flex flex-col rounded-2xl border p-5 transition-colors"
           >
-            <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-              <CalendarDays aria-hidden="true" className="size-5" />
+            <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-xl">
+              <CalendarDays aria-hidden="true" className="size-4" />
             </span>
-            <h2 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold">
+            <h2 className="group-hover:text-primary mt-3.5 font-serif text-xl font-semibold">
               Timeline filter
             </h2>
-            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              Filter the capstone milestones by term and document. Each milestone shows
-              deliverables, PM/developer/QA focus, guides, and the PDF set.
+            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+              Filter milestones by academic term and document to see role deliverables.
             </p>
-            <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              Filter the timeline
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
           </Link>
 
           <Link
             href="/templates"
-            className="group border-border bg-card hover:border-primary/35 flex flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="group border-border bg-card hover:border-primary/40 flex flex-col rounded-2xl border p-5 transition-colors"
           >
-            <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-              <ListChecks aria-hidden="true" className="size-5" />
+            <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-xl">
+              <ListChecks aria-hidden="true" className="size-4" />
             </span>
-            <h2 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold">
-              Document set
+            <h2 className="group-hover:text-primary mt-3.5 font-serif text-xl font-semibold">
+              Templates &amp; guides
             </h2>
-            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              Open the RAMSTONE PDF set: MOA, SRS, SDD, SPMP, and STD examples from an SCC
-              BSIT capstone.
+            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+              MOA, SRS, SDD, SPMP, and STD PDFs paired with writing guides.
             </p>
-            <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              Browse the PDF set
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
           </Link>
-
-          <a
-            href="#ramstone-templates"
-            className="group border-border bg-card hover:border-primary/35 flex flex-col rounded-2xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <h2 className="group-hover:text-primary mt-4 font-serif text-xl font-semibold">
-              RAMSTONE templates
-            </h2>
-            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              RAMSTONE document set: MOA (8p), SRS (42p), SDD (135p), SPMP (57p), and STD
-              (122p) as PDFs.
-            </p>
-            <span className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-              View the PDF set
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
-          </a>
         </div>
 
-        <div className="border-phase-document/30 bg-phase-document/5 text-muted-foreground mt-6 rounded-2xl border p-4 text-sm leading-relaxed">
+        <div className="border-phase-document/30 bg-phase-document/5 text-muted-foreground mt-5 rounded-xl border px-4 py-3 text-xs leading-relaxed">
           <p className="flex items-start gap-2">
             <ShieldCheck
               aria-hidden="true"
               className="text-phase-document mt-0.5 size-4 shrink-0"
             />
             <span>
-              <span className="text-foreground font-medium">BSIT only.</span> This edition
-              follows the IT capstone SRS format. CS has a different capstone style and
-              timeline; do not reuse this SRS structure for CS without adviser approval.{" "}
-              {sccSourceNote}
+              <strong className="text-foreground font-medium">BSIT only:</strong> CS uses
+              a different format and timeline. {sccSourceNote}
             </span>
           </p>
         </div>
 
         <SccSchoolNote />
 
-        <div className="mt-12">
+        <div className="mt-10">
           <SccReferenceDocuments />
         </div>
       </section>
 
       <section className="border-border bg-card/40 border-y">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
-              What changes
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-              The general guide vs. the SCC IT edition
+            <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+              General track vs. SCC IT edition
             </h2>
             <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-              The general standards track teaches ISO/IEC/IEEE structures. This edition
-              adapts the same discipline to the SCC BSIT format and timeline.
+              Same ISO/IEC/IEEE discipline, adapted to the SCC BSIT headings and two-term
+              schedule.
             </p>
           </div>
           <div className="border-border mt-6 overflow-x-auto rounded-2xl border">
@@ -251,7 +198,7 @@ export default function SccEditionPage() {
                     (heading) => (
                       <th
                         key={heading}
-                        className="text-muted-foreground px-4 py-3 text-left text-[10px] font-semibold tracking-[0.12em] uppercase"
+                        className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold"
                       >
                         {heading}
                       </th>
@@ -270,162 +217,101 @@ export default function SccEditionPage() {
               </tbody>
             </table>
           </div>
+
+          <div className="mt-10">
+            <h3 className="font-serif text-2xl font-semibold">Choosing your client</h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="border-border bg-card rounded-2xl border p-5">
+                <Building2 aria-hidden="true" className="text-primary size-5" />
+                <h4 className="mt-2.5 font-medium">Internal SCC office</h4>
+                <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                  Partner with a department, library, clinic, registrar, or student org
+                  staff owner who can verify workflows and sign the MOA.
+                </p>
+              </div>
+              <div className="border-border bg-card rounded-2xl border p-5">
+                <Handshake aria-hidden="true" className="text-primary size-5" />
+                <h4 className="mt-2.5 font-medium">External business or org</h4>
+                <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                  Pick a reachable local contact who can meet at least twice, explain
+                  current workarounds, and confirm scope—see the{" "}
+                  <Link
+                    href="/roles/project-manager"
+                    className="text-primary font-medium hover:underline"
+                  >
+                    PM playbook
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="border-border bg-card/40 border-y">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
-              Client setup
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-              Who is your client?
-            </h2>
-            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-              The SCC edition needs a real client who can validate requirements, meet at
-              least twice, and sign the MOA. You have two common options:
-            </p>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="border-border bg-card rounded-2xl border p-5">
-              <Building2 aria-hidden="true" className="text-primary size-5" />
-              <h3 className="mt-3 font-medium">Use the school as the client</h3>
-              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-                Work with an SCC office, department, library, clinic, registrar, or
-                student organization. The staff member who owns the process is the client,
-                provides the real workflow, and signs off.
-              </p>
-            </div>
-            <div className="border-border bg-card rounded-2xl border p-5">
-              <Handshake aria-hidden="true" className="text-primary size-5" />
-              <h3 className="mt-3 font-medium">Find a client you can reach</h3>
-              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-                Ask the PM or any teammate for a business, organization, or community
-                contact they already know. The client must be able to meet, explain the
-                current workaround, and confirm the scope.
-              </p>
-            </div>
-          </div>
-
-          <p className="text-muted-foreground mt-4 max-w-3xl text-xs leading-relaxed">
-            The PM owns client hunting and the MOA, but any team member can source the
-            lead. Avoid a client who cannot meet twice, cannot describe the workflow, or
-            expects the team to fund the project. See the{" "}
-            <Link
-              href="/roles/project-manager"
-              className="text-primary font-medium hover:underline"
-            >
-              PM playbook
-            </Link>{" "}
-            and the{" "}
-            <Link
-              href="/guides/writing-a-proposal-that-gets-approved"
-              className="text-primary font-medium hover:underline"
-            >
-              proposal guide
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
-              How to use it
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-              Start with your term, then open the documents
+            <h2 className="font-serif text-3xl font-semibold tracking-tight">
+              Two-term milestone overview
             </h2>
-            <ol className="mt-5 space-y-3">
-              {[
-                "Update sccTimelineTerms and each milestone's timing in content/scc.ts when the prospectus or capstone calendar changes.",
-                "Open the SCC SRS guide before writing the document and use the RAMSTONE SRS PDF as the structural example.",
-                "Use the timeline filter to see the deliverables, PM/developer/QA focus, and guides for your current milestone.",
-                "Use the general build, git, testing, and defense guides for the parts that are not SCC-specific.",
-              ].map((step, index) => (
+            <p className="text-muted-foreground mt-1 text-sm">
+              Dates are editable defaults in{" "}
+              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+                content/scc.ts
+              </code>
+              .
+            </p>
+          </div>
+          <Link
+            href="/scc/timeline"
+            className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+          >
+            Open the filterable timeline
+            <ArrowRight aria-hidden="true" className="size-3.5" />
+          </Link>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="border-border bg-card rounded-2xl border p-5">
+            <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
+              <Map aria-hidden="true" className="text-primary size-4" />
+              {term1Info.yearLevel} · {term1Info.semester} (AY {term1Info.academicYear})
+            </h3>
+            <ul className="mt-3 space-y-2">
+              {term1.map((milestone) => (
                 <li
-                  key={step}
-                  className="border-border bg-card flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed"
+                  key={milestone.id}
+                  className="text-muted-foreground flex items-start gap-2 text-sm"
                 >
-                  <span className="text-primary font-mono text-xs">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {step}
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="text-primary mt-0.5 size-3.5 shrink-0"
+                  />
+                  {milestone.title}
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="border-border bg-card rounded-2xl border p-4">
-              <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
-                <Map aria-hidden="true" className="text-primary size-4" />
-                {term1Info.yearLevel} · {term1Info.semester}
-              </h3>
-              <p className="text-muted-foreground mt-1 text-[11px] font-medium tracking-[0.08em] uppercase">
-                AY {term1Info.academicYear}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {term1.map((milestone) => (
-                  <li
-                    key={milestone.id}
-                    className="text-muted-foreground flex items-start gap-2 text-sm leading-relaxed"
-                  >
-                    <CheckCircle2
-                      aria-hidden="true"
-                      className="text-primary mt-0.5 size-3.5 shrink-0"
-                    />
-                    {milestone.title}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="border-border bg-card rounded-2xl border p-4">
-              <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
-                <Sparkles aria-hidden="true" className="text-primary size-4" />
-                {term2Info.yearLevel} · {term2Info.semester}
-              </h3>
-              <p className="text-muted-foreground mt-1 text-[11px] font-medium tracking-[0.08em] uppercase">
-                AY {term2Info.academicYear}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {term2.map((milestone) => (
-                  <li
-                    key={milestone.id}
-                    className="text-muted-foreground flex items-start gap-2 text-sm leading-relaxed"
-                  >
-                    <CheckCircle2
-                      aria-hidden="true"
-                      className="text-primary mt-0.5 size-3.5 shrink-0"
-                    />
-                    {milestone.title}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="border-border bg-muted/40 rounded-2xl border p-4 sm:col-span-2">
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                <span className="text-foreground font-medium">
-                  Timeline dates are configurable.
-                </span>{" "}
-                Academic years, year levels, semesters, and timing windows are editable
-                defaults. Update <span className="font-mono">sccTimelineTerms</span> and
-                each milestone&apos;s <span className="font-mono">timing</span> in{" "}
-                <span className="font-mono">content/scc.ts</span> to match the prospectus;
-                keep the term and milestone IDs stable.
-              </p>
-              <Link
-                href="/scc/timeline"
-                className="text-primary mt-2 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
-              >
-                Open the filterable timeline
-                <ArrowRight aria-hidden="true" className="size-3.5" />
-              </Link>
-            </div>
+          <div className="border-border bg-card rounded-2xl border p-5">
+            <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
+              <Sparkles aria-hidden="true" className="text-primary size-4" />
+              {term2Info.yearLevel} · {term2Info.semester} (AY {term2Info.academicYear})
+            </h3>
+            <ul className="mt-3 space-y-2">
+              {term2.map((milestone) => (
+                <li
+                  key={milestone.id}
+                  className="text-muted-foreground flex items-start gap-2 text-sm"
+                >
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="text-primary mt-0.5 size-3.5 shrink-0"
+                  />
+                  {milestone.title}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

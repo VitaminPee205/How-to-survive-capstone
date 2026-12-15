@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MailCheck } from "lucide-react";
 
+import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 import { Button } from "@/components/ui/button";
 import { friendlyAuthError } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/client";
@@ -81,69 +82,79 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="register-email" className="text-xs font-medium">
-          Email
-        </label>
-        <input
-          id="register-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@school.edu"
-          className={inputClassName}
-        />
+    <div className="space-y-5">
+      <GoogleOAuthButton />
+
+      <div className="relative flex items-center gap-3 text-xs">
+        <span className="bg-border h-px flex-1" aria-hidden="true" />
+        <span className="text-muted-foreground uppercase">or</span>
+        <span className="bg-border h-px flex-1" aria-hidden="true" />
       </div>
 
-      <div>
-        <label htmlFor="register-password" className="text-xs font-medium">
-          Password
-        </label>
-        <input
-          id="register-password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="At least 8 characters"
-          className={inputClassName}
-        />
-      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="register-email" className="text-xs font-medium">
+            Email
+          </label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@school.edu"
+            className={inputClassName}
+          />
+        </div>
 
-      <div>
-        <label htmlFor="register-confirm-password" className="text-xs font-medium">
-          Confirm password
-        </label>
-        <input
-          id="register-confirm-password"
-          name="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          value={confirmPassword}
-          onChange={(event) => setConfirmPassword(event.target.value)}
-          placeholder="Type it again"
-          className={inputClassName}
-        />
-      </div>
+        <div>
+          <label htmlFor="register-password" className="text-xs font-medium">
+            Password
+          </label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={8}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="At least 8 characters"
+            className={inputClassName}
+          />
+        </div>
 
-      {error ? (
-        <p role="alert" className="text-destructive text-sm leading-relaxed">
-          {error}
-        </p>
-      ) : null}
+        <div>
+          <label htmlFor="register-confirm-password" className="text-xs font-medium">
+            Confirm password
+          </label>
+          <input
+            id="register-confirm-password"
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={8}
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            placeholder="Type it again"
+            className={inputClassName}
+          />
+        </div>
 
-      <Button type="submit" disabled={loading} className="w-full rounded-full">
-        {loading ? "Creating account..." : "Create account"}
-      </Button>
-    </form>
+        {error ? (
+          <p role="alert" className="text-destructive text-sm leading-relaxed">
+            {error}
+          </p>
+        ) : null}
+
+        <Button type="submit" disabled={loading} className="w-full rounded-full">
+          {loading ? "Creating account..." : "Create account"}
+        </Button>
+      </form>
+    </div>
   );
 }

@@ -14,6 +14,8 @@ const routes = [
   "/guides",
   "/guides/what-capstone-actually-is",
   "/guides/free-apis-and-cheap-hosting",
+  "/diagrams",
+  "/diagrams/class-diagram",
   "/roadmap",
   "/standards",
   "/standards/srs",
@@ -33,6 +35,7 @@ const routes = [
   "/faq",
   "/glossary",
   "/about",
+  "/privacy",
 ];
 
 test("key pages have no serious accessibility violations", async ({ page }) => {
@@ -123,6 +126,8 @@ test("key pages do not overflow horizontally", async ({ page }) => {
     "/guides",
     "/guides/what-capstone-actually-is",
     "/guides/free-apis-and-cheap-hosting",
+    "/diagrams",
+    "/diagrams/class-diagram",
     "/roadmap",
     "/standards",
     "/standards/srs",

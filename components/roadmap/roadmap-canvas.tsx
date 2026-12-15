@@ -40,6 +40,7 @@ interface RoadmapCanvasProps {
   searchQuery: string;
   expandAllSubShapes: boolean;
   activeStageId: SemesterStage;
+  nextRecommendedNodeId?: string;
 }
 
 const STAGE_ORDER: SemesterStage[] = [
@@ -117,7 +118,7 @@ export function RoadmapCanvas({
   onToggleChecklist,
   searchQuery,
   expandAllSubShapes,
-  activeStageId,
+  nextRecommendedNodeId,
 }: RoadmapCanvasProps) {
   // Track per-node manual expand/collapse overrides so users can expand/collapse any shape's sub-tasks
   const [manualExpandMap, setManualExpandMap] = useState<Record<string, boolean>>({});
@@ -126,9 +127,9 @@ export function RoadmapCanvas({
     if (searchQuery.trim().length > 0) return true;
     if (node.id in manualExpandMap) return manualExpandMap[node.id];
     if (expandAllSubShapes) return true;
-    // Progressive disclosure default: expand the student's current active stage or in-progress nodes
+    // Progressive disclosure default: expand only the single current recommended or in-progress milestone
     return (
-      node.stage === activeStageId ||
+      node.id === nextRecommendedNodeId ||
       nodeStatuses[node.id] === "in-progress" ||
       selectedNodeId === node.id
     );
@@ -173,59 +174,40 @@ export function RoadmapCanvas({
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-5xl">
-      {/* ================= ROADMAP.SH INTERACTIVE LEGEND BAR ================= */}
-      <div className="border-border bg-background/90 mb-8 rounded-2xl border p-4 shadow-2xs backdrop-blur-xs">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Shape Types Legend */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <span className="text-muted-foreground font-mono text-[11px] font-semibold uppercase">
-              Shapes:
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="size-3.5 rounded-sm border-2 border-amber-600/80 bg-amber-100 dark:border-amber-400 dark:bg-amber-950/70" />
-              Core Spine Milestone
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="border-primary/80 bg-accent size-3.5 rounded-sm border-2" />
-              Role Branch Milestone
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="size-3.5 rotate-45 rounded-[3px] border-2 border-rose-600 bg-rose-500/15 dark:border-rose-400" />
-              Defense Gate / Expo
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="border-foreground/40 bg-card size-3.5 rounded-sm border border-dashed" />
-              Sub-Task / Deliverable
-            </span>
-          </div>
-
-          {/* Click / Interaction Legend */}
-          <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-            <span className="text-foreground inline-flex items-center gap-1 font-medium">
-              <MousePointerClick className="text-primary size-3.5" />
-              Click box:
-            </span>
-            <span>Open guide &amp; PDFs</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-foreground font-medium">Click status pill:</span>
-            <span>Mark Doing / Done</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-foreground font-medium">Click sub-task:</span>
-            <span>Check off item</span>
-          </div>
+    <div className="relative mx-auto w-full">
+      {/* ================= COMPACT LEGEND STRIP ================= */}
+      <div className="text-muted-foreground mb-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <span className="size-3 rounded-xs border-2 border-amber-600/80 bg-amber-100 dark:border-amber-400 dark:bg-amber-950/70" />
+            Core milestone
+          </span>
+          <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <span className="border-primary/80 bg-accent size-3 rounded-xs border-2" />
+            Role branch
+          </span>
+          <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <span className="size-3 rotate-45 rounded-[2px] border-2 border-rose-600 bg-rose-500/15 dark:border-rose-400" />
+            Defense gate
+          </span>
+          <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <span className="border-foreground/40 bg-card size-3 rounded-xs border border-dashed" />
+            Task
+          </span>
         </div>
+
+        <span className="inline-flex items-center gap-1.5">
+          <MousePointerClick className="text-primary size-3.5" />
+          Click any shape for guides &amp; PDFs · Click{" "}
+          <strong className="text-foreground">tasks ▾</strong> to expand
+        </span>
       </div>
 
       {/* ================= CONNECTED DIAGRAM CANVAS ================= */}
-      <div className="paper-grid border-border/70 bg-background/50 relative overflow-hidden rounded-3xl border px-3 py-8 sm:px-6 sm:py-10">
+      <div className="paper-grid border-border/70 bg-card/35 relative overflow-hidden rounded-2xl border px-3 py-8 sm:px-6 sm:py-10">
         <div className="relative space-y-10 lg:space-y-12">
           {stageGroups.map(({ stageId, banner, levels }, stageIdx) => (
-            <section
-              key={stageId}
-              id={banner.id}
-              className="relative scroll-mt-28"
-            >
+            <section key={stageId} id={banner.id} className="relative scroll-mt-28">
               {/* Transition Arrow from Previous Stage */}
               {stageIdx > 0 && (
                 <div
@@ -293,11 +275,13 @@ export function RoadmapCanvas({
                     hasNextLevel &&
                     !nextLevelNodes.some((n) => n.position === "main") &&
                     nextLevelNodes.some(
-                      (n) => n.position === "branch-left" || n.position === "branch-right",
+                      (n) =>
+                        n.position === "branch-left" || n.position === "branch-right",
                     );
 
                   const leftDone = leftNode && nodeStatuses[leftNode.id] === "completed";
-                  const rightDone = rightNode && nodeStatuses[rightNode.id] === "completed";
+                  const rightDone =
+                    rightNode && nodeStatuses[rightNode.id] === "completed";
                   const mainDone = mainNode && nodeStatuses[mainNode.id] === "completed";
 
                   return (
@@ -450,9 +434,7 @@ export function RoadmapCanvas({
                                   }
                                   searchQuery={searchQuery}
                                   subShapesExpanded={isNodeSubShapesExpanded(leftNode)}
-                                  onToggleSubShapes={() =>
-                                    toggleNodeSubShapes(leftNode)
-                                  }
+                                  onToggleSubShapes={() => toggleNodeSubShapes(leftNode)}
                                 />
                               ) : null}
                             </div>
@@ -473,9 +455,7 @@ export function RoadmapCanvas({
                                   }
                                   searchQuery={searchQuery}
                                   subShapesExpanded={isNodeSubShapesExpanded(rightNode)}
-                                  onToggleSubShapes={() =>
-                                    toggleNodeSubShapes(rightNode)
-                                  }
+                                  onToggleSubShapes={() => toggleNodeSubShapes(rightNode)}
                                 />
                               ) : null}
                             </div>
@@ -661,9 +641,7 @@ function SingleSpineNodeRow({
       <div className="order-1 flex justify-center lg:order-2">
         <RoadmapShapeBox
           node={node}
-          variant={
-            node.isFestival ? "festival" : node.isDefense ? "defense" : "spine"
-          }
+          variant={node.isFestival ? "festival" : node.isDefense ? "defense" : "spine"}
           status={status}
           isSelected={isSelected}
           onSelect={onSelect}
@@ -735,10 +713,7 @@ function BranchNodeCluster({
 }: BranchClusterProps) {
   return (
     <div
-      className={cn(
-        "flex flex-col",
-        side === "left" ? "lg:items-end" : "lg:items-start",
-      )}
+      className={cn("flex flex-col", side === "left" ? "lg:items-end" : "lg:items-start")}
     >
       {/* Main Branch Topic Shape */}
       <div className="w-full max-w-md">
@@ -832,9 +807,7 @@ function RoadmapShapeBox({
     (node.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       node.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
       node.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      node.deliverables.some((d) =>
-        d.toLowerCase().includes(searchQuery.toLowerCase()),
-      ));
+      node.deliverables.some((d) => d.toLowerCase().includes(searchQuery.toLowerCase())));
 
   const checkedCount = node.checklist.filter((item) => checkedItems[item.id]).length;
   const totalChecklist = node.checklist.length;
@@ -873,9 +846,7 @@ function RoadmapShapeBox({
         status === "pending" &&
           variant === "spine" &&
           "border-amber-600/75 bg-linear-to-br from-amber-500/12 to-amber-500/5 shadow-sm dark:border-amber-400/75 dark:from-amber-500/15 dark:to-amber-950/25",
-        status === "pending" &&
-          variant === "branch" &&
-          "border-primary/70 shadow-sm",
+        status === "pending" && variant === "branch" && "border-primary/70 shadow-sm",
         status === "pending" &&
           variant === "defense" &&
           "border-rose-600/80 bg-linear-to-br from-rose-500/12 to-rose-500/5 shadow-sm dark:border-rose-400/80 dark:from-rose-500/15 dark:to-rose-950/25",
@@ -1078,10 +1049,7 @@ function SubTopicChecklistShape({
           {checked && <Check className="size-3 stroke-[3]" />}
         </span>
         <span
-          className={cn(
-            "text-xs leading-relaxed",
-            checked && "line-through opacity-80",
-          )}
+          className={cn("text-xs leading-relaxed", checked && "line-through opacity-80")}
         >
           {item.label}
         </span>

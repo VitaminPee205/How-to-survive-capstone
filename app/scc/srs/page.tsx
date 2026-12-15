@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  AlertTriangle,
   ArrowRight,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
   Download,
-  ExternalLink,
   FileText,
   GitBranch,
-  Layers,
   ListChecks,
   RefreshCw,
   ShieldCheck,
   Users,
-  Workflow,
 } from "lucide-react";
 
 import { RoleIcon } from "@/components/content-icons";
@@ -198,87 +195,97 @@ export default function SccSrsPage() {
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="sections-heading">
-        <h2 id="sections-heading" className="font-serif text-2xl font-semibold">
-          The document skeleton
-        </h2>
-        <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          These are the headings from the SCC BSIT SRS format. Keep the numbering and
-          ordering unless your adviser gives you an updated template.
-        </p>
+      <section className="mt-10 scroll-mt-28" aria-labelledby="sections-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="sections-heading" className="font-serif text-2xl font-semibold">
+            The document skeleton
+          </h2>
+          <span className="text-muted-foreground text-xs">
+            Click any chapter to expand subsections
+          </span>
+        </div>
 
-        <div className="mt-5 space-y-4">
-          {sccSrsSections.map((section) => (
-            <section
+        <div className="mt-4 space-y-3">
+          {sccSrsSections.map((section, idx) => (
+            <details
               key={section.number}
-              className="border-border bg-card rounded-2xl border p-5 sm:p-6"
+              open={idx === 0}
+              className="border-border bg-card group rounded-2xl border p-4 sm:p-5"
             >
-              <div className="flex items-start gap-3">
-                <span className="border-primary/20 bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold">
-                  {section.number}
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="border-primary/20 bg-primary/10 text-primary flex size-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold">
+                    {section.number}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-serif text-lg font-semibold">
+                      {section.title}
+                    </span>
+                    <span className="text-muted-foreground block text-xs">
+                      {section.detail}
+                    </span>
+                  </span>
                 </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-xl font-semibold">{section.title}</h3>
-                  <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                    {section.detail}
-                  </p>
+                <span className="text-muted-foreground inline-flex shrink-0 items-center gap-1.5 text-xs">
+                  {section.children ? `${section.children.length} parts` : ""}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 transition-transform group-open:rotate-180"
+                  />
+                </span>
+              </summary>
 
-                  {section.children && (
-                    <ul className="border-border mt-4 space-y-3 border-l pl-4">
-                      {section.children.map((child) => (
-                        <li
-                          key={child.number}
-                          className={cn(child.number.split(".").length > 2 && "ml-3")}
-                        >
-                          <p className="text-primary font-mono text-[10px]">
-                            {child.number}
-                          </p>
-                          <h4 className="text-sm font-semibold">{child.title}</h4>
-                          <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
-                            {child.detail}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </section>
+              {section.children && (
+                <ul className="border-border mt-4 space-y-2.5 border-t pt-4 pl-2">
+                  {section.children.map((child) => (
+                    <li
+                      key={child.number}
+                      className={cn(
+                        "flex items-baseline gap-2.5",
+                        child.number.split(".").length > 2 && "ml-4",
+                      )}
+                    >
+                      <span className="text-primary shrink-0 font-mono text-xs font-semibold">
+                        {child.number}
+                      </span>
+                      <div className="text-xs leading-relaxed">
+                        <span className="text-foreground font-semibold">
+                          {child.title}:
+                        </span>{" "}
+                        <span className="text-muted-foreground">{child.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
           ))}
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="use-case-heading">
+      <section className="mt-10 scroll-mt-28" aria-labelledby="use-case-heading">
         <div className="border-primary/25 bg-primary/5 rounded-2xl border p-5 sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="bg-background text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <ListChecks aria-hidden="true" className="size-5" />
+            <span className="bg-background text-primary flex size-9 shrink-0 items-center justify-center rounded-xl">
+              <ListChecks aria-hidden="true" className="size-4" />
             </span>
             <div>
               <h2 id="use-case-heading" className="font-serif text-2xl font-semibold">
                 Section 3.2 is use-case driven
               </h2>
-              <p className="text-muted-foreground mt-2 max-w-3xl text-sm leading-relaxed">
-                Do not write a flat feature list. Each functional requirement is a use
-                case with an actor, preconditions, a numbered main flow, alternate flows,
-                and postconditions. The panel will ask you to walk through one.
-              </p>
-              <p className="text-muted-foreground mt-2 max-w-3xl text-sm leading-relaxed">
-                Name each use case after the highest-level feature it delivers, not the
-                smallest screen that supports it. Use{" "}
-                <span className="text-foreground font-medium">Manage Products</span>, not{" "}
-                <span className="text-foreground font-medium">Display Product</span>:
-                display is one step inside the goal, and an ellipse that only restates a
-                screen adds nothing the panel can evaluate.
+              <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
+                Write each functional requirement as a goal-level use case (e.g.,{" "}
+                <strong className="text-foreground font-medium">Manage Products</strong>,
+                not <em>Display Product</em>) with actor, flows, and postconditions.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {sccUseCaseFields.map((field) => (
               <div
                 key={field.label}
-                className="border-border bg-background/70 rounded-xl border p-3"
+                className="border-border bg-background/80 rounded-xl border p-3"
               >
                 <p className="text-xs font-semibold">{field.label}</p>
                 <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
@@ -287,231 +294,114 @@ export default function SccSrsPage() {
               </div>
             ))}
           </div>
-
-          <a
-            href="/reference/scc/ramstone-srs.pdf"
-            download
-            className="text-primary mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
-          >
-            <Download aria-hidden="true" className="size-3.5" />
-            See the use-case specifications in the RAMSTONE SRS (PDF)
-          </a>
         </div>
       </section>
 
-      {/* Use Case Diagram System Design Architecture */}
-      <section className="mt-12" aria-labelledby="use-case-diagram-heading">
-        <div className="border-border bg-card rounded-3xl border p-6 sm:p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="gap-1.5 font-mono text-xs">
-                  <Workflow aria-hidden="true" className="size-3.5" />
-                  Appendix 4.1 & System Design
-                </Badge>
-                <Badge variant="secondary" className="text-xs">
-                  UML Behavioral Model
-                </Badge>
-              </div>
+      {/* Distilled Use Case Diagram & Ripple Effect Reference */}
+      <section
+        className="mt-10 grid scroll-mt-28 gap-5 lg:grid-cols-2"
+        aria-labelledby="use-case-diagram-heading"
+      >
+        <div className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 sm:p-6">
+          <div>
+            <div className="flex items-center justify-between gap-2">
               <h2
                 id="use-case-diagram-heading"
-                className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-3xl"
+                className="font-serif text-xl font-semibold"
               >
-                The Use Case Diagram Architecture
+                Use Case Diagram Rules (Appendix 4.1)
               </h2>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base">
-                {sccUseCaseDiagramGuide.summary}
-              </p>
+              <Link
+                href="/diagrams"
+                className="text-primary shrink-0 text-xs font-medium hover:underline"
+              >
+                Full diagram guide →
+              </Link>
             </div>
-
-            <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
-              <a
-                href={sccUseCaseDiagramGuide.referenceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5"
-              >
-                <span>GeeksforGeeks Guide</span>
-                <ExternalLink aria-hidden="true" className="size-3.5" />
-              </a>
-            </Button>
-          </div>
-
-          {/* Diagram Elements Grid */}
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sccUseCaseDiagramGuide.elements.map((el) => (
-              <div
-                key={el.name}
-                className="border-border bg-background/60 flex flex-col justify-between rounded-2xl border p-4 shadow-xs"
-              >
-                <div>
-                  <h3 className="text-sm font-semibold">{el.name}</h3>
-                  <p className="text-primary mt-1 font-mono text-[11px] leading-relaxed font-medium">
-                    {el.notation}
-                  </p>
-                  <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                    {el.description}
-                  </p>
-                </div>
-                <div className="border-border mt-3 border-t pt-2.5">
-                  <p className="text-foreground/80 text-[11px] leading-snug font-medium">
-                    <span className="text-primary font-bold">Rule: </span>
-                    {el.rule}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Include vs Extend Callout Box */}
-          <div className="border-border bg-muted/40 mt-6 rounded-2xl border p-5">
-            <h3 className="flex items-center gap-2 font-serif text-base font-semibold">
-              <GitBranch aria-hidden="true" className="text-primary size-4" />
-              The Panel Defense Question: &lt;&lt;include&gt;&gt; vs
-              &lt;&lt;extend&gt;&gt;
-            </h3>
-            <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed sm:text-sm">
-              Panelists will scrutinize your dashed lines. Confusing arrow directions or
-              using associations between two use cases will immediately hurt your
-              documentation score.
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {sccUseCaseDiagramGuide.summary}
             </p>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="border-border bg-card rounded-xl border p-4">
-                <span className="bg-primary/10 text-primary rounded-md px-2 py-0.5 font-mono text-xs font-semibold">
-                  &lt;&lt;include&gt;&gt; (Mandatory)
-                </span>
-                <p className="text-muted-foreground mt-2 font-mono text-xs">
-                  Base Use Case ──► Included Use Case
-                </p>
-                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                  The base use case <strong>cannot complete</strong> without the included
-                  use case. Arrow points <strong>forward</strong> to the dependency.
-                </p>
-                <p className="text-muted-foreground mt-2 text-[11px] italic">
-                  Example: <em>Process Checkout</em> ──► <em>Validate Cart Items</em>
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="border-border bg-muted/40 rounded-xl border p-3 text-xs">
+                <code className="text-primary font-semibold">{"<<include>>"}</code>
+                <p className="text-muted-foreground mt-1">
+                  Mandatory dependency. Arrow points <strong>base → included</strong>.
                 </p>
               </div>
-
-              <div className="border-border bg-card rounded-xl border p-4">
-                <span className="bg-primary/10 text-primary rounded-md px-2 py-0.5 font-mono text-xs font-semibold">
-                  &lt;&lt;extend&gt;&gt; (Optional / Conditional)
-                </span>
-                <p className="text-muted-foreground mt-2 font-mono text-xs">
-                  Extending Use Case ──► Base Use Case
-                </p>
-                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                  Adds optional behavior at an extension point under specific conditions.
-                  Arrow points <strong>backward</strong> to the base use case.
-                </p>
-                <p className="text-muted-foreground mt-2 text-[11px] italic">
-                  Example: <em>Apply Senior Citizen Discount</em> ──►{" "}
-                  <em>Compute Total Bill</em>
+              <div className="border-border bg-muted/40 rounded-xl border p-3 text-xs">
+                <code className="text-primary font-semibold">{"<<extend>>"}</code>
+                <p className="text-muted-foreground mt-1">
+                  Optional behavior. Arrow points <strong>extension → base</strong>.
                 </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* The Traceability Ripple Effect Section */}
-      <section className="mt-12" aria-labelledby="ripple-effect-heading">
-        <div className="border-border bg-card rounded-3xl border p-6 sm:p-8">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="gap-1.5 font-mono text-xs">
-                <RefreshCw aria-hidden="true" className="text-primary size-3.5" />
-                Change Impact & Traceability
-              </Badge>
-              <Badge
-                variant="outline"
-                className="border-destructive/30 text-destructive text-[11px]"
+          <details className="border-border/70 group mt-4 border-t pt-3">
+            <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <GitBranch className="text-primary size-3.5" />
+                Show all {sccUseCaseDiagramGuide.elements.length} notation rules
+              </span>
+              <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="mt-3 space-y-2 text-xs">
+              {sccUseCaseDiagramGuide.elements.map((el) => (
+                <li key={el.name} className="text-muted-foreground leading-relaxed">
+                  <strong className="text-foreground">{el.name}</strong> ({el.notation}):{" "}
+                  {el.rule}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+
+        <div
+          id="ripple-effect-heading"
+          className="border-border bg-card flex scroll-mt-28 flex-col justify-between rounded-2xl border p-5 sm:p-6"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-xl font-semibold">
+                The 6-Document Ripple Effect
+              </h2>
+              <Link
+                href="/standards/traceability"
+                className="text-primary shrink-0 text-xs font-medium hover:underline"
               >
-                Critical Panel Gate
-              </Badge>
+                RTM guide →
+              </Link>
             </div>
-            <h2
-              id="ripple-effect-heading"
-              className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-3xl"
-            >
-              The Ripple Effect: Any Change in a Use Case Affects All Documents
-            </h2>
-            <p className="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base">
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
               {sccUseCaseChangeRippleEffect.law}
             </p>
           </div>
 
-          <div className="text-muted-foreground mt-6 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs leading-relaxed sm:text-sm">
-            <AlertTriangle
-              aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-amber-500"
-            />
-            <div>
-              <p className="text-foreground font-semibold">
-                Never change code or requirements in isolation.
-              </p>
-              <p className="mt-0.5">
-                During the defense, panels cross-check the SRS against the SDD
-                architecture, the database tables, and the STD test cases. If a use case
-                is modified in the SRS but the SDD database schema or STD test cases still
-                reflect the old version, you will be penalized for a breakdown in
-                traceability and uncontrolled scope change.
-              </p>
-            </div>
-          </div>
-
-          {/* Step-by-step Ripple Cascade */}
-          <div className="mt-8 space-y-3">
-            <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-              The 6-Document Impact Cascade:
-            </p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {sccUseCaseChangeRippleEffect.cascadeStages.map((stage) => (
-                <div
-                  key={stage.step}
-                  className="border-border bg-background/70 flex flex-col justify-between rounded-2xl border p-4 shadow-xs"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="border-primary/20 bg-primary/10 text-primary flex size-6 items-center justify-center rounded-full border font-mono text-xs font-semibold">
-                        {stage.step}
-                      </span>
-                      <span className="text-muted-foreground font-mono text-[10px]">
-                        {stage.owner}
-                      </span>
-                    </div>
-                    <h3 className="mt-2.5 font-serif text-base font-semibold">
-                      {stage.doc}
-                    </h3>
-                    <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                      {stage.impact}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick RTM Link */}
-          <div className="border-border bg-muted/30 mt-6 flex flex-col gap-3 rounded-2xl border p-4 text-xs leading-relaxed sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <Layers aria-hidden="true" className="text-primary size-4 shrink-0" />
-              <span>
-                Keep your traceability thread synchronized across all 4 phases with the
-                Requirements Traceability Matrix (RTM).
+          <details className="border-border/70 group mt-4 border-t pt-3" open>
+            <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <RefreshCw className="text-primary size-3.5" />
+                Impact cascade when a use case changes
               </span>
-            </div>
-            <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
-              <Link href="/standards/traceability">
-                View RTM Guide
-                <ArrowRight aria-hidden="true" className="size-3" />
-              </Link>
-            </Button>
-          </div>
+              <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
+            </summary>
+            <ol className="mt-3 space-y-1.5 text-xs">
+              {sccUseCaseChangeRippleEffect.cascadeStages.map((stage) => (
+                <li key={stage.step} className="text-muted-foreground leading-relaxed">
+                  <span className="text-primary font-mono font-semibold">
+                    {stage.step}.
+                  </span>{" "}
+                  <strong className="text-foreground">{stage.doc}</strong> ({stage.owner}
+                  ): {stage.impact}
+                </li>
+              ))}
+            </ol>
+          </details>
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="roles-heading">
+      <section className="mt-10" aria-labelledby="roles-heading">
         <h2 id="roles-heading" className="font-serif text-2xl font-semibold">
           Who writes and approves it
         </h2>
@@ -519,10 +409,10 @@ export default function SccSrsPage() {
           <table className="w-full min-w-[38rem] border-collapse text-sm">
             <thead className="bg-muted/60">
               <tr>
-                <th className="text-muted-foreground px-4 py-3 text-left text-[10px] font-semibold tracking-[0.12em] uppercase">
+                <th className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold">
                   Role
                 </th>
-                <th className="text-muted-foreground px-4 py-3 text-left text-[10px] font-semibold tracking-[0.12em] uppercase">
+                <th className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold">
                   SRS responsibility
                 </th>
               </tr>
@@ -548,16 +438,19 @@ export default function SccSrsPage() {
           </table>
         </div>
 
-        <div className="border-border bg-muted/40 mt-4 rounded-2xl border p-4">
-          <p className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase">
-            <Users aria-hidden="true" className="size-3.5" />
-            Reviewers and approvers
-          </p>
-          <ul className="mt-2 space-y-1.5">
+        <details className="border-border bg-card group mt-3 rounded-xl border p-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">
+            <span className="inline-flex items-center gap-2">
+              <Users aria-hidden="true" className="text-primary size-3.5" />
+              Signature sheet reviewers &amp; approvers ({sccSrsReviewers.length})
+            </span>
+            <ChevronDown className="text-muted-foreground size-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
             {sccSrsReviewers.map((reviewer) => (
               <li
                 key={reviewer}
-                className="text-muted-foreground flex items-start gap-2 text-sm leading-relaxed"
+                className="text-muted-foreground flex items-start gap-2 text-xs leading-relaxed"
               >
                 <CheckCircle2
                   aria-hidden="true"
@@ -567,168 +460,72 @@ export default function SccSrsPage() {
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       </section>
 
-      <section className="mt-12" aria-labelledby="questions-heading">
-        <h2 id="questions-heading" className="font-serif text-2xl font-semibold">
-          Panel questions to prepare
-        </h2>
-        <ol className="mt-4 space-y-2">
-          {sccSrsPanelQuestions.map((question, index) => (
-            <li
-              key={question}
-              className="border-border bg-card flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-            >
-              <span className="text-primary font-mono text-xs">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {question}
-            </li>
-          ))}
-        </ol>
+      <section className="mt-10 scroll-mt-28" aria-labelledby="questions-heading">
+        <details className="border-border bg-card group rounded-2xl border p-5" open>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+            <h2 id="questions-heading" className="font-serif text-2xl font-semibold">
+              Panel questions to prepare ({sccSrsPanelQuestions.length})
+            </h2>
+            <ChevronDown className="text-muted-foreground size-5 transition-transform group-open:rotate-180" />
+          </summary>
+          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+            {sccSrsPanelQuestions.map((question, index) => (
+              <li
+                key={question}
+                className="border-border bg-background/60 flex gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed"
+              >
+                <span className="text-primary font-mono text-xs font-semibold">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{question}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
       </section>
 
-      <section className="mt-12" aria-labelledby="downloads-heading">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+      <section className="mt-10 scroll-mt-28" aria-labelledby="downloads-heading">
+        <div className="flex items-baseline justify-between gap-2">
           <h2 id="downloads-heading" className="font-serif text-2xl font-semibold">
-            Download the document set
+            Download the RAMSTONE PDF set
           </h2>
-          <span className="text-muted-foreground text-xs">
-            Five PDFs · SCC BSIT examples
-          </span>
+          <Link
+            href="/templates"
+            className="text-primary text-xs font-medium hover:underline"
+          >
+            All templates →
+          </Link>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <a
-            href="/reference/scc/ramstone-srs.pdf"
-            download
-            className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="block font-medium">RAMSTONE — SRS template</span>
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  PDF · 42p
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { code: "SRS", pages: "42p", size: "1.1 MB", file: "ramstone-srs.pdf" },
+            { code: "SDD", pages: "135p", size: "11.8 MB", file: "ramstone-sdd.pdf" },
+            { code: "STD", pages: "122p", size: "7.3 MB", file: "ramstone-std.pdf" },
+            { code: "SPMP", pages: "57p", size: "2.6 MB", file: "ramstone-spmp.pdf" },
+            { code: "MOA", pages: "8p", size: "244 KB", file: "ramstone-moa.pdf" },
+          ].map((item) => (
+            <a
+              key={item.code}
+              href={`/reference/scc/${item.file}`}
+              download
+              className="group border-border bg-card hover:border-primary/40 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 transition-colors"
+            >
+              <div>
+                <span className="block text-sm font-semibold">{item.code}</span>
+                <span className="text-muted-foreground font-mono text-[11px]">
+                  {item.pages} · {item.size}
                 </span>
               </div>
-              <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                The 42-page RAMSTONE SRS template with CCS front matter, signature sheet,
-                and use cases.
-              </span>
-              <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download PDF (1.06 MB)
-                <Download aria-hidden="true" className="size-3" />
-              </span>
-            </span>
-          </a>
-
-          <a
-            href="/reference/scc/ramstone-sdd.pdf"
-            download
-            className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="block font-medium">RAMSTONE — SDD template</span>
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  PDF · 135p
-                </span>
-              </div>
-              <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                135-page RAMSTONE SDD template: multi-tier diagrams, relational database
-                schemas, and API contracts.
-              </span>
-              <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download PDF (11.8 MB)
-                <Download aria-hidden="true" className="size-3" />
-              </span>
-            </span>
-          </a>
-
-          <a
-            href="/reference/scc/ramstone-std.pdf"
-            download
-            className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="block font-medium">RAMSTONE — STD template</span>
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  PDF · 122p
-                </span>
-              </div>
-              <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                122-page RAMSTONE STD template: verification strategies, test execution
-                cases, defect logs, and traceability.
-              </span>
-              <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download PDF (7.31 MB)
-                <Download aria-hidden="true" className="size-3" />
-              </span>
-            </span>
-          </a>
-
-          <a
-            href="/reference/scc/ramstone-spmp.pdf"
-            download
-            className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="block font-medium">RAMSTONE — SPMP template</span>
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  PDF · 57p
-                </span>
-              </div>
-              <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                57-page RAMSTONE SPMP template: WBS, milestone schedule, risk register,
-                and quality gates.
-              </span>
-              <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download PDF (2.64 MB)
-                <Download aria-hidden="true" className="size-3" />
-              </span>
-            </span>
-          </a>
-
-          <a
-            href="/reference/scc/ramstone-moa.pdf"
-            download
-            className="group border-border bg-card hover:border-primary/30 flex items-start gap-3 rounded-2xl border p-5 transition-colors sm:col-span-2"
-          >
-            <span className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-              <Download aria-hidden="true" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="block font-medium">RAMSTONE — MOA template</span>
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  PDF · 8p
-                </span>
-              </div>
-              <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                8-page client-developer agreement template for the RAMSTONE capstone at
-                Saint Columban College.
-              </span>
-              <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
-                Download PDF (244 KB)
-                <Download aria-hidden="true" className="size-3" />
-              </span>
-            </span>
-          </a>
+              <Download
+                aria-hidden="true"
+                className="text-primary size-4 shrink-0 transition-transform group-hover:translate-y-0.5"
+              />
+            </a>
+          ))}
         </div>
       </section>
 

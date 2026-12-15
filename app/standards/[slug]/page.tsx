@@ -6,8 +6,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   Download,
-  FileText,
   ListChecks,
 } from "lucide-react";
 
@@ -136,22 +136,19 @@ async function StandardContent({ params }: PageProps) {
             <h2 id="sections-heading" className="font-serif text-2xl font-semibold">
               What the document must contain
             </h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-              Adapt the headings to your school&apos;s template. What matters is that each
-              section answers a question a reviewer can verify.
+            <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
+              Adapt headings to your school&apos;s template; make sure every section
+              answers a verifiable question.
             </p>
-            <ol className="mt-4 space-y-2">
+            <ol className="border-border bg-card divide-border mt-4 divide-y rounded-2xl border">
               {doc.sections.map((section, index) => (
-                <li
-                  key={section.title}
-                  className="border-border bg-card flex gap-3 rounded-xl border p-4"
-                >
-                  <span className="border-border bg-muted text-muted-foreground mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]">
+                <li key={section.title} className="flex gap-3 px-4 py-3.5">
+                  <span className="text-primary mt-0.5 shrink-0 font-mono text-xs font-semibold">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold">{section.title}</h3>
-                    <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                    <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">
                       {section.description}
                     </p>
                   </div>
@@ -247,76 +244,42 @@ async function StandardContent({ params }: PageProps) {
           </section>
 
           <section className="mt-10" aria-labelledby="questions-heading">
-            <h2 id="questions-heading" className="font-serif text-2xl font-semibold">
-              Panel questions to prepare
-            </h2>
-            <ol className="mt-4 space-y-2">
-              {doc.panelQuestions.map((question, index) => (
-                <li
-                  key={question}
-                  className="border-border bg-card flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-                >
-                  <span className="text-primary font-mono text-xs">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {question}
-                </li>
-              ))}
-            </ol>
+            <details className="border-border bg-card group rounded-2xl border p-5" open>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                <h2 id="questions-heading" className="font-serif text-2xl font-semibold">
+                  Panel questions to prepare ({doc.panelQuestions.length})
+                </h2>
+                <ChevronDown className="text-muted-foreground size-5 transition-transform group-open:rotate-180" />
+              </summary>
+              <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+                {doc.panelQuestions.map((question, index) => (
+                  <li
+                    key={question}
+                    className="border-border bg-background/60 flex gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed"
+                  >
+                    <span className="text-primary font-mono text-xs font-semibold">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{question}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </section>
 
-          <div className="border-phase-document/30 bg-phase-document/5 text-muted-foreground mt-10 rounded-2xl border p-4 text-sm leading-relaxed">
-            <p>
-              <span className="text-foreground font-medium">
-                This is guidance, not an official template.
-              </span>{" "}
-              Replace headings and formatting with the version required by your capstone
-              handbook. When the handbook and this page disagree, the handbook wins.
-            </p>
-          </div>
+          <p className="text-muted-foreground mt-6 text-xs leading-relaxed">
+            Guidance only—when your capstone handbook requires different headings, the
+            handbook wins.
+          </p>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="border-border bg-card rounded-2xl border p-4">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              Document owner
-            </p>
-            <Link
-              href={`/roles/${doc.owner}`}
-              className="hover:text-primary mt-2 flex items-center gap-2 text-sm font-medium"
-            >
-              <RoleIcon role={doc.owner} className="size-4" />
-              {owner.name}
-            </Link>
-            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-              {owner.short}
-            </p>
-          </div>
-
-          <div className="border-border bg-card rounded-2xl border p-4">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              PDF example
-            </p>
-            <a
-              href={doc.template}
-              download
-              className="text-primary mt-2 flex items-start gap-2 text-sm font-medium hover:underline"
-            >
-              <FileText aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              Download {doc.code} (PDF)
-            </a>
-            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-              Use it as a structural reference, then adapt the headings to your
-              school&apos;s format.
-            </p>
-          </div>
-
           {relatedGuides.length > 0 && (
             <div className="border-border bg-card rounded-2xl border p-4">
-              <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
+              <p className="text-muted-foreground text-xs font-semibold">
                 Related guides
               </p>
-              <ul className="mt-2 space-y-2">
+              <ul className="mt-2.5 space-y-2">
                 {relatedGuides.map((guide) => (
                   <li key={guide.slug}>
                     <Link
@@ -336,10 +299,8 @@ async function StandardContent({ params }: PageProps) {
           )}
 
           <div className="border-border bg-card rounded-2xl border p-4">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              The other documents
-            </p>
-            <ul className="mt-2 space-y-2">
+            <p className="text-muted-foreground text-xs font-semibold">Other standards</p>
+            <ul className="mt-2.5 space-y-2">
               {otherDocs.map((item) => (
                 <li key={item.slug}>
                   <Link
@@ -347,7 +308,7 @@ async function StandardContent({ params }: PageProps) {
                     className="hover:text-primary flex items-center justify-between gap-2 text-sm"
                   >
                     <span>
-                      <span className="text-muted-foreground font-mono text-[10px]">
+                      <span className="text-muted-foreground font-mono text-xs">
                         {item.code}
                       </span>{" "}
                       {item.name}

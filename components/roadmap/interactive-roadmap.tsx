@@ -8,14 +8,12 @@ import {
   ChevronDown,
   Clock,
   Compass,
-  Filter,
   Flag,
   GraduationCap,
   Layers,
   Map as MapIcon,
   RotateCcw,
   Search,
-  Sparkles,
   Trophy,
 } from "lucide-react";
 
@@ -247,96 +245,77 @@ export function InteractiveRoadmap() {
   ).length;
 
   return (
-    <div className="mt-8 space-y-6">
-      {/* ================= ANTI-OVERWHELM: NEXT RECOMMENDED STEP SPOTLIGHT ================= */}
+    <div className="mt-6 space-y-5">
+      {/* ================= COMPACT NEXT MILESTONE SPOTLIGHT ================= */}
       {completedCount < roadmapNodes.length && (
-        <div className="border-primary/30 bg-primary/5 rounded-3xl border p-5 shadow-2xs sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold">
-                  <Compass className="size-3.5" />
-                  {completedCount === 0 && completedChecklistCount === 0
-                    ? "Start Here · Step 1 of 15"
-                    : "Your Next Recommended Milestone"}
-                </span>
-                <span className="text-muted-foreground font-mono text-xs">
-                  {nextRecommendedNode.stageLabel} · {nextNodeCheckedCount}/
-                  {nextRecommendedNode.checklist.length} tasks done
-                </span>
-              </div>
-              <h2 className="mt-2.5 font-serif text-2xl font-semibold tracking-tight">
-                {nextRecommendedNode.title}:{" "}
-                <span className="text-primary font-normal italic">
-                  {nextRecommendedNode.subtitle}
-                </span>
-              </h2>
-              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-                {nextRecommendedNode.description}
-              </p>
+        <div className="border-primary/25 bg-primary/5 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-primary inline-flex items-center gap-1 font-semibold">
+                <Compass className="size-3.5" />
+                {completedCount === 0 && completedChecklistCount === 0
+                  ? "Start here"
+                  : "Next milestone"}
+              </span>
+              <span className="text-muted-foreground font-mono">
+                {nextRecommendedNode.stageLabel} · {nextNodeCheckedCount}/
+                {nextRecommendedNode.checklist.length} tasks
+              </span>
             </div>
+            <h2 className="mt-0.5 font-serif text-xl font-semibold tracking-tight">
+              {nextRecommendedNode.title}{" "}
+              <span className="text-muted-foreground font-sans text-sm font-normal">
+                — {nextRecommendedNode.subtitle}
+              </span>
+            </h2>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setSelectedNode(nextRecommendedNode)}
+              className="cursor-pointer rounded-full"
+            >
+              Open checklist
+              <ArrowRight className="size-3.5" />
+            </Button>
+            {stageFilter !== nextRecommendedNode.stage ? (
               <Button
                 type="button"
-                onClick={() => setSelectedNode(nextRecommendedNode)}
+                variant="outline"
+                size="sm"
+                onClick={() => setStageFilter(nextRecommendedNode.stage)}
                 className="cursor-pointer rounded-full"
               >
-                Open Step &amp; Checklist
-                <ArrowRight className="size-4" />
+                Focus stage
               </Button>
-              {stageFilter !== nextRecommendedNode.stage ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setStageFilter(nextRecommendedNode.stage)}
-                  className="cursor-pointer rounded-full"
-                >
-                  Focus only on this stage
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setStageFilter("all")}
-                  className="cursor-pointer rounded-full"
-                >
-                  Show all 4 stages
-                </Button>
-              )}
-            </div>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setStageFilter("all")}
+                className="cursor-pointer rounded-full"
+              >
+                All stages
+              </Button>
+            )}
           </div>
         </div>
       )}
 
-      {/* ================= STICKY CONTROL & PROGRESS BANNER ================= */}
-      <div className="border-border bg-card/85 sticky top-16 z-30 rounded-3xl border p-4 shadow-sm backdrop-blur-md sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* ================= COMPACT CONTROL & PROGRESS TOOLBAR ================= */}
+      <div className="border-border bg-card rounded-2xl border p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Progress Bar & Stats */}
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
-              <span className="text-foreground flex items-center gap-1.5 font-semibold">
-                <Sparkles className="text-primary size-3.5" />
-                Your Capstone Roadmap Progress
-              </span>
-              <span className="text-muted-foreground font-mono font-medium">
-                {completedCount} / {roadmapNodes.length} Milestones ({progressPercentage}
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-foreground font-medium">
+                {completedCount}/{roadmapNodes.length} milestones ·{" "}
+                {completedChecklistCount}/{totalChecklistCount} tasks (
+                {progressPercentage}
                 %)
-              </span>
-            </div>
-            <Progress value={progressPercentage} className="h-2.5" />
-            <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-3 text-xs">
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-emerald-500" />
-                {completedCount} Completed
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-blue-500" />
-                {inProgressCount} In Progress
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="text-primary size-3.5" />
-                {completedChecklistCount}/{totalChecklistCount} Sub-tasks Checked
               </span>
               {(completedCount > 0 ||
                 inProgressCount > 0 ||
@@ -344,28 +323,28 @@ export function InteractiveRoadmap() {
                 <button
                   type="button"
                   onClick={handleResetProgress}
-                  className="text-muted-foreground hover:text-foreground ml-auto inline-flex cursor-pointer items-center gap-1 underline underline-offset-2"
+                  className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 underline underline-offset-2"
                 >
                   <RotateCcw className="size-3" />
-                  Reset Progress
+                  Reset
                 </button>
               )}
             </div>
+            <Progress value={progressPercentage} className="h-2" />
           </div>
 
           {/* View Mode & Detail Density Switcher */}
-          <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
+          <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
             {viewMode === "canvas" && (
               <button
                 type="button"
                 onClick={() => setExpandAllSubShapes((prev) => !prev)}
                 className={cn(
-                  "border-border inline-flex cursor-pointer items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-xs font-medium transition-colors",
+                  "border-border inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
                   expandAllSubShapes
                     ? "border-primary/40 bg-primary/10 text-primary font-semibold"
                     : "bg-background text-muted-foreground hover:text-foreground",
                 )}
-                title="Toggle between focused view (current stage sub-tasks expanded) and full view (all 61 sub-tasks expanded)"
               >
                 <ChevronDown
                   className={cn(
@@ -373,70 +352,108 @@ export function InteractiveRoadmap() {
                     expandAllSubShapes && "rotate-180",
                   )}
                 />
-                {expandAllSubShapes ? "Guided Density" : "Expand All 61 Sub-Tasks"}
+                {expandAllSubShapes ? "Collapse tasks" : "Expand all tasks"}
               </button>
             )}
 
-            <div className="border-border bg-muted/60 flex shrink-0 items-center rounded-2xl border p-1">
+            <div className="border-border bg-muted/60 flex shrink-0 items-center rounded-xl border p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode("canvas")}
                 className={cn(
-                  "flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
                   viewMode === "canvas"
-                    ? "bg-card text-foreground shadow-xs"
+                    ? "bg-card text-foreground shadow-2xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <MapIcon className="text-primary size-3.5" />
-                Visual Graph
+                Graph
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
                 className={cn(
-                  "flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
                   viewMode === "list"
-                    ? "bg-card text-foreground shadow-xs"
+                    ? "bg-card text-foreground shadow-2xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Layers className="size-3.5 text-amber-500" />
-                Stage Cards
+                Cards
               </button>
             </div>
           </div>
         </div>
 
-        {/* Semester & Defense Stage Filter Bar (Primary Anti-Overwhelm Control) */}
-        <div className="border-border/60 mt-4 flex flex-col gap-3 border-t pt-3.5 md:flex-row md:items-center md:justify-between">
+        {/* Stage + Role + Search Filter Row */}
+        <div className="border-border/60 mt-3 flex flex-col gap-2.5 border-t pt-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-muted-foreground mr-1 font-medium">Focus stage:</span>
             {[
-              { id: "all", label: "All 4 Stages" },
-              { id: "sem1-title", label: "1. Title Defense" },
-              { id: "sem1-proposal", label: "2. Proposal Defense" },
-              { id: "sem2-build-final", label: "3. Final Defense" },
-              { id: "culmination-festival", label: "4. Research Festival" },
+              { id: "all", label: "All stages" },
+              { id: "sem1-title", label: "1. Title" },
+              { id: "sem1-proposal", label: "2. Proposal" },
+              { id: "sem2-build-final", label: "3. Final" },
+              { id: "culmination-festival", label: "4. Festival" },
             ].map((st) => (
               <button
                 key={st.id}
                 type="button"
                 onClick={() => setStageFilter(st.id as StageFilter)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
                   stageFilter === st.id
-                    ? "border-primary bg-primary text-primary-foreground font-semibold shadow-2xs"
+                    ? "border-primary bg-primary text-primary-foreground font-semibold"
                     : "border-border/80 bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 {st.label}
               </button>
             ))}
+
+            <span aria-hidden="true" className="text-border mx-1 hidden sm:inline">
+              |
+            </span>
+
+            {[
+              { id: "all", label: "All roles" },
+              { id: "pm", label: "PM" },
+              { id: "dev", label: "Dev" },
+              { id: "qa", label: "QA" },
+            ].map((track) => (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => setTrackFilter(track.id as TrackFilter)}
+                className={cn(
+                  "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+                  trackFilter === track.id
+                    ? "bg-primary/15 text-primary font-semibold"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                {track.label}
+              </button>
+            ))}
+
+            {(trackFilter !== "all" || stageFilter !== "all" || searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setTrackFilter("all");
+                  setStageFilter("all");
+                  setSearchQuery("");
+                }}
+                className="text-muted-foreground hover:text-foreground ml-1 cursor-pointer text-xs underline underline-offset-2"
+              >
+                Reset
+              </button>
+            )}
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-56">
+          <div className="relative w-full lg:w-52">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2" />
             <input
               type="text"
@@ -447,75 +464,23 @@ export function InteractiveRoadmap() {
             />
           </div>
         </div>
-
-        {/* Role Track Filters */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground mr-1 flex items-center gap-1 text-xs font-medium">
-            <Filter className="size-3" />
-            Role:
-          </span>
-          {[
-            { id: "all", label: "All Roles" },
-            { id: "pm", label: "Project Manager" },
-            { id: "dev", label: "Developer" },
-            { id: "qa", label: "QA Tester" },
-          ].map((track) => (
-            <button
-              key={track.id}
-              type="button"
-              onClick={() => setTrackFilter(track.id as TrackFilter)}
-              className={cn(
-                "cursor-pointer rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
-                trackFilter === track.id
-                  ? "border-primary/40 bg-primary/15 text-primary border font-semibold"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {track.label}
-            </button>
-          ))}
-
-          {(trackFilter !== "all" || stageFilter !== "all" || searchQuery) && (
-            <button
-              type="button"
-              onClick={() => {
-                setTrackFilter("all");
-                setStageFilter("all");
-                setSearchQuery("");
-              }}
-              className="text-muted-foreground hover:text-foreground ml-2 cursor-pointer text-xs underline underline-offset-2"
-            >
-              Reset filters
-            </button>
-          )}
-        </div>
       </div>
 
       {/* ================= MAIN VIEW DISPLAY ================= */}
       {viewMode === "canvas" ? (
-        <div className="border-border bg-card/40 rounded-3xl border p-4 sm:p-8">
-          <div className="mx-auto mb-6 max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-semibold">The Interactive Journey</h2>
-            <p className="text-muted-foreground mt-1 text-sm">
-              {expandAllSubShapes
-                ? "Showing all 15 milestones and 61 checklist sub-shapes. Click any box to open its guide or check off tasks."
-                : "Guided view: sub-tasks are expanded for your active stage so you can focus on one defense gate at a time."}
-            </p>
-          </div>
-
-          <RoadmapCanvas
-            nodes={filteredNodes}
-            selectedNodeId={selectedNode?.id ?? null}
-            onSelectNode={(node) => setSelectedNode(node)}
-            nodeStatuses={nodeStatuses}
-            onCycleNodeStatus={handleCycleNodeStatus}
-            checkedItems={checkedItems}
-            onToggleChecklist={handleToggleChecklist}
-            searchQuery={searchQuery}
-            expandAllSubShapes={expandAllSubShapes}
-            activeStageId={activeStageId}
-          />
-        </div>
+        <RoadmapCanvas
+          nodes={filteredNodes}
+          selectedNodeId={selectedNode?.id ?? null}
+          onSelectNode={(node) => setSelectedNode(node)}
+          nodeStatuses={nodeStatuses}
+          onCycleNodeStatus={handleCycleNodeStatus}
+          checkedItems={checkedItems}
+          onToggleChecklist={handleToggleChecklist}
+          searchQuery={searchQuery}
+          expandAllSubShapes={expandAllSubShapes}
+          activeStageId={activeStageId}
+          nextRecommendedNodeId={nextRecommendedNode.id}
+        />
       ) : (
         /* Semester Stages Breakdown View */
         <div className="space-y-8">

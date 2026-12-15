@@ -40,8 +40,9 @@ function getBand(score: number) {
 const EMPTY_ANSWERS: Record<string, number> = {};
 
 export function QuizApp({ guides }: { guides: QuizGuide[] }) {
-  const { value: answers = EMPTY_ANSWERS, setValue: setAnswers } =
-    useLocalStorage<Record<string, number>>("csg:quiz-answers:v1", EMPTY_ANSWERS);
+  const { value: answers = EMPTY_ANSWERS, setValue: setAnswers } = useLocalStorage<
+    Record<string, number>
+  >("csg:quiz-answers:v1", EMPTY_ANSWERS);
   const [submitted, setSubmitted] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
 

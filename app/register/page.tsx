@@ -17,7 +17,7 @@ export default function RegisterPage() {
     <AuthShell
       badge="Account"
       title="Create your account"
-      description="Use your email to create an account. If confirmation is enabled, check your inbox after signing up."
+      description="Continue with Google or use your email. If email confirmation is enabled, check your inbox after signing up."
       footer={
         <>
           Already have an account?{" "}

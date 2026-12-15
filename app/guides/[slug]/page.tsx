@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, Clock, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 
 import { BookmarkButton } from "@/components/bookmark-button";
 import { DetailSkeleton } from "@/components/detail-skeleton";
@@ -121,58 +121,40 @@ async function GuideContent({ params }: PageProps) {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
         <div className="min-w-0">
-          <header className="border-border border-b pb-8">
-            <div className="flex flex-wrap items-center gap-2">
+          <header className="border-border border-b pb-6">
+            <div className="text-muted-foreground flex flex-wrap items-center gap-2.5 text-xs">
               <Badge variant={guide.phase}>{phaseMeta[guide.phase].name}</Badge>
-              <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+              <span className="inline-flex items-center gap-1.5">
                 <PillarIcon pillar={guide.pillar} className="size-3.5" />
                 {pillarMeta[guide.pillar].name}
               </span>
-            </div>
-
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
-              {guide.title}
-            </h1>
-
-            <p className="text-muted-foreground mt-4 max-w-2xl text-lg leading-relaxed">
-              {guide.description}
-            </p>
-
-            <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar aria-hidden="true" className="size-3.5" />
-                Updated {formatDate(guide.updated)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
                 <Clock aria-hidden="true" className="size-3.5" />
                 {guide.readingTime} min read
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <List aria-hidden="true" className="size-3.5" />
-                {guide.headings.length} sections
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Calendar aria-hidden="true" className="size-3.5" />
+                {formatDate(guide.updated)}
               </span>
               <BookmarkButton slug={guide.slug} title={guide.title} className="ml-auto" />
             </div>
 
-            {guide.tags.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
-                {guide.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="border-border bg-muted/50 text-muted-foreground rounded-full border px-2.5 py-0.5 text-[11px]"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h1 className="mt-4 max-w-2xl font-serif text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem]">
+              {guide.title}
+            </h1>
+
+            <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">
+              {guide.description}
+            </p>
           </header>
 
           <MobileGuideToc headings={guide.headings} />
 
           <GuideFlow headings={guide.headings} phase={guide.phase} />
 
-          <div className="prose mt-8 max-w-none">
+          <div className="prose mt-8">
             <MdxContent source={guide.content} />
           </div>
 

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Download, FileText, GitBranch } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, FileText } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { standardsDocs } from "@/content/standards";
 
 export const metadata: Metadata = {
@@ -71,39 +70,24 @@ export default function TraceabilityPage() {
         </ol>
       </nav>
 
-      <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <GitBranch aria-hidden="true" className="size-3" />
-          The thread through every document
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="max-w-2xl">
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           Requirements traceability
         </h1>
         <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-          Panels and auditors rarely ask you to recite a definition. They ask you to prove
-          a requirement became a design, a piece of code, a test, and a result. The matrix
-          is how you answer without improvising.
+          Prove every requirement became a design element, code, a test case, and a
+          verified result:
         </p>
-      </div>
-
-      <div className="border-primary/25 bg-primary/5 mt-8 rounded-2xl border p-5 sm:p-6">
-        <p className="text-primary text-[10px] font-semibold tracking-[0.14em] uppercase">
-          One ID chain
-        </p>
-        <p className="mt-2 font-mono text-sm leading-relaxed sm:text-base">
+        <p className="border-primary/25 bg-primary/5 mt-4 inline-block rounded-xl border px-4 py-2.5 font-mono text-sm">
           REQ-F-001 → DES-003 → TC-012 → RES-012
         </p>
-        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-          Requirement → design element → test case → result. If any link is missing, the
-          requirement is not verified.
-        </p>
       </div>
 
-      <section className="mt-10" aria-labelledby="rules-heading">
+      <section className="mt-8" aria-labelledby="rules-heading">
         <h2 id="rules-heading" className="font-serif text-2xl font-semibold">
           Five rules that keep the matrix useful
         </h2>
-        <ol className="mt-4 space-y-2">
+        <ol className="border-border bg-card divide-border mt-4 divide-y rounded-2xl border">
           {[
             "Assign IDs before writing prose. IDs are stable; wording can change.",
             "Every approved requirement gets at least one design element.",
@@ -111,11 +95,8 @@ export default function TraceabilityPage() {
             "Every executed test gets a result and an evidence link.",
             "Every scope change updates the matrix and the change log on the same day.",
           ].map((rule, index) => (
-            <li
-              key={rule}
-              className="border-border bg-card flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-            >
-              <span className="text-primary font-mono text-xs">
+            <li key={rule} className="flex gap-3 px-4 py-3 text-sm leading-relaxed">
+              <span className="text-primary font-mono text-xs font-semibold">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {rule}
@@ -179,25 +160,21 @@ export default function TraceabilityPage() {
         <h2 id="status-heading" className="font-serif text-2xl font-semibold">
           Status vocabulary
         </h2>
-        <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          Pick one vocabulary and use it everywhere. Inconsistent statuses make the matrix
-          look busy without proving anything.
-        </p>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <dl className="border-border bg-card divide-border mt-3 grid divide-y rounded-2xl border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           {statuses.map((entry) => (
             <div
               key={entry.status}
-              className="border-border bg-card rounded-xl border px-4 py-3"
+              className="border-border flex items-baseline gap-3 border-b px-4 py-2.5 text-sm last:border-b-0"
             >
-              <p className="text-xs font-semibold tracking-[0.08em] uppercase">
+              <dt className="w-28 shrink-0 font-mono text-xs font-semibold uppercase">
                 {entry.status}
-              </p>
-              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+              </dt>
+              <dd className="text-muted-foreground text-xs leading-relaxed">
                 {entry.meaning}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       <section className="mt-10" aria-labelledby="downloads-heading">

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import { useAuthUser } from "@/hooks/use-auth-user";
 import type { Heading } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +43,6 @@ export function MobileGuideToc({ headings }: { headings: Heading[] }) {
 
 export function DesktopGuideToc({ headings }: { headings: Heading[] }) {
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
-  const { user } = useAuthUser();
 
   useEffect(() => {
     if (headings.length === 0) return;
@@ -92,10 +90,7 @@ export function DesktopGuideToc({ headings }: { headings: Heading[] }) {
           {headings.map((heading) => {
             const isActive = activeId === heading.id;
             return (
-              <li
-                key={heading.id}
-                className={heading.level === 3 ? "pl-3" : undefined}
-              >
+              <li key={heading.id} className={heading.level === 3 ? "pl-3" : undefined}>
                 <a
                   href={`#${heading.id}`}
                   aria-current={isActive ? "location" : undefined}
@@ -113,15 +108,6 @@ export function DesktopGuideToc({ headings }: { headings: Heading[] }) {
           })}
         </ul>
       </nav>
-
-      <div className="border-border bg-muted/40 text-muted-foreground mt-6 rounded-xl border p-3.5 text-xs leading-relaxed">
-        <p className="text-foreground font-medium">Keep it handy</p>
-        <p className="mt-1">
-          {user
-            ? "Saved guides sync automatically to your profile."
-            : "Saved guides stay in this browser."}
-        </p>
-      </div>
     </div>
   );
 }

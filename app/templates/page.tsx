@@ -5,11 +5,9 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
-  Clock,
+  ChevronDown,
   Download,
   Eye,
-  FileText,
-  GraduationCap,
   Layers,
   Sparkles,
 } from "lucide-react";
@@ -20,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { roleBySlug } from "@/content/roles";
 import { getSchoolDocumentBySlug } from "@/content/school-documents";
 import { standardsDocs } from "@/content/standards";
-import { templates, templatesByCategory } from "@/content/templates";
+import { templatesByCategory } from "@/content/templates";
 import { getGuideBySlug } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -47,84 +45,47 @@ export default function TemplatesPage() {
         </ol>
       </nav>
 
-      <div className="max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="gap-2 font-mono">
-            <FileText aria-hidden="true" className="size-3" />
-            {templates.length} PDF Documents
-          </Badge>
-          <Badge variant="secondary" className="gap-1.5">
-            <BookOpen aria-hidden="true" className="text-primary size-3" />
-            Wired with Writing Guides
-          </Badge>
-        </div>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="max-w-2xl">
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           Steal the structure
         </h1>
-        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
-          Five PDF examples from an SCC BSIT capstone, paired with step-by-step writing
-          guides, ISO/IEEE standards, and panel defense criteria so you know exactly how
-          to author each one.
+        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+          Five real SCC BSIT capstone PDFs (RAMSTONE), paired with writing guides and
+          review checks. Use them for structure and depth—always follow your own
+          school&apos;s required headings (see the{" "}
+          <Link href="/scc/srs" className="text-primary font-medium hover:underline">
+            SCC SRS guide
+          </Link>
+          ,{" "}
+          <Link href="/standards" className="text-primary font-medium hover:underline">
+            ISO/IEEE standards
+          </Link>
+          , and{" "}
+          <Link href="/diagrams" className="text-primary font-medium hover:underline">
+            diagram reference
+          </Link>
+          ).
         </p>
       </div>
 
-      <div className="border-border bg-muted/40 text-muted-foreground mt-8 rounded-2xl border p-5 text-sm leading-relaxed">
-        <div className="flex items-start gap-3">
-          <span className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl">
-            <GraduationCap aria-hidden="true" className="size-4" />
-          </span>
-          <div>
-            <p>
-              <strong className="text-foreground font-semibold">How to use them:</strong>{" "}
-              Don&apos;t just copy-paste. Open the PDF as a structural reference, read the{" "}
-              <strong className="text-foreground">wired writing guide</strong> to
-              understand what panel reviewers look for, and adapt the headings to your
-              school&apos;s handbook. The SRS follows the BSIT structure used by the Saint
-              Columban College College of Computing Studies; explore the{" "}
-              <Link href="/scc/srs" className="text-primary font-medium hover:underline">
-                SCC IT edition
-              </Link>{" "}
-              and the{" "}
-              <Link
-                href="/standards/srs"
-                className="text-primary font-medium hover:underline"
-              >
-                SRS standard
-              </Link>
-              , and the{" "}
-              <Link href="/diagrams" className="text-primary font-medium hover:underline">
-                diagram reference
-              </Link>{" "}
-              for notation, drawing steps, and the full diagram set.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-10 space-y-12">
+      <div className="mt-10 space-y-10">
         {templatesByCategory
           .filter((group) => group.items.length > 0)
           .map((group) => (
             <section key={group.category} aria-labelledby={`cat-${group.category}`}>
               <div className="border-border flex items-end justify-between gap-3 border-b pb-3">
-                <div className="flex items-center gap-2">
-                  <h2
-                    id={`cat-${group.category}`}
-                    className="font-serif text-2xl font-semibold"
-                  >
-                    {group.category} Capstone Document Set
-                  </h2>
-                  <Badge variant="outline" className="font-mono text-xs">
-                    RAMSTONE Specimen
-                  </Badge>
-                </div>
-                <span className="text-muted-foreground text-xs">
-                  {group.items.length}{" "}
-                  {group.items.length === 1 ? "document" : "documents"}
+                <h2
+                  id={`cat-${group.category}`}
+                  className="font-serif text-2xl font-semibold"
+                >
+                  {group.category} Capstone Document Set
+                </h2>
+                <span className="text-muted-foreground font-mono text-xs">
+                  RAMSTONE · {group.items.length} PDFs
                 </span>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
                 {group.items.map((template) => {
                   const schoolDoc = getSchoolDocumentBySlug(template.slug);
                   const primaryGuide = template.guideSlug
@@ -141,110 +102,118 @@ export default function TemplatesPage() {
                   return (
                     <article
                       key={template.slug}
-                      className="border-border bg-card hover:border-primary/35 flex h-full flex-col justify-between rounded-3xl border p-6 shadow-xs transition-all hover:shadow-md"
+                      className="border-border bg-card hover:border-primary/40 flex h-full flex-col justify-between rounded-2xl border p-5 transition-colors sm:p-6"
                     >
                       <div>
                         {/* Card Header */}
-                        <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2">
                             <Badge
                               variant="outline"
-                              className="font-mono text-xs font-bold tracking-wider"
+                              className="font-mono text-xs font-bold"
                             >
-                              {template.code ?? "PDF"} template
+                              {template.code ?? "PDF"}
                             </Badge>
                             {ownerRole && schoolDoc && (
                               <Link
                                 href={`/roles/${schoolDoc.owner}`}
-                                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
+                                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
                               >
                                 <RoleIcon role={schoolDoc.owner} className="size-3.5" />
-                                Owned by {ownerRole.name}
+                                {ownerRole.name}
                               </Link>
                             )}
                           </div>
-                          {schoolDoc?.timing && (
-                            <Badge
-                              variant="secondary"
-                              className="text-[11px] font-normal"
-                            >
-                              {schoolDoc.timing}
-                            </Badge>
-                          )}
+                          <span className="text-muted-foreground font-mono">
+                            {schoolDoc
+                              ? `${schoolDoc.pages}p · ${schoolDoc.fileSize}`
+                              : template.format}
+                          </span>
                         </div>
 
-                        {/* Title and Subtitle */}
-                        <h3 className="mt-4 font-serif text-2xl font-semibold">
+                        {/* Title and Description */}
+                        <h3 className="mt-3 font-serif text-xl font-semibold sm:text-2xl">
                           {template.title}
                         </h3>
-                        {schoolDoc?.subtitle && (
-                          <p className="text-primary mt-0.5 text-xs font-medium">
-                            {schoolDoc.subtitle}
-                          </p>
-                        )}
-                        <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">
+                        <p className="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
                           {template.description}
                         </p>
 
-                        {/* What the panel evaluates (Highlights) */}
-                        {schoolDoc?.highlights && schoolDoc.highlights.length > 0 && (
-                          <div className="mt-4 space-y-1.5">
-                            <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-                              What the panel evaluates:
-                            </p>
-                            <ul className="space-y-1 text-xs">
-                              {schoolDoc.highlights.slice(0, 3).map((item, idx) => (
-                                <li
-                                  key={idx}
-                                  className="text-muted-foreground flex items-start gap-2 leading-relaxed"
-                                >
-                                  <CheckCircle2
-                                    aria-hidden="true"
-                                    className="text-primary mt-0.5 size-3.5 shrink-0"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {/* WIRED GUIDE SECTION */}
-                        {primaryGuide && (
-                          <div className="border-primary/25 bg-primary/5 mt-5 rounded-2xl border p-4">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-primary flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
-                                <BookOpen className="size-3.5" />
-                                Recommended Writing Guide
-                              </span>
-                              <span className="text-muted-foreground inline-flex items-center gap-1 font-mono text-[11px]">
-                                <Clock className="size-3" />
-                                {primaryGuide.readingTime} min read
-                              </span>
-                            </div>
-
+                        {/* Primary Actions */}
+                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                          <Button asChild size="sm" className="rounded-full text-xs">
+                            <a href={template.file} download>
+                              <Download aria-hidden="true" className="size-3.5" />
+                              Download PDF
+                            </a>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            size="sm"
+                            className="rounded-full text-xs"
+                          >
+                            <a
+                              href={template.file}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <Eye aria-hidden="true" className="size-3.5" />
+                              Preview
+                            </a>
+                          </Button>
+                          {primaryGuide && (
                             <Link
                               href={`/guides/${primaryGuide.slug}`}
-                              className="group mt-2 block"
+                              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-medium hover:underline"
                             >
-                              <h4 className="group-hover:text-primary font-serif text-base leading-snug font-semibold transition-colors">
-                                {primaryGuide.title}
-                              </h4>
-                              <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
-                                {primaryGuide.description}
-                              </p>
-                              <span className="text-primary mt-2 inline-flex items-center gap-1 text-xs font-medium group-hover:underline">
-                                Read the guide
-                                <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-                              </span>
+                              <BookOpen aria-hidden="true" className="size-3.5" />
+                              Writing guide ({primaryGuide.readingTime}m)
                             </Link>
+                          )}
+                        </div>
+                      </div>
 
-                            {/* Supplementary links (Standard, SCC guide, Traceability) */}
-                            <div className="border-border/60 mt-3 flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs">
+                      {/* Progressive Disclosure: Panel Checks & Standards */}
+                      {(schoolDoc?.highlights?.length ||
+                        standardDoc ||
+                        template.schoolGuideUrl ||
+                        secondaryGuide) && (
+                        <details className="border-border/70 group mt-4 border-t pt-3">
+                          <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium transition-colors">
+                            <span>
+                              Panel checks &amp; related standards
+                              {schoolDoc?.timing ? ` · ${schoolDoc.timing}` : ""}
+                            </span>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className="size-3.5 transition-transform group-open:rotate-180"
+                            />
+                          </summary>
+
+                          <div className="mt-3 space-y-3">
+                            {schoolDoc?.highlights && schoolDoc.highlights.length > 0 && (
+                              <ul className="space-y-1.5 text-xs">
+                                {schoolDoc.highlights.map((item, idx) => (
+                                  <li
+                                    key={idx}
+                                    className="text-muted-foreground flex items-start gap-2 leading-relaxed"
+                                  >
+                                    <CheckCircle2
+                                      aria-hidden="true"
+                                      className="text-primary mt-0.5 size-3.5 shrink-0"
+                                    />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
                               {standardDoc && (
                                 <Link
                                   href={`/standards/${standardDoc.slug}`}
-                                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
+                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
                                 >
                                   <Layers className="size-3" />
                                   {standardDoc.code} Standard
@@ -253,16 +222,16 @@ export default function TemplatesPage() {
                               {template.schoolGuideUrl && (
                                 <Link
                                   href={template.schoolGuideUrl}
-                                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
+                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
                                 >
-                                  <Sparkles className="text-primary size-3" />
-                                  SCC Guide
+                                  <Sparkles className="size-3" />
+                                  SCC SRS Guide
                                 </Link>
                               )}
                               {template.code === "STD" && (
                                 <Link
                                   href="/standards/traceability"
-                                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
+                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
                                 >
                                   <Layers className="size-3" />
                                   Traceability Matrix
@@ -271,7 +240,7 @@ export default function TemplatesPage() {
                               {secondaryGuide && (
                                 <Link
                                   href={`/guides/${secondaryGuide.slug}`}
-                                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
+                                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 underline underline-offset-4"
                                 >
                                   <ArrowUpRight className="size-3" />
                                   {secondaryGuide.title}
@@ -279,66 +248,8 @@ export default function TemplatesPage() {
                               )}
                             </div>
                           </div>
-                        )}
-                      </div>
-
-                      {/* Card Footer Actions */}
-                      <div className="border-border mt-6 border-t pt-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="text-muted-foreground flex items-center gap-2 text-xs">
-                            {schoolDoc && (
-                              <>
-                                <span className="bg-muted rounded-md px-2 py-0.5 font-mono text-[11px]">
-                                  {schoolDoc.pages} pages
-                                </span>
-                                <span className="bg-muted rounded-md px-2 py-0.5 font-mono text-[11px]">
-                                  {schoolDoc.fileSize}
-                                </span>
-                              </>
-                            )}
-                            <span className="bg-muted rounded-md px-2 py-0.5 font-mono text-[11px]">
-                              {template.format}
-                            </span>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2">
-                            <Button asChild size="sm" className="rounded-full text-xs">
-                              <a href={template.file} download>
-                                <Download aria-hidden="true" className="size-3.5" />
-                                Download PDF
-                              </a>
-                            </Button>
-                            <Button
-                              asChild
-                              variant="outline"
-                              size="sm"
-                              className="rounded-full text-xs"
-                            >
-                              <a
-                                href={template.file}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <Eye aria-hidden="true" className="size-3.5" />
-                                Preview
-                              </a>
-                            </Button>
-                            {primaryGuide && (
-                              <Button
-                                asChild
-                                variant="ghost"
-                                size="sm"
-                                className="rounded-full text-xs"
-                              >
-                                <Link href={`/guides/${primaryGuide.slug}`}>
-                                  Guide
-                                  <ArrowRight aria-hidden="true" className="size-3" />
-                                </Link>
-                              </Button>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+                        </details>
+                      )}
                     </article>
                   );
                 })}

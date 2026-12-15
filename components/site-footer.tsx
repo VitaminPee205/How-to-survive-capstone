@@ -23,6 +23,7 @@ const resourceLinks = [
   { href: "/faq", label: "FAQ" },
   { href: "/glossary", label: "Glossary" },
   { href: "/about", label: "About this project" },
+  { href: "/privacy", label: "Privacy policy" },
 ];
 
 export function SiteFooter() {

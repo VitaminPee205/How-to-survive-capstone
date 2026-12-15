@@ -98,10 +98,21 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
-    line-height: 1.6;
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-primary);
+    scrollbar-color: color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)
+      transparent;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   ::selection {
@@ -182,9 +193,9 @@
   --tw-prose-pre-bg: #22201a;
   --tw-prose-th-borders: var(--color-border);
   --tw-prose-td-borders: var(--color-border);
-  max-width: 68ch;
+  max-width: 66ch;
   font-size: 1.03125rem;
-  line-height: 1.75;
+  line-height: 1.78;
 }
 
 .dark .prose {

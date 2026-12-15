@@ -194,15 +194,12 @@ async function RoleContent({ params }: PageProps) {
             <h2 id="owns-heading" className="font-serif text-2xl font-semibold">
               What you own
             </h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul className="border-border bg-card mt-3 grid gap-x-6 gap-y-2 rounded-2xl border p-5 sm:grid-cols-2">
               {role.owns.map((item) => (
-                <li
-                  key={item}
-                  className="border-border bg-card flex items-start gap-2 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-                >
+                <li key={item} className="flex items-start gap-2 text-sm leading-relaxed">
                   <CheckCircle2
                     aria-hidden="true"
-                    className="text-primary mt-0.5 size-3.5 shrink-0"
+                    className="text-primary mt-1 size-3.5 shrink-0"
                   />
                   {item}
                 </li>
@@ -309,36 +306,60 @@ async function RoleContent({ params }: PageProps) {
           </section>
 
           <section className="mt-10" aria-labelledby="rhythm-heading">
-            <h2 id="rhythm-heading" className="font-serif text-2xl font-semibold">
-              Weekly rhythm
-            </h2>
-            <ol className="mt-4 space-y-2">
-              {role.weeklyRhythm.map((item, index) => (
-                <li
-                  key={item}
-                  className="border-border bg-card flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-                >
-                  <span className="text-primary font-mono text-xs">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ol>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div>
+                <h2 id="rhythm-heading" className="font-serif text-2xl font-semibold">
+                  Weekly rhythm
+                </h2>
+                <ol className="border-border bg-card divide-border mt-3 divide-y rounded-2xl border">
+                  {role.weeklyRhythm.map((item, index) => (
+                    <li
+                      key={item}
+                      className="flex gap-2.5 px-4 py-3 text-sm leading-relaxed"
+                    >
+                      <span className="text-primary font-mono text-xs font-semibold">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <h2 id="flags-heading" className="font-serif text-2xl font-semibold">
+                  Red flags
+                </h2>
+                <ul className="border-phase-defend/20 bg-phase-defend/5 divide-phase-defend/15 mt-3 divide-y rounded-2xl border">
+                  {role.redFlags.map((item) => (
+                    <li
+                      key={item}
+                      className="text-foreground/85 flex items-start gap-2.5 px-4 py-3 text-sm leading-relaxed"
+                    >
+                      <AlertTriangle
+                        aria-hidden="true"
+                        className="text-phase-defend mt-1 size-3.5 shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
 
           <section className="mt-10" aria-labelledby="handoffs-heading">
             <h2 id="handoffs-heading" className="font-serif text-2xl font-semibold">
               Handoffs
             </h2>
-            <div className="border-border mt-4 overflow-x-auto rounded-2xl border">
+            <div className="border-border mt-3 overflow-x-auto rounded-2xl border">
               <table className="w-full min-w-[38rem] border-collapse text-sm">
                 <thead className="bg-muted/60">
                   <tr>
                     {["From", "To", "Artifact"].map((heading) => (
                       <th
                         key={heading}
-                        className="text-muted-foreground px-4 py-3 text-left text-[10px] font-semibold tracking-[0.12em] uppercase"
+                        className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold"
                       >
                         {heading}
                       </th>
@@ -360,34 +381,14 @@ async function RoleContent({ params }: PageProps) {
               </table>
             </div>
           </section>
-
-          <section className="mt-10" aria-labelledby="flags-heading">
-            <h2 id="flags-heading" className="font-serif text-2xl font-semibold">
-              Red flags
-            </h2>
-            <ul className="mt-4 space-y-2">
-              {role.redFlags.map((item) => (
-                <li
-                  key={item}
-                  className="border-phase-defend/20 bg-phase-defend/5 text-foreground/85 flex items-start gap-2 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-                >
-                  <AlertTriangle
-                    aria-hidden="true"
-                    className="text-phase-defend mt-0.5 size-3.5 shrink-0"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="border-border bg-card rounded-2xl border p-4">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              Your documents
+            <p className="text-muted-foreground text-xs font-semibold">
+              Standards &amp; RTM
             </p>
-            <ul className="mt-2 space-y-2">
+            <ul className="mt-2.5 space-y-2">
               {standardsDocs.map((doc) => (
                 <li key={doc.slug}>
                   <Link
@@ -395,7 +396,7 @@ async function RoleContent({ params }: PageProps) {
                     className="hover:text-primary flex items-center justify-between gap-2 text-sm"
                   >
                     <span>
-                      <span className="text-muted-foreground font-mono text-[10px]">
+                      <span className="text-muted-foreground font-mono text-xs">
                         {doc.code}
                       </span>{" "}
                       {doc.name}
@@ -417,10 +418,8 @@ async function RoleContent({ params }: PageProps) {
           </div>
 
           <div className="border-border bg-card rounded-2xl border p-4">
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              Other roles
-            </p>
-            <ul className="mt-2 space-y-2">
+            <p className="text-muted-foreground text-xs font-semibold">Other roles</p>
+            <ul className="mt-2.5 space-y-2">
               {otherRoles.map((item) => (
                 <li key={item.slug}>
                   <Link
@@ -439,14 +438,6 @@ async function RoleContent({ params }: PageProps) {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="border-border bg-muted/40 text-muted-foreground rounded-2xl border p-4 text-xs leading-relaxed">
-            <p className="text-foreground font-medium">Small team?</p>
-            <p className="mt-1">
-              One person can own two roles, but write down the owner and backup for each
-              area. Silent ownership is how documents and tests get forgotten.
-            </p>
           </div>
         </aside>
       </div>
