@@ -30,3 +30,10 @@ export function friendlyAuthError(message: string) {
 export function safeNextPath(value: string | null | undefined) {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/account";
 }
+
+export function getUserAvatarUrl(
+  user: { user_metadata?: Record<string, unknown> } | null | undefined,
+) {
+  const raw = user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture;
+  return typeof raw === "string" && /^https?:\/\//i.test(raw) ? raw : null;
+}

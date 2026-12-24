@@ -12,6 +12,7 @@ import {
 
 import { AccountSignOut } from "@/components/auth/account-sign-out";
 import { SupabaseSetupNotice } from "@/components/auth/setup-notice";
+import { UserAvatar } from "@/components/auth/user-avatar";
 import { ProfileSettingsForm } from "@/components/profile/profile-settings-form";
 import { ProfileSetupNotice } from "@/components/profile/profile-setup-notice";
 import { RemoveBookmarkButton } from "@/components/profile/remove-bookmark-button";
@@ -19,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { phaseMeta } from "@/content/phases";
 import { getGuideBySlug } from "@/lib/content";
+import { getUserAvatarUrl } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { Guide } from "@/lib/types";
@@ -96,6 +98,7 @@ async function ProfileContent() {
   const school = profile?.school_name?.trim() ?? "";
   const place = profile?.school_place?.trim() ?? "";
   const memberSince = formatMemberSince(profile?.created_at ?? user.created_at);
+  const avatarUrl = getUserAvatarUrl(user);
 
   const savedGuides = (bookmarkRows ?? [])
     .map((row) => getGuideBySlug(row.guide_slug))
@@ -106,9 +109,11 @@ async function ProfileContent() {
       <div className="space-y-6">
         <div className="border-border bg-card rounded-3xl border p-6 shadow-sm">
           <div className="flex items-start gap-3">
-            <span className="bg-primary/10 text-primary flex size-12 shrink-0 items-center justify-center rounded-2xl font-serif text-xl font-semibold">
-              {displayName.charAt(0).toUpperCase()}
-            </span>
+            <UserAvatar
+              src={avatarUrl}
+              fallback={displayName.charAt(0).toUpperCase()}
+              className="bg-primary/10 text-primary size-12 rounded-2xl font-serif text-xl font-semibold"
+            />
             <div className="min-w-0">
               <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
                 Signed in as

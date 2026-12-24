@@ -148,18 +148,36 @@ export default function AboutPage() {
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-semibold">Creator and updates</h2>
         <div className="border-border bg-card mt-4 rounded-2xl border p-5 sm:p-6">
-          <p className="font-medium">Rendonn Clyde M. Pidor</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-medium">Rendonn Clyde M. Pidor</p>
+            <a
+              href="https://github.com/VitaminPee205"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary text-xs font-medium underline underline-offset-4"
+            >
+              github.com/VitaminPee205
+            </a>
+          </div>
           <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
             This site is a student-maintained project, and it is open for collaboration,
-            corrections, and updates. If capstone requirements, templates, or the academic
-            calendar change, email{" "}
+            corrections, and updates. Open an issue or PR on{" "}
+            <a
+              href="https://github.com/VitaminPee205/How-to-survive-capstone"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4"
+            >
+              GitHub
+            </a>
+            , or email{" "}
             <a
               href="mailto:cpidor72@gmail.com"
               className="text-primary underline underline-offset-4"
             >
               cpidor72@gmail.com
             </a>{" "}
-            so the guide can be updated.
+            when capstone requirements, templates, or the academic calendar change.
           </p>
         </div>
       </section>

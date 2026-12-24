@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { LogIn } from "lucide-react";
 
+import { UserAvatar } from "@/components/auth/user-avatar";
 import { useAuthUser } from "@/hooks/use-auth-user";
+import { getUserAvatarUrl } from "@/lib/auth";
 
 export function AuthNav() {
   const { user, loading, configured } = useAuthUser();
@@ -33,15 +35,16 @@ export function AuthNav() {
   }
 
   const initial = user.email?.charAt(0).toUpperCase() ?? "?";
+  const avatarUrl = getUserAvatarUrl(user);
 
   return (
     <Link
       href="/account"
       aria-label={user.email ? `Profile for ${user.email}` : "Profile"}
       title={user.email ?? "Profile"}
-      className="border-border bg-card/60 text-primary hover:bg-muted focus-visible:ring-ring focus-visible:ring-offset-background flex size-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+      className="border-border bg-card/60 text-primary hover:bg-muted focus-visible:ring-ring focus-visible:ring-offset-background flex size-9 items-center justify-center overflow-hidden rounded-full border text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
     >
-      <span aria-hidden="true">{initial}</span>
+      <UserAvatar src={avatarUrl} fallback={initial} className="size-full rounded-full" />
     </Link>
   );
 }

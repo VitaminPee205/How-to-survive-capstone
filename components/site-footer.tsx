@@ -95,12 +95,21 @@ export function SiteFooter() {
             <span className="text-foreground font-medium">Rendonn Clyde M. Pidor</span>.
           </p>
           <p>
-            Open for collaboration and updates.{" "}
+            Open for collaboration —{" "}
+            <a
+              href="https://github.com/VitaminPee205/How-to-survive-capstone"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-primary underline underline-offset-4 transition-colors"
+            >
+              contribute on GitHub
+            </a>{" "}
+            or{" "}
             <a
               href="mailto:cpidor72@gmail.com"
               className="text-foreground hover:text-primary underline underline-offset-4 transition-colors"
             >
-              Email me
+              email me
             </a>{" "}
             when requirements change.
           </p>
