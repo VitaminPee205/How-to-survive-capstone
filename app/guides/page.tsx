@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { GuideBrowser } from "@/components/guide-browser";
+import { SemanticGuideFinder } from "@/components/semantic-guide-finder";
 import { getAllGuides, toGuideSummary } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -40,6 +41,19 @@ export default function GuidesPage() {
       </div>
 
       <div className="mt-8">
+        <SemanticGuideFinder />
+      </div>
+
+      <div className="border-border-strong mt-10 flex flex-wrap items-baseline justify-between gap-2 border-b-2 pb-2">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight">
+          Browse the full index
+        </h2>
+        <span className="text-muted-foreground font-mono text-[11px] font-bold tracking-[0.08em] uppercase">
+          Keyword filter · {guides.length} guides
+        </span>
+      </div>
+
+      <div className="mt-4">
         <GuideBrowser guides={guides} headingsBySlug={headingsBySlug} />
       </div>
 

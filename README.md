@@ -17,28 +17,29 @@ The site is an interactive guide hub with:
 - A 10-question readiness quiz with recommended reading
 - A downloadable RAMSTONE PDF document set: MOA, SRS, SDD, SPMP, and STD
 - Full-text fuzzy search (`Ctrl/Cmd + K`)
+- On-device semantic guide finder on `/guides` (natural-language queries matched to exact sections; no API key or server calls)
 - Bookmarks, dark mode, and print-friendly guides
 
 > **Unofficial student resource.** Not affiliated with or endorsed by SCC. Always follow your official capstone handbook and your adviser's instructions. The content is intentionally generic where school policy varies; verify school-specific details before relying on them.
 
 ## Stack
 
-| Layer         | Choice                                          |
-| ------------- | ----------------------------------------------- |
-| Framework     | Next.js 16.5 (App Router, Cache Components)     |
-| Language      | TypeScript (strict)                             |
-| Styling       | Tailwind CSS v4 + CSS variables                 |
-| Content       | MDX files + `next-mdx-remote/rsc`               |
-| Validation    | Zod frontmatter schema                          |
-| Search        | Fuse.js + cmdk                                  |
-| UI primitives | Radix UI + Lucide icons                         |
-| Auth          | Supabase Auth (email/password)                  |
-| Profile       | Supabase `profiles` + `bookmarks` with RLS      |
-| Local data    | `localStorage` for school and guest bookmarks   |
-| Fonts         | Self-hosted Inter and Newsreader via Fontsource |
-| Tests         | Vitest + Testing Library, Playwright + axe-core |
-| Observability | Vercel Web Analytics + Vercel Speed Insights    |
-| Deployment    | Vercel                                          |
+| Layer         | Choice                                                  |
+| ------------- | ------------------------------------------------------- |
+| Framework     | Next.js 16.5 (App Router, Cache Components)             |
+| Language      | TypeScript (strict)                                     |
+| Styling       | Tailwind CSS v4 + CSS variables                         |
+| Content       | MDX files + `next-mdx-remote/rsc`                       |
+| Validation    | Zod frontmatter schema                                  |
+| Search        | Fuse.js + cmdk + Transformers.js (on-device embeddings) |
+| UI primitives | Radix UI + Lucide icons                                 |
+| Auth          | Supabase Auth (email/password)                          |
+| Profile       | Supabase `profiles` + `bookmarks` with RLS              |
+| Local data    | `localStorage` for school and guest bookmarks           |
+| Fonts         | Self-hosted Inter and Newsreader via Fontsource         |
+| Tests         | Vitest + Testing Library, Playwright + axe-core         |
+| Observability | Vercel Web Analytics + Vercel Speed Insights            |
+| Deployment    | Vercel                                                  |
 
 Supabase Auth handles email/password accounts. Bookmarks, the selected school, and quiz answers stay in the browser until cross-device sync is added.
 
@@ -126,6 +127,7 @@ It creates the `profiles` and `bookmarks` tables, enables Row Level Security, ad
 | `npm test`             | Unit tests (markdown and content integrity)                    |
 | `npm run test:watch`   | Unit tests in watch mode                                       |
 | `npm run test:e2e`     | Playwright smoke, accessibility, dark-mode, and overflow tests |
+| `npm run embeddings`   | Rebuild `public/semantic-index.json` for the semantic finder   |
 | `npm run format`       | Prettier (Tailwind class sorting included)                     |
 | `npm run format:check` | Verify formatting without writing                              |
 
@@ -172,6 +174,7 @@ Body copy with **bold**, lists, tables, and links.
 - **Date every guide.** Update `updated` when the advice changes.
 - **No official forms or confidential school material.** Link to the handbook instead.
 - **Check school-specific claims.** The site should say "check your handbook" where policy varies.
+- **Regenerate the semantic index.** After adding or editing a guide, run `npm run embeddings` to rebuild `public/semantic-index.json` (uses `Xenova/all-MiniLM-L6-v2` locally; the browser only embeds the query).
 
 ### Available MDX components
 
