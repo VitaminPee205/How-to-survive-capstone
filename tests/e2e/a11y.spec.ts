@@ -16,6 +16,7 @@ const routes = [
   "/guides/free-apis-and-cheap-hosting",
   "/diagrams",
   "/diagrams/class-diagram",
+  "/diagrams/sequence-diagram",
   "/roadmap",
   "/standards",
   "/standards/srs",
@@ -128,6 +129,7 @@ test("key pages do not overflow horizontally", async ({ page }) => {
     "/guides/free-apis-and-cheap-hosting",
     "/diagrams",
     "/diagrams/class-diagram",
+    "/diagrams/sequence-diagram",
     "/roadmap",
     "/standards",
     "/standards/srs",
@@ -167,11 +169,16 @@ test("self-hosted fonts load", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
 
-  const loaded = await page.evaluate(
-    () =>
-      document.fonts.check('16px "Inter Variable"') &&
-      document.fonts.check('16px "Newsreader Variable"'),
-  );
+  const loaded = await page.evaluate(() => {
+    const loadedFamilies = new Set(
+      Array.from(document.fonts)
+        .filter((font) => font.status === "loaded")
+        .map((font) => font.family.replace(/^["']|["']$/g, "")),
+    );
+    return (
+      loadedFamilies.has("Archivo Variable") && loadedFamilies.has("Onest Variable")
+    );
+  });
 
   expect(loaded).toBe(true);
 });

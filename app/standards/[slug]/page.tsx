@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default function StandardDetailPage({ params }: PageProps) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto w-full max-w-none px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Suspense fallback={<DetailSkeleton label="Loading standard" />}>
         <StandardContent params={params} />
       </Suspense>
@@ -89,33 +89,33 @@ async function StandardContent({ params }: PageProps) {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
         <div className="min-w-0">
-          <header className="border-border border-b pb-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="font-mono">
-                {doc.code}
-              </Badge>
-              <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
-                <RoleIcon role={doc.owner} className="size-3.5" />
-                Owned by {owner.name}
-              </span>
-            </div>
-
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
+          <header className="border-border-strong border-b-2 pb-8">
+            <h1 className="max-w-3xl font-display text-4xl leading-tight font-black tracking-tight sm:text-5xl">
               {doc.name}
             </h1>
             <p className="text-muted-foreground mt-3 max-w-2xl text-lg leading-relaxed">
               {doc.purpose}
             </p>
-            <p className="text-muted-foreground mt-4 text-xs">{doc.standard}</p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <Badge variant="secondary">{doc.code}</Badge>
+              <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+                <RoleIcon role={doc.owner} className="size-3.5" />
+                Owned by {owner.name}
+              </span>
+              <span className="text-muted-foreground font-mono text-xs">
+                · {doc.standard}
+              </span>
+            </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              <Button asChild className="rounded-full">
+              <Button asChild>
                 <a href={doc.template} download>
                   <Download aria-hidden="true" className="size-4" />
                   Download {doc.code} example (PDF)
                 </a>
               </Button>
-              <Button asChild variant="outline" className="rounded-full">
+              <Button asChild variant="outline">
                 <Link href={`/roles/${doc.owner}`}>
                   <RoleIcon role={doc.owner} className="size-4" />
                   Read the {owner.name.toLowerCase()} playbook

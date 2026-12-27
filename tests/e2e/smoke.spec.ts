@@ -28,6 +28,7 @@ test("core pages render without console errors", async ({ page }) => {
     "/guides/free-apis-and-cheap-hosting",
     "/diagrams",
     "/diagrams/class-diagram",
+    "/diagrams/sequence-diagram",
     "/roadmap",
     "/standards",
     "/standards/srs",

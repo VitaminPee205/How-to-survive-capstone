@@ -271,7 +271,7 @@ export const roadmapNodes: RoadmapNodeData[] = [
     templates: [
       {
         slug: "scc-ramstone-srs",
-        title: "RAMSTONE — SRS (42-page PDF)",
+        title: "RAMSTONE — SRS (56-page PDF)",
         file: "/reference/scc/ramstone-srs.pdf",
       },
     ],
@@ -373,7 +373,7 @@ export const roadmapNodes: RoadmapNodeData[] = [
     templates: [
       {
         slug: "scc-ramstone-sdd",
-        title: "RAMSTONE — SDD (135-page PDF)",
+        title: "RAMSTONE — SDD (117-page PDF)",
         file: "/reference/scc/ramstone-sdd.pdf",
       },
     ],
@@ -462,7 +462,7 @@ export const roadmapNodes: RoadmapNodeData[] = [
     templates: [
       {
         slug: "scc-ramstone-spmp",
-        title: "RAMSTONE — SPMP (57-page PDF)",
+        title: "RAMSTONE — SPMP (61-page PDF)",
         file: "/reference/scc/ramstone-spmp.pdf",
       },
     ],
@@ -664,7 +664,7 @@ export const roadmapNodes: RoadmapNodeData[] = [
     templates: [
       {
         slug: "scc-ramstone-std",
-        title: "RAMSTONE — STD (122-page PDF)",
+        title: "RAMSTONE — STD (84-page PDF)",
         file: "/reference/scc/ramstone-std.pdf",
       },
     ],

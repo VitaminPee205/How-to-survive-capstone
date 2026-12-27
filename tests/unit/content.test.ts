@@ -310,6 +310,7 @@ describe("template downloads", () => {
     for (const template of templates) {
       expect(template.format, template.slug).toBe("PDF");
       expect(template.file.endsWith(".pdf"), template.file).toBe(true);
+      expect(template.updated, template.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
 
     expect(fs.existsSync(path.join(process.cwd(), "public", "templates"))).toBe(false);

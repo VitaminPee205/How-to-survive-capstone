@@ -11,7 +11,7 @@ import { friendlyAuthError } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClassName =
-  "border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-11 w-full rounded-xl border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none";
+  "border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-10.5 w-full rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -151,7 +151,7 @@ export function RegisterForm() {
           </p>
         ) : null}
 
-        <Button type="submit" disabled={loading} className="w-full rounded-full">
+        <Button type="submit" disabled={loading} className="w-full">
           {loading ? "Creating account..." : "Create account"}
         </Button>
       </form>

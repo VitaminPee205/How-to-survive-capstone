@@ -4,7 +4,7 @@ description: "A practical list of free tiers and low-cost services for capstone 
 pillar: technical
 phase: build
 order: 5
-updated: "2026-10-25"
+updated: "2026-12-26"
 tags: ["free", "apis", "hosting", "deployment", "cost", "google cloud"]
 featured: false
 draft: false
@@ -36,6 +36,7 @@ A free tier is fine for a prototype, a class demo, or a small pilot. It is not a
 | SMS | Semaphore | Credits, not unlimited | Yes, paid | SMS always costs money per message |
 | Email | Gmail API, Resend | Yes, with quotas | Small transactional use | Gmail is not a bulk marketing service |
 | AI | Google AI Studio / Gemini API | Yes, select models | Check the data terms | Free-tier content may be used to improve Google products |
+| AI coding agents | Freebuff, OpenCode, GitHub Copilot Student | Yes, with limits or ads | Check the terms | Never paste secrets or client data; always review generated code |
 | Cloud | Google Cloud Free Tier | Yes, within monthly limits | Yes, within limits | A card is required; overages are billed |
 | Database / auth | Supabase, Firebase | Yes, with limits | Check the plan | Free projects pause, and backups may be missing |
 
@@ -137,6 +138,30 @@ Get a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). T
 
 Other free AI options worth checking include Groq, OpenRouter's free models, Hugging Face Inference, Cloudflare Workers AI, and Mistral's free tier. The same rule applies: read the data-use terms and keep a fallback.
 
+## Free AI coding agents for your system
+
+If you want an AI helper that reads your project files, writes code, and runs terminal commands for you, you do not need to pay for a subscription right away.
+
+- **[Freebuff](https://freebuff.com/):** a free, ad-supported AI coding agent (works on desktop, terminal/CLI, web, and mobile). No credit card or personal API key is needed on the free tier—it shows quiet ads to cover model costs. Paid plans remove ads and add more headroom.
+- **[OpenCode](https://opencode.ai/):** an open-source (MIT) terminal coding agent that can plan tasks, edit files, and run tests. It supports built-in free models, your own free API keys (such as Google AI Studio or Groq), GitHub Copilot, and local offline models via Ollama.
+- **[GitHub Copilot Student](https://education.github.com/):** if you are a verified student with a school email or ID, the GitHub Student Developer Pack gives you free GitHub Copilot access inside VS Code, JetBrains IDEs, Visual Studio, and Neovim.
+- **[Ollama](https://ollama.com/):** lets you run open-weight coding models right on your own laptop—completely free and offline, with your code staying private. Pairs well with OpenCode when you want zero rate limits (just needs enough RAM/VRAM).
+
+### Low-cost paid options (if you have a small budget)
+
+If your team can spare a few dollars a month and wants more usage without hitting strict free-tier limits, these two are affordable options built for coding agents:
+
+- **[Command Code](https://commandcode.ai/):** a coding agent platform (CLI, desktop app, and VS Code extension) with low-cost credit plans. Its **Go** plan starts at **$1/month** and gives up to **$10 in usage credits** (great for DeepSeek models). Higher tiers like **GOAT ($10/month)** scale up the credit pool even further.
+- **[OpenKodo](https://openkodo.ai/):** a unified AI model subscription and API provider that plugs into coding agents and editors (like OpenCode, Cursor, Cline, Aider, and Claude Code). Entry plans start around **$4.99/month** and bundle models including DeepSeek, Anthropic, and OpenAI with generous usage allowances compared to paying raw API prices.
+
+*Credit multipliers, included models, and monthly caps can change at any time—always check each provider's current pricing page before subscribing.*
+
+<Callout type="warning" title="You are still responsible for the code">
+
+AI agents can write buggy code, break working features, or invent packages that do not exist. Commit to Git before big prompts, never share `.env` secrets or real client data, and understand every file you submit—your panel will ask you to explain how your system works.
+
+</Callout>
+
 ## Google Cloud Free Tier
 
 Google Cloud has two different things that sound similar:
@@ -215,6 +240,8 @@ A cheap capstone stack is one host, one database, one email provider, and a smal
 - [Semaphore SMS](https://www.semaphore.co/) and [dashboard](https://semaphore.co/dashboard)
 - [Gmail API guide](https://developers.google.com/workspace/gmail/api/guides), [quotas](https://developers.google.com/workspace/gmail/api/reference/quota), and [Gmail sending limits](https://support.google.com/mail/answer/22839)
 - [Google AI Studio](https://aistudio.google.com/), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), and [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Freebuff](https://freebuff.com/), [OpenCode](https://opencode.ai/), [GitHub Education](https://education.github.com/), and [Ollama](https://ollama.com/)
+- [Command Code](https://commandcode.ai/) and [OpenKodo](https://openkodo.ai/)
 - [Google Cloud Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features)
 - [Vercel pricing](https://vercel.com/pricing), [Render pricing](https://render.com/pricing), [Supabase pricing](https://supabase.com/pricing), and [Resend pricing](https://resend.com/pricing)
 

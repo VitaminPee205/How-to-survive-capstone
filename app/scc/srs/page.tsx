@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function SccSrsPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto w-full max-w-none px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <nav aria-label="Breadcrumb" className="mb-6">
         <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
           <li>
@@ -65,33 +65,35 @@ export default function SccSrsPage() {
         </ol>
       </nav>
 
-      <header className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <FileText aria-hidden="true" className="size-3" />
-          SCC IT · BSIT · SRS
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <header className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-3xl font-display text-4xl font-black tracking-tight sm:text-5xl">
           The SCC IT Software Requirements Specification
         </h1>
-        <p className="text-muted-foreground mt-3 text-lg leading-relaxed">
+        <p className="text-muted-foreground mt-3 max-w-3xl text-lg leading-relaxed">
           Modeled on the SRS used by the SCC College of Computing Studies: cover and
           signature pages, change history, preface, use-case-driven requirements, and
           appendices. Use this as the document skeleton before you start writing.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Badge variant="secondary">
+            <FileText aria-hidden="true" className="size-3" />
+            SCC IT · BSIT · SRS
+          </Badge>
+        </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          <Button asChild className="rounded-full">
+          <Button asChild className="h-auto min-h-10 whitespace-normal py-2 text-center">
             <a href="/reference/scc/ramstone-srs.pdf" download>
               <Download aria-hidden="true" className="size-4" />
-              Download RAMSTONE SRS template (PDF · 42p)
+              Download RAMSTONE SRS template (PDF · 56p)
             </a>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline">
             <Link href="/templates">
               <FileText aria-hidden="true" className="size-4" />
               Browse the PDF document set
             </Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline">
             <Link href="/scc/timeline">
               <CalendarDays aria-hidden="true" className="size-4" />
               Open the timeline
@@ -108,10 +110,10 @@ export default function SccSrsPage() {
       {/* Quick-Jump Section Bar to reduce scrolling fatigue */}
       <nav
         aria-label="SRS page sections"
-        className="border-border bg-card/85 sticky top-16 z-20 mt-8 rounded-2xl border p-3 shadow-2xs backdrop-blur-md"
+        className="border-border-strong bg-card/95 sticky top-16 z-20 mt-8 rounded-xl border-2 p-3 backdrop-blur-md"
       >
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-muted-foreground mr-1 font-mono text-[11px] font-semibold uppercase">
+          <span className="text-muted-foreground mr-1 font-mono text-[11px] font-bold uppercase">
             Jump to:
           </span>
           {[
@@ -126,7 +128,7 @@ export default function SccSrsPage() {
             <a
               key={item.href}
               href={item.href}
-              className="border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground rounded-full border px-3 py-1 font-medium transition-colors"
+              className="border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground rounded-md border px-2.5 py-1 font-semibold transition-colors"
             >
               {item.label}
             </a>
@@ -502,10 +504,10 @@ export default function SccSrsPage() {
 
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           {[
-            { code: "SRS", pages: "42p", size: "1.1 MB", file: "ramstone-srs.pdf" },
-            { code: "SDD", pages: "135p", size: "11.8 MB", file: "ramstone-sdd.pdf" },
-            { code: "STD", pages: "122p", size: "7.3 MB", file: "ramstone-std.pdf" },
-            { code: "SPMP", pages: "57p", size: "2.6 MB", file: "ramstone-spmp.pdf" },
+            { code: "SRS", pages: "56p", size: "3.7 MB", file: "ramstone-srs.pdf" },
+            { code: "SDD", pages: "117p", size: "13.1 MB", file: "ramstone-sdd.pdf" },
+            { code: "STD", pages: "84p", size: "2.4 MB", file: "ramstone-std.pdf" },
+            { code: "SPMP", pages: "61p", size: "2.7 MB", file: "ramstone-spmp.pdf" },
             { code: "MOA", pages: "8p", size: "244 KB", file: "ramstone-moa.pdf" },
           ].map((item) => (
             <a

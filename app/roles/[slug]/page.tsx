@@ -59,7 +59,7 @@ function touchpointMeta(docSlug: string) {
 
 export default function RoleDetailPage({ params }: PageProps) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto w-full max-w-none px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Suspense fallback={<DetailSkeleton label="Loading role playbook" />}>
         <RoleContent params={params} />
       </Suspense>
@@ -99,34 +99,32 @@ async function RoleContent({ params }: PageProps) {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
         <div className="min-w-0">
-          <header className="border-border border-b pb-8">
-            <div className="flex items-center gap-3">
-              <span className="border-primary/20 bg-primary/10 text-primary flex size-12 items-center justify-center rounded-2xl border">
-                <RoleIcon role={role.slug} className="size-6" />
-              </span>
-              <div>
-                <Badge variant="outline">Role playbook</Badge>
-                <p className="text-muted-foreground mt-1 text-xs font-medium tracking-[0.1em] uppercase">
-                  {role.short}
-                </p>
-              </div>
-            </div>
-
-            <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+          <header className="border-border-strong border-b-2 pb-8">
+            <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
               {role.name}
             </h1>
             <p className="text-muted-foreground mt-3 max-w-2xl text-lg leading-relaxed">
               {role.mission}
             </p>
 
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <span className="border-border bg-muted text-primary flex size-8 items-center justify-center rounded-md border">
+                <RoleIcon role={role.slug} className="size-4" />
+              </span>
+              <Badge variant="secondary">Role Playbook</Badge>
+              <span className="text-muted-foreground font-mono text-xs">
+                {role.short}
+              </span>
+            </div>
+
             <div className="mt-6 flex flex-wrap gap-2">
-              <Button asChild className="rounded-full">
+              <Button asChild>
                 <Link href="/standards">
                   <FileText aria-hidden="true" className="size-4" />
                   Open the standards track
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="rounded-full">
+              <Button asChild variant="outline">
                 <Link href="/templates">
                   <ListChecks aria-hidden="true" className="size-4" />
                   Browse templates

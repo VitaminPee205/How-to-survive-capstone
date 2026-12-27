@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Modern Developer Docs Portal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #FFFFFF; color: #0F172A; font-family: 'Inter', sans-serif;
+    display: grid; grid-template-rows: 64px 1fr;
+  }
+  header {
+    border-bottom: 1px solid #E2E8F0; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .search {
+    background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 8px;
+    padding: 8px 16px; width: 340px; font-size: 13px; color: #64748B;
+    display: flex; justify-content: space-between;
+  }
+  .shell { display: grid; grid-template-columns: 268px 1fr; height: 100%; }
+  aside {
+    background: #F8FAFC; border-right: 1px solid #E2E8F0; padding: 28px 20px;
+  }
+  .nav-group { font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 8px; }
+  .nav-item { padding: 8px 12px; border-radius: 6px; font-size: 14px; color: #334155; }
+  .nav-item.active { background: #EFF6FF; color: #2563EB; font-weight: 600; }
+  main { padding: 48px 64px; }
+  .badge {
+    display: inline-block; background: #EFF6FF; color: #2563EB;
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  }
+  h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.025em; margin-top: 14px; }
+  .lead { font-size: 18px; line-height: 1.65; color: #475569; max-width: 64ch; margin-top: 14px; }
+  .cards {
+    margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  }
+  .card {
+    border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px; background: #FFFFFF;
+  }
+  .card h3 { font-size: 22px; font-weight: 700; margin-top: 8px; }
+  .card p { font-size: 14px; color: #64748B; margin-top: 6px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="width:28px;height:28px;border-radius:7px;background:#2563EB;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-weight:700;">C</span>
+      <strong style="font-size:16px;">Capstone Survival Guide</strong>
+      <span class="badge">SCC IT Edition</span>
+    </div>
+    <div class="search"><span>Search 18 guides, SRS, UML...</span><span>Ctrl K</span></div>
+  </header>
+  <div class="shell">
+    <aside>
+      <div class="nav-group" style="margin-top:0;">Overview</div>
+      <div class="nav-item active">Start Here</div>
+      <div class="nav-item">Phase Roadmap</div>
+      <div class="nav-item">Readiness Quiz</div>
+      <div class="nav-group">SCC BSIT Track</div>
+      <div class="nav-item">SCC SRS Structure</div>
+      <div class="nav-item">Term Timeline</div>
+      <div class="nav-item">RAMSTONE PDFs (5)</div>
+      <div class="nav-group">IEEE Standards</div>
+      <div class="nav-item">Traceability Matrix</div>
+      <div class="nav-item">Role Playbooks</div>
+    </aside>
+    <main>
+      <span class="badge">Documentation Hub</span>
+      <h1>Survive capstone. Defend with confidence.</h1>
+      <p class="lead">Practical guides, role playbooks, UML diagrams, and a complete 5-document BSIT specimen archive from proposal to panel defense.</p>
+      <div class="cards">
+        <div class="card"><span class="badge">01 · Plan</span><h3>Scope &amp; Proposal</h3><p>Validate a real problem, cut scope to an MVP, and draft your MOA &amp; objectives.</p></div>
+        <div class="card"><span class="badge">02 · Build</span><h3>Stack, Git &amp; Roles</h3><p>Assign PM, Developer, and QA responsibilities with free student-friendly tools.</p></div>
+        <div class="card"><span class="badge">03 · Document</span><h3>SRS, SDD, SPMP &amp; STD</h3><p>Download all 5 RAMSTONE PDFs (326 pages) with SCC formatting checklists.</p></div>
+        <div class="card"><span class="badge">04 · Defend</span><h3>Demo &amp; Panel Q&amp;A</h3><p>Rehearse a 5-minute demo script, backup video, and 30 panel questions.</p></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+

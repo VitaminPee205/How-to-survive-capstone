@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, HelpCircle } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { faqItems } from "@/content/faq";
 
 export const metadata: Metadata = {
@@ -32,12 +31,8 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <HelpCircle aria-hidden="true" className="size-3" />
-          Questions students actually ask
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
           Capstone FAQ
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
@@ -46,11 +41,11 @@ export default function FaqPage() {
         </p>
       </div>
 
-      <div className="divide-border border-border bg-card mt-8 divide-y rounded-2xl border">
+      <div className="divide-border border-border bg-card mt-8 divide-y rounded-xl border">
         {faqItems.map((item) => (
           <details key={item.question} className="group px-5 py-4">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left">
-              <span className="leading-snug font-medium">{item.question}</span>
+              <span className="leading-snug font-bold">{item.question}</span>
               <ChevronDown
                 aria-hidden="true"
                 className="text-muted-foreground mt-0.5 size-4 shrink-0 transition-transform group-open:rotate-180"
@@ -63,14 +58,14 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="border-border bg-muted/40 mt-10 flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t-primary border-border bg-card mt-10 flex flex-col gap-3 border border-t-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted-foreground text-sm">
           Still stuck on a specific phase? The roadmap is more useful than a general
           answer.
         </p>
         <Link
           href="/roadmap"
-          className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+          className="text-primary inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
         >
           Open the roadmap
           <ArrowRight aria-hidden="true" className="size-3.5" />

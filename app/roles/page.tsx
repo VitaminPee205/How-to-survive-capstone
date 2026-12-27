@@ -42,29 +42,32 @@ export const metadata: Metadata = {
 
 export default function RolesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
           Three hats, one project
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
           One student may wear two hats on a small team, and that is normal—just assign a
           primary owner for every role so no document or test stays unowned.
         </p>
       </div>
 
-      {/* PRIMARY ACTION FIRST: Pick Your Hat (3 Role Playbook Cards) */}
+      {/* PRIMARY ACTION FIRST: Pick Your Hat (3 Role Playbook Sheets) */}
       <section className="mt-8" aria-labelledby="choose-hat-heading">
-        <h2 id="choose-hat-heading" className="font-serif text-2xl font-semibold">
+        <h2 id="choose-hat-heading" className="font-display text-2xl font-extrabold">
           Pick your hat
         </h2>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
-          {rolePlaybooks.map((role) => (
+          {rolePlaybooks.map((role, idx) => (
             <Link
               key={role.slug}
               href={`/roles/${role.slug}`}
-              className="group border-border bg-card hover:border-primary/40 focus-visible:ring-ring focus-visible:ring-offset-background flex h-full flex-col rounded-2xl border p-5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className={
+                "bindery-tab-slide group border-border bg-card hover:border-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex h-full flex-col border border-t-4 p-5 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none " +
+                (idx === 1 ? "border-t-coral" : "border-t-primary")
+              }
             >
               <div className="flex items-center gap-3">
                 <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">

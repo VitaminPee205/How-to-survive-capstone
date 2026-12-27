@@ -7,27 +7,31 @@ type CalloutType = "note" | "tip" | "warning" | "reality";
 
 const calloutStyles: Record<
   CalloutType,
-  { container: string; icon: typeof Info; label: string }
+  { container: string; header: string; icon: typeof Info; label: string }
 > = {
   note: {
-    container: "border-border bg-muted/50",
+    container: "border-border bg-background",
+    header: "text-foreground",
     icon: Info,
-    label: "Note",
+    label: "Field Note",
   },
   tip: {
-    container: "border-primary/25 bg-primary/5",
+    container: "border-primary/30 bg-secondary/55",
+    header: "text-secondary-foreground",
     icon: Lightbulb,
-    label: "Tip",
+    label: "Practical Tip",
   },
   warning: {
-    container: "border-phase-document/30 bg-phase-document/5",
+    container: "border-phase-document/35 bg-phase-document/8",
+    header: "text-phase-document",
     icon: AlertTriangle,
-    label: "Watch out",
+    label: "Watch Out",
   },
   reality: {
-    container: "border-phase-defend/25 bg-phase-defend/5",
+    container: "border-coral/35 bg-coral-wash",
+    header: "text-accent-foreground",
     icon: Target,
-    label: "Reality check",
+    label: "Reality Check",
   },
 };
 
@@ -45,13 +49,18 @@ export function Callout({
 
   return (
     <aside
-      className={cn("not-prose my-6 rounded-2xl border p-4 sm:p-5", style.container)}
+      className={cn("not-prose my-6 rounded-xl border p-4 sm:p-5", style.container)}
     >
-      <p className="text-foreground/70 flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
+      <p
+        className={cn(
+          "flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] uppercase",
+          style.header,
+        )}
+      >
         <Icon aria-hidden="true" className="size-3.5" />
         {title ?? style.label}
       </p>
-      <div className="text-foreground/90 [&_a]:text-primary mt-2 text-sm leading-relaxed [&_a]:font-medium [&_a]:underline [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+      <div className="text-foreground/95 [&_a]:text-primary mt-2 text-sm leading-relaxed [&_a]:font-semibold [&_a]:underline [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
         {children}
       </div>
     </aside>

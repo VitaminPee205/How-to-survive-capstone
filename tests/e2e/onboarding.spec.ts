@@ -60,7 +60,7 @@ test("non-SCC schools get the general edition content", async ({ page }) => {
   await dialog.getByRole("button", { name: "Continue" }).click();
 
   await expect(
-    page.getByRole("heading", { name: "Documents that make the work auditable" }),
+    page.getByRole("heading", { name: "Documents your panel can verify" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {

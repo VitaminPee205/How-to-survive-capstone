@@ -32,7 +32,6 @@ export function AccountSignOut() {
       variant="outline"
       onClick={handleSignOut}
       disabled={loading}
-      className="rounded-full"
     >
       {loading ? "Signing out..." : "Sign out"}
     </Button>

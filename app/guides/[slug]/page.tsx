@@ -21,10 +21,18 @@ import {
   getRelatedGuides,
   toGuideSummary,
 } from "@/lib/content";
-import { formatDate } from "@/lib/utils";
+import type { Phase } from "@/lib/types";
+import { cn, formatDate } from "@/lib/utils";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+};
+
+const phaseTopBar: Record<Phase, string> = {
+  plan: "border-t-phase-plan",
+  build: "border-t-phase-build",
+  document: "border-t-phase-document",
+  defend: "border-t-phase-defend",
 };
 
 export function generateStaticParams() {
@@ -57,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default function GuidePage({ params }: PageProps) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto w-full max-w-none px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Suspense fallback={<DetailSkeleton label="Loading guide" />}>
         <GuideContent params={params} />
       </Suspense>
@@ -99,8 +107,8 @@ async function GuideContent({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-xs">
           <li>
             <Link href="/" className="hover:text-foreground">
               Home
@@ -113,65 +121,77 @@ async function GuideContent({ params }: PageProps) {
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-foreground/80 truncate" aria-current="page">
+          <li className="text-foreground truncate font-semibold" aria-current="page">
             {guide.title}
           </li>
         </ol>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10">
         <div className="min-w-0">
-          <header className="border-border border-b pb-6">
-            <div className="text-muted-foreground flex flex-wrap items-center gap-2.5 text-xs">
-              <Badge variant={guide.phase}>{phaseMeta[guide.phase].name}</Badge>
-              <span className="inline-flex items-center gap-1.5">
-                <PillarIcon pillar={guide.pillar} className="size-3.5" />
-                {pillarMeta[guide.pillar].name}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock aria-hidden="true" className="size-3.5" />
-                {guide.readingTime} min read
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <Calendar aria-hidden="true" className="size-3.5" />
-                {formatDate(guide.updated)}
-              </span>
-              <BookmarkButton slug={guide.slug} title={guide.title} className="ml-auto" />
+          {/* Cleared Reading Sanctuary Sheet */}
+          <article
+            className={cn(
+              "border-border bg-card border border-t-4 p-5 sm:p-8 lg:p-10",
+              phaseTopBar[guide.phase],
+            )}
+          >
+            <header className="border-border-strong border-b-2 pb-6">
+              <h1 className="max-w-2xl font-display text-3xl leading-[1.06] font-black tracking-tight sm:text-4xl lg:text-[2.75rem]">
+                {guide.title}
+              </h1>
+
+              <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">
+                {guide.description}
+              </p>
+
+              <div className="border-border text-muted-foreground mt-5 flex flex-wrap items-center gap-2.5 border-t border-dashed pt-4 text-xs">
+                <Badge variant={guide.phase}>{phaseMeta[guide.phase].name}</Badge>
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <PillarIcon pillar={guide.pillar} className="text-primary size-3.5" />
+                  {pillarMeta[guide.pillar].name}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1 font-mono">
+                  <Clock aria-hidden="true" className="size-3.5" />
+                  {guide.readingTime} min read
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1 font-mono">
+                  <Calendar aria-hidden="true" className="size-3.5" />
+                  {formatDate(guide.updated)}
+                </span>
+                <BookmarkButton
+                  slug={guide.slug}
+                  title={guide.title}
+                  className="ml-auto"
+                />
+              </div>
+            </header>
+
+            <MobileGuideToc headings={guide.headings} />
+
+            <GuideFlow headings={guide.headings} phase={guide.phase} />
+
+            <div className="prose mt-8">
+              <MdxContent source={guide.content} />
             </div>
-
-            <h1 className="mt-4 max-w-2xl font-serif text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem]">
-              {guide.title}
-            </h1>
-
-            <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">
-              {guide.description}
-            </p>
-          </header>
-
-          <MobileGuideToc headings={guide.headings} />
-
-          <GuideFlow headings={guide.headings} phase={guide.phase} />
-
-          <div className="prose mt-8">
-            <MdxContent source={guide.content} />
-          </div>
+          </article>
 
           <nav
             aria-label="Guide navigation"
-            className="border-border mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2"
+            className="mt-8 grid gap-3 sm:grid-cols-2"
           >
             {previous ? (
               <Link
                 href={`/guides/${previous.slug}`}
-                className="group border-border bg-card hover:border-primary/30 rounded-2xl border p-4 transition-colors"
+                className="group border-border bg-card hover:border-foreground rounded-xl border p-4 transition-colors"
               >
-                <span className="text-muted-foreground inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.12em] uppercase">
+                <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase">
                   <ArrowLeft aria-hidden="true" className="size-3" />
-                  Previous
+                  Previous Guide
                 </span>
-                <span className="group-hover:text-primary mt-1.5 block font-serif text-base font-semibold">
+                <span className="group-hover:text-primary mt-1.5 block font-display text-base font-bold">
                   {previous.title}
                 </span>
               </Link>
@@ -181,13 +201,13 @@ async function GuideContent({ params }: PageProps) {
             {next ? (
               <Link
                 href={`/guides/${next.slug}`}
-                className="group border-border bg-card hover:border-primary/30 rounded-2xl border p-4 text-right transition-colors"
+                className="group border-border bg-card hover:border-foreground rounded-xl border p-4 text-right transition-colors"
               >
-                <span className="text-muted-foreground inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.12em] uppercase">
-                  Next
+                <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase">
+                  Next Guide
                   <ArrowRight aria-hidden="true" className="size-3" />
                 </span>
-                <span className="group-hover:text-primary mt-1.5 block font-serif text-base font-semibold">
+                <span className="group-hover:text-primary mt-1.5 block font-display text-base font-bold">
                   {next.title}
                 </span>
               </Link>
@@ -198,7 +218,10 @@ async function GuideContent({ params }: PageProps) {
 
           {related.length > 0 && (
             <section className="mt-12" aria-labelledby="related-heading">
-              <h2 id="related-heading" className="font-serif text-2xl font-semibold">
+              <h2
+                id="related-heading"
+                className="font-display text-2xl font-extrabold tracking-tight"
+              >
                 Related guides
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

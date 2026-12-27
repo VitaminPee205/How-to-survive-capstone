@@ -84,9 +84,9 @@ export function ProfileSettingsForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-border bg-card rounded-3xl border p-6 shadow-sm"
+      className="border-border bg-card rounded-xl border p-6"
     >
-      <h2 className="font-serif text-xl font-semibold">Profile details</h2>
+      <h2 className="font-display text-xl font-extrabold">Profile details</h2>
       <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
         This is what appears on your profile. Your email comes from your sign-in and
         cannot be changed here.
@@ -150,7 +150,7 @@ export function ProfileSettingsForm({
         </p>
       ) : null}
 
-      <Button type="submit" disabled={loading} className="mt-5 rounded-full">
+      <Button type="submit" disabled={loading} className="mt-5">
         {loading ? "Saving..." : "Save profile"}
       </Button>
     </form>

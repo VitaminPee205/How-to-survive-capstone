@@ -220,6 +220,31 @@ export function getSearchIndex(): SearchEntry[] {
         "References",
       ],
     },
+    {
+      slug: "sequence-diagram",
+      href: "/diagrams/sequence-diagram",
+      kind: "diagram",
+      title: "Sequence Diagram Reference",
+      description:
+        "How to make a UML sequence diagram for a capstone SDD: lifelines, activation bars, synchronous calls, return messages, alt/loop fragments, a sample SVG, and a defense checklist.",
+      tags: [
+        "diagram",
+        "UML",
+        "sequence diagram",
+        "lifeline",
+        "activation bar",
+        "combined fragment",
+        "alt",
+        "message",
+        "SDD",
+      ],
+      headings: [
+        "Sequence diagram specimen",
+        "Notation & drawing steps",
+        "Defense-ready checklist",
+        "Common mistakes",
+      ],
+    },
   ];
 
   const standards: SearchEntry[] = standardsDocs.map((doc) => ({

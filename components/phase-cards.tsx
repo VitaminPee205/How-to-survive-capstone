@@ -1,62 +1,87 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { PhaseIcon } from "@/components/content-icons";
 import { phaseMeta } from "@/content/phases";
 import type { Phase } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const phaseOrder: Phase[] = ["plan", "build", "document", "defend"];
 
+const phaseCardstock: Record<
+  Phase,
+  { tab: string; topBorder: string; gate: string }
+> = {
+  plan: {
+    tab: "bg-primary text-primary-foreground border-primary",
+    topBorder: "border-t-primary",
+    gate: "MOA & Title Defense",
+  },
+  build: {
+    tab: "bg-phase-build text-white border-phase-build dark:text-slate-950",
+    topBorder: "border-t-phase-build",
+    gate: "MVP & Sprint PRs",
+  },
+  document: {
+    tab: "bg-phase-document text-white border-phase-document dark:text-slate-950",
+    topBorder: "border-t-phase-document",
+    gate: "SRS, SDD, SPMP & STD",
+  },
+  defend: {
+    tab: "bg-coral text-coral-foreground border-coral",
+    topBorder: "border-t-coral",
+    gate: "Demo & Oral Defense",
+  },
+};
+
 export function PhaseCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {phaseOrder.map((phaseId) => {
         const meta = phaseMeta[phaseId];
+        const stock = phaseCardstock[phaseId];
 
         return (
           <Link
             key={phaseId}
             href={`/roadmap#phase-${phaseId}`}
-            className="group border-border bg-card hover:border-primary/40 focus-visible:ring-ring focus-visible:ring-offset-background relative flex flex-col overflow-hidden rounded-2xl border p-5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group focus-visible:ring-ring focus-visible:ring-offset-background relative flex flex-col focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
+            {/* Protruding cardstock divider tab */}
             <div
               className={cn(
-                "absolute inset-x-0 top-0 h-0.5",
-                phaseId === "plan" && "bg-phase-plan",
-                phaseId === "build" && "bg-phase-build",
-                phaseId === "document" && "bg-phase-document",
-                phaseId === "defend" && "bg-phase-defend",
+                "inline-flex w-fit items-center gap-2 rounded-t-md border border-b-0 px-3 py-1 font-mono text-[11px] font-bold tracking-[0.08em] uppercase",
+                stock.tab,
               )}
-            />
-            <div className="flex items-center justify-between">
-              <span
-                className={cn(
-                  "flex size-9 items-center justify-center rounded-xl border",
-                  phaseId === "plan" &&
-                    "border-phase-plan/25 bg-phase-plan/10 text-phase-plan",
-                  phaseId === "build" &&
-                    "border-phase-build/25 bg-phase-build/10 text-phase-build",
-                  phaseId === "document" &&
-                    "border-phase-document/25 bg-phase-document/10 text-phase-document",
-                  phaseId === "defend" &&
-                    "border-phase-defend/25 bg-phase-defend/10 text-phase-defend",
-                )}
-              >
-                <PhaseIcon phase={phaseId} className="size-4" />
-              </span>
-              <span className="text-muted-foreground font-mono text-xs">
-                0{meta.order}
-              </span>
+            >
+              <span>0{meta.order}</span>
+              <span>{meta.name}</span>
             </div>
 
-            <h3 className="group-hover:text-primary mt-3.5 font-serif text-xl font-semibold transition-colors">
-              {meta.name}
-            </h3>
-            <p className="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
-              {meta.tagline}
-            </p>
+            <div
+              className={cn(
+                "bindery-tab-slide border-border bg-card group-hover:border-foreground flex flex-1 flex-col justify-between border border-t-4 p-5 group-hover:-translate-y-0.5",
+                stock.topBorder,
+              )}
+            >
+              <div>
+                <h3 className="group-hover:text-primary font-display text-xl font-extrabold tracking-tight transition-colors">
+                  {meta.name}
+                </h3>
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  {meta.tagline}
+                </p>
+              </div>
+
+              <div className="border-border text-muted-foreground mt-5 flex items-center justify-between border-t border-dashed pt-3 font-mono text-[11px] font-semibold">
+                <span>{stock.gate}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="text-primary size-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </div>
+            </div>
           </Link>
         );
       })}

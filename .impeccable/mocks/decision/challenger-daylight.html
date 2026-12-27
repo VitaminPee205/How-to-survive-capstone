@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Section-Cut Studio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,800;1,600&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #1E2024; color: #1E2024; font-family: 'Onest', sans-serif;
+    display: grid; grid-template-columns: 270px 1fr;
+    grid-template-rows: 76px 1fr;
+  }
+  .lintel {
+    grid-column: 1 / -1; background: #1E2024; color: #F6F5F0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; border-bottom: 4px solid #E5A93B;
+  }
+  .poche-wall {
+    background: #1E2024; color: #F6F5F0; padding: 32px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .chamber-nav { display: flex; flex-direction: column; gap: 10px; }
+  .c-link {
+    padding: 14px 16px; border-left: 3px solid #3B556D;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8CDD5;
+  }
+  .c-link.sun {
+    background: #E5A93B; color: #1E2024; border-left-color: #FFFFFF; font-weight: 700;
+  }
+  .limewash {
+    background: #F6F5F0; display: grid; grid-template-rows: 1fr 220px;
+  }
+  .upper-room {
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    border-bottom: 10px solid #1E2024;
+  }
+  .sun-room {
+    padding: 48px 52px;
+    background: linear-gradient(108deg, #FFFDF7 0%, #FBF0D9 68%, #F6F5F0 100%);
+  }
+  h1 {
+    font-family: 'Archivo', sans-serif; font-size: 56px; font-weight: 800;
+    line-height: 1.02; letter-spacing: -0.025em;
+  }
+  .lead { margin-top: 18px; font-size: 18px; line-height: 1.65; color: #343840; max-width: 54ch; }
+  .shade-room {
+    border-left: 10px solid #1E2024; padding: 38px 36px; background: #ECECE6;
+  }
+  .lower-chambers {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+  }
+  .vault {
+    padding: 22px 24px; border-right: 6px solid #1E2024; background: #F6F5F0;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .vault:last-child { border-right: 0; }
+  .vault.lit { background: #FDF3DC; border-top: 5px solid #E5A93B; }
+</style>
+</head>
+<body>
+  <header class="lintel">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <strong style="font-family:'Archivo';font-size:22px;letter-spacing:-0.01em;">CAPSTONE SURVIVAL GUIDE</strong>
+      <span style="font-family:'JetBrains Mono';font-size:12px;color:#E5A93B;">SECTION A-A · SCC IT EDITION</span>
+    </div>
+    <div style="font-family:'JetBrains Mono';font-size:12px;display:flex;gap:26px;color:#D5D7DC;">
+      <span>ROADMAP</span><span>18 GUIDES</span><span>STANDARDS</span><span>UML DIAGRAMS</span><span>QUIZ</span>
+    </div>
+  </header>
+  <aside class="poche-wall">
+    <div>
+      <div style="font-family:'JetBrains Mono';font-size:11px;color:#E5A93B;margin-bottom:16px;">SEMESTER SECTION CUT</div>
+      <div class="chamber-nav">
+        <div class="c-link sun">08:00 · ROOM 01 PLAN</div>
+        <div class="c-link">11:00 · ROOM 02 BUILD</div>
+        <div class="c-link">14:00 · ROOM 03 DOCUMENT</div>
+        <div class="c-link">17:00 · ROOM 04 DEFEND</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #383C44;padding-top:18px;font-size:13px;color:#AEB4BE;line-height:1.5;">
+      Active light marks your current week's deliverable chamber.
+    </div>
+  </aside>
+  <main class="limewash">
+    <section class="upper-room">
+      <div class="sun-room">
+        <div style="font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:#9A6700;margin-bottom:14px;">ACTIVE CHAMBER · PROPOSAL TO SRS</div>
+        <h1>One clear room at a time through capstone.</h1>
+        <p class="lead">Heavy section walls keep scope creep out while luminous reading rooms hold the 18 practical guides, role playbooks, and SCC BSIT templates you need this week.</p>
+        <div style="margin-top:28px;display:flex;gap:14px;">
+          <span style="background:#1E2024;color:#F6F5F0;padding:14px 24px;font-weight:700;font-size:15px;">Enter SCC Edition →</span>
+          <span style="border:2px solid #1E2024;padding:14px 22px;font-weight:700;font-size:15px;">Take Readiness Quiz</span>
+        </div>
+      </div>
+      <div class="shade-room">
+        <div style="font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:#3B556D;margin-bottom:16px;">ESSENTIAL READINGS</div>
+        <div style="padding:12px 0;border-bottom:1px solid #CFD0C8;"><strong style="font-size:17px;">Scoping to an MVP</strong><div style="font-size:13px;color:#555;">6 min · Cut line &amp; user interviews</div></div>
+        <div style="padding:12px 0;border-bottom:1px solid #CFD0C8;"><strong style="font-size:17px;">SCC SRS Skeleton</strong><div style="font-size:13px;color:#555;">10 min · Signatures &amp; use-case rules</div></div>
+        <div style="padding:12px 0;"><strong style="font-size:17px;">Panel Q&amp;A Bank</strong><div style="font-size:13px;color:#555;">9 min · 30 defense answer frames</div></div>
+      </div>
+    </section>
+    <section class="lower-chambers">
+      <div class="vault"><span style="font-family:'JetBrains Mono';font-size:11px;color:#3B556D;">SPECIMEN 01</span><strong style="font-family:'Archivo';font-size:28px;">MOA</strong><span style="font-size:13px;">8 pages · Client agreement</span></div>
+      <div class="vault lit"><span style="font-family:'JetBrains Mono';font-size:11px;color:#9A6700;">SPECIMEN 02 · LIT</span><strong style="font-family:'Archivo';font-size:28px;">SRS</strong><span style="font-size:13px;">56 pages · SCC requirements</span></div>
+      <div class="vault"><span style="font-family:'JetBrains Mono';font-size:11px;color:#3B556D;">SPECIMEN 03</span><strong style="font-family:'Archivo';font-size:28px;">SDD</strong><span style="font-size:13px;">117 pages · Roman footer</span></div>
+      <div class="vault"><span style="font-family:'JetBrains Mono';font-size:11px;color:#3B556D;">SPECIMEN 04</span><strong style="font-family:'Archivo';font-size:28px;">SPMP</strong><span style="font-size:13px;">61 pages · Team schedule</span></div>
+      <div class="vault"><span style="font-family:'JetBrains Mono';font-size:11px;color:#3B556D;">SPECIMEN 05</span><strong style="font-family:'Archivo';font-size:28px;">STD</strong><span style="font-size:13px;">84 pages · QA test cases</span></div>
+    </section>
+  </main>
+</body>
+</html>
+

@@ -25,23 +25,11 @@ export function UseCaseDiagramSample() {
   const [activeView, setActiveView] = useState<"svg" | "jpg">("svg");
 
   return (
-    <div className="border-border bg-card/60 rounded-3xl border p-5 shadow-xs sm:p-7">
+    <div className="border-t-primary border-border bg-card border border-t-4 p-5 sm:p-7">
       {/* Header section */}
       <div className="border-border flex flex-col gap-3 border-b pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              variant="outline"
-              className="border-primary/30 bg-primary/5 text-primary gap-1.5 font-mono text-xs"
-            >
-              <Workflow aria-hidden="true" className="size-3.5" />
-              ISO/IEC/IEEE 29148 Standard
-            </Badge>
-            <Badge variant="secondary" className="font-mono text-[10px]">
-              Figure 2 Specimen
-            </Badge>
-          </div>
-          <h2 className="mt-2.5 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
             Master Use Case Diagram Specimen &amp; Blueprint
           </h2>
           <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
@@ -51,11 +39,18 @@ export function UseCaseDiagramSample() {
               &lt;&lt;include&gt;&gt;
             </code>{" "}
             flows, and conditional{" "}
-            <code className="font-mono font-semibold text-amber-600 dark:text-amber-400">
+            <code className="text-coral font-mono font-semibold">
               &lt;&lt;extend&gt;&gt;
             </code>{" "}
             branches ready for capstone defense.
           </p>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            <Badge variant="secondary">
+              <Workflow aria-hidden="true" className="size-3.5" />
+              ISO/IEC/IEEE 29148 Standard
+            </Badge>
+            <Badge variant="outline">Figure 2 Specimen</Badge>
+          </div>
         </div>
 
         {/* View Switcher Tabs */}
@@ -183,9 +178,9 @@ export function UseCaseDiagramSample() {
 
       {/* Anatomy Callout Legend */}
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="border-border bg-card rounded-2xl border p-4">
+        <div className="border-border bg-card rounded-xl border p-4">
           <div className="text-foreground flex items-center gap-2 text-xs font-semibold">
-            <span className="flex size-6 items-center justify-center rounded-lg bg-slate-100 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="bg-muted text-foreground flex size-6 items-center justify-center rounded-md font-mono text-[11px] font-bold">
               01
             </span>
             System Boundary
@@ -196,9 +191,9 @@ export function UseCaseDiagramSample() {
           </p>
         </div>
 
-        <div className="border-border bg-card rounded-2xl border p-4">
+        <div className="border-border bg-card rounded-xl border p-4">
           <div className="text-foreground flex items-center gap-2 text-xs font-semibold">
-            <span className="flex size-6 items-center justify-center rounded-lg bg-blue-100 font-mono text-[11px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+            <span className="bg-secondary text-secondary-foreground flex size-6 items-center justify-center rounded-md font-mono text-[11px] font-bold">
               02
             </span>
             Primary &amp; Secondary Actors
@@ -211,31 +206,31 @@ export function UseCaseDiagramSample() {
           </p>
         </div>
 
-        <div className="border-border bg-card rounded-2xl border p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
-            <span className="flex size-6 items-center justify-center rounded-lg bg-blue-100 font-mono text-[11px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+        <div className="border-border bg-card rounded-xl border p-4">
+          <div className="text-primary flex items-center gap-2 text-xs font-semibold">
+            <span className="bg-secondary text-secondary-foreground flex size-6 items-center justify-center rounded-md font-mono text-[11px] font-bold">
               03
             </span>
             &lt;&lt;include&gt;&gt; (Mandatory)
           </div>
           <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
             Arrow points{" "}
-            <span className="text-foreground font-semibold">Base ➔ Included</span>. Base
+            <span className="text-foreground font-semibold">Base → Included</span>. Base
             cannot complete without executing the included case (
             <code className="font-mono text-[11px]">Validate Cart</code>).
           </p>
         </div>
 
-        <div className="border-border bg-card rounded-2xl border p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400">
-            <span className="flex size-6 items-center justify-center rounded-lg bg-amber-100 font-mono text-[11px] text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+        <div className="border-border bg-card rounded-xl border p-4">
+          <div className="text-phase-document flex items-center gap-2 text-xs font-semibold">
+            <span className="bg-phase-document/15 text-phase-document flex size-6 items-center justify-center rounded-md font-mono text-[11px] font-bold">
               04
             </span>
             &lt;&lt;extend&gt;&gt; (Conditional)
           </div>
           <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
             Arrow points{" "}
-            <span className="text-foreground font-semibold">Extension ➔ Base</span>.
+            <span className="text-foreground font-semibold">Extension → Base</span>.
             Executes only when an explicit condition occurs (
             <code className="font-mono text-[11px]">[Valid Voucher Code]</code>).
           </p>
@@ -244,18 +239,10 @@ export function UseCaseDiagramSample() {
 
       {/* Comprehensive "How to Diagram It" Educational Guide */}
       <div className="border-border mt-10 border-t pt-8">
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="font-mono text-xs">
-            Step-by-Step Tutorial
-          </Badge>
-          <span className="text-muted-foreground text-xs">
-            · Recommended for Capstone 1 Defenses
-          </span>
-        </div>
-        <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight">
+        <h3 className="font-display text-2xl font-extrabold tracking-tight">
           How to Construct a Defense-Grade Use Case Diagram
         </h3>
-        <p className="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
           Follow this 5-step engineering standard to avoid panel objections, prevent CRUD
           explosion, and guarantee consistency across the SRS.
         </p>
@@ -282,7 +269,7 @@ export function UseCaseDiagramSample() {
                   </span>{" "}
                   Everything inside the rectangle is software your team will write and
                   deploy. Everything outside is an external actor.{" "}
-                  <span className="font-medium text-amber-600 dark:text-amber-400">
+                  <span className="text-phase-document font-semibold">
                     Never draw a user, mobile device, or external cloud gateway inside the
                     boundary box.
                   </span>
@@ -330,15 +317,15 @@ export function UseCaseDiagramSample() {
                     </span>
                     <span className="text-muted-foreground mt-1 block">
                       Supporting systems, payment rails, or administrative monitors (e.g.,{" "}
-                      <code className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                      <code className="text-phase-build font-mono font-semibold">
                         Payment Gateway API
                       </code>
                       ,{" "}
-                      <code className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                      <code className="text-phase-build font-mono font-semibold">
                         SMS Dispatcher
                       </code>
                       ,{" "}
-                      <code className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                      <code className="text-phase-build font-mono font-semibold">
                         Administrator
                       </code>
                       ).
@@ -452,8 +439,8 @@ export function UseCaseDiagramSample() {
 
                 <div className="mt-4 grid gap-4 text-xs md:grid-cols-2">
                   {/* Include Card */}
-                  <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-900/50 dark:bg-blue-950/20">
-                    <div className="flex items-center gap-2 font-mono font-semibold text-blue-700 dark:text-blue-300">
+                  <div className="border-primary/30 bg-secondary/45 rounded-xl border p-4">
+                    <div className="text-primary flex items-center gap-2 font-mono font-semibold">
                       <GitBranch className="size-4" />
                       &lt;&lt;include&gt;&gt; (Mandatory Sub-flow)
                     </div>
@@ -467,8 +454,8 @@ export function UseCaseDiagramSample() {
                       <li>
                         <strong className="text-foreground">Arrow Direction:</strong>{" "}
                         Dashed line with open arrowhead pointing{" "}
-                        <span className="font-semibold text-blue-600 dark:text-blue-400">
-                          Base ➔ Included
+                        <span className="text-primary font-semibold">
+                          Base → Included
                         </span>
                         .
                       </li>
@@ -477,11 +464,11 @@ export function UseCaseDiagramSample() {
                         <code className="text-foreground font-mono font-semibold">
                           Place Order
                         </code>{" "}
-                        ➔{" "}
-                        <code className="font-mono font-semibold text-blue-600">
+                        →{" "}
+                        <code className="text-primary font-mono font-semibold">
                           &lt;&lt;include&gt;&gt;
                         </code>{" "}
-                        ➔{" "}
+                        →{" "}
                         <code className="text-foreground font-mono font-semibold">
                           Process Payment
                         </code>
@@ -491,8 +478,8 @@ export function UseCaseDiagramSample() {
                   </div>
 
                   {/* Extend Card */}
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-                    <div className="flex items-center gap-2 font-mono font-semibold text-amber-700 dark:text-amber-300">
+                  <div className="border-phase-document/35 bg-phase-document/8 rounded-xl border p-4">
+                    <div className="text-phase-document flex items-center gap-2 font-mono font-semibold">
                       <GitBranch className="size-4 rotate-180" />
                       &lt;&lt;extend&gt;&gt; (Optional / Conditional)
                     </div>
@@ -507,8 +494,8 @@ export function UseCaseDiagramSample() {
                       <li>
                         <strong className="text-foreground">Arrow Direction:</strong>{" "}
                         Dashed line pointing{" "}
-                        <span className="font-semibold text-amber-600 dark:text-amber-400">
-                          Extension ➔ Base
+                        <span className="text-phase-document font-semibold">
+                          Extension → Base
                         </span>
                         ! Points back to the base case.
                       </li>
@@ -517,11 +504,11 @@ export function UseCaseDiagramSample() {
                         <code className="text-foreground font-mono font-semibold">
                           Apply Promo Voucher
                         </code>{" "}
-                        ➔{" "}
-                        <code className="font-mono font-semibold text-amber-600">
+                        →{" "}
+                        <code className="text-phase-document font-mono font-semibold">
                           &lt;&lt;extend&gt;&gt;
                         </code>{" "}
-                        ➔{" "}
+                        →{" "}
                         <code className="text-foreground font-mono font-semibold">
                           Place Order
                         </code>{" "}
@@ -554,9 +541,9 @@ export function UseCaseDiagramSample() {
       </div>
 
       {/* Downstream Traceability Cascade (The Ripple Effect) */}
-      <div className="border-phase-design/30 bg-phase-design/5 mt-8 rounded-2xl border p-5">
+      <div className="border-t-coral border-border bg-card mt-8 border border-t-4 p-5">
         <div className="flex items-start gap-3">
-          <span className="bg-phase-design/15 text-phase-design flex size-9 shrink-0 items-center justify-center rounded-xl">
+          <span className="border-border bg-muted text-coral flex size-9 shrink-0 items-center justify-center rounded-lg border">
             <Layers aria-hidden="true" className="size-4" />
           </span>
           <div className="min-w-0">
@@ -581,8 +568,8 @@ export function UseCaseDiagramSample() {
                   Pre/Post conditions, and Actor RBAC).
                 </span>
               </div>
-              <div className="border-border bg-card rounded-xl border p-3">
-                <span className="text-phase-design block font-mono font-semibold">
+              <div className="border-border bg-background rounded-lg border p-3">
+                <span className="text-coral block font-mono font-semibold">
                   2. SDD (Architecture)
                 </span>
                 <span className="text-muted-foreground mt-1 block">

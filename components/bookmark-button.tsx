@@ -21,17 +21,17 @@ export function BookmarkButton({
   return (
     <Button
       type="button"
-      variant="outline"
+      variant={saved ? "coral" : "outline"}
       size="sm"
       aria-pressed={saved}
       onClick={() => toggle(slug)}
       title={saved ? `Remove ${title} from saved guides` : `Save ${title}`}
-      className={cn("rounded-full", className)}
+      className={cn(className)}
     >
       {saved ? (
-        <BookmarkCheck aria-hidden="true" className="text-primary size-4" />
+        <BookmarkCheck aria-hidden="true" className="size-3.5" />
       ) : (
-        <Bookmark aria-hidden="true" className="size-4" />
+        <Bookmark aria-hidden="true" className="size-3.5" />
       )}
       <span>{saved ? "Saved" : "Save"}</span>
     </Button>

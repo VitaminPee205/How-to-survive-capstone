@@ -38,9 +38,9 @@ export function NavLinks({ vertical = false }: { vertical?: boolean }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "text-muted-foreground hover:bg-muted hover:text-foreground block rounded-full px-3 py-2 text-sm transition-colors",
+                "text-muted-foreground hover:bg-muted hover:text-foreground block rounded-md px-3 py-1.5 text-sm font-semibold transition-colors",
                 vertical && "px-4 py-3 text-base",
-                active && "bg-muted text-foreground font-medium",
+                active && "bg-primary text-primary-foreground",
               )}
             >
               {item.label}

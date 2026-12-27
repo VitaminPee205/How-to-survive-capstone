@@ -123,16 +123,17 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
           type="button"
           aria-label="Search the site"
           aria-keyshortcuts="Control+K Meta+K"
-          className="border-border bg-card/60 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-9 items-center gap-2 rounded-full border px-3 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="border-border bg-card text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-9 items-center gap-2 rounded-md border px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          <Search aria-hidden="true" className="size-4" />
+          <Search aria-hidden="true" className="size-3.5" />
           <span className="hidden lg:inline">Search the site</span>
         </button>
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="bg-foreground/25 fixed inset-0 z-50 backdrop-blur-sm" />
-        <Dialog.Content className="border-border bg-card fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border shadow-2xl focus:outline-none">
+        <Dialog.Overlay className="bg-foreground/40 fixed inset-0 z-50" />
+        <Dialog.Content className="border-border-strong bg-card fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border-2 shadow-2xl focus:outline-none">
+          <div className="riso-registration-bar h-1.5 w-full" aria-hidden="true" />
           <Dialog.Title className="sr-only">Search the site</Dialog.Title>
           <Dialog.Description className="sr-only">
             Search capstone guides, standards documents, role playbooks
@@ -143,7 +144,7 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
             <div className="border-border flex items-center gap-2 border-b px-4">
               <Search
                 aria-hidden="true"
-                className="text-muted-foreground size-4 shrink-0"
+                className="text-primary size-4 shrink-0"
               />
               <Command.Input
                 autoFocus
@@ -159,9 +160,9 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
                     ? "Search guides, standards, SCC, and roles..."
                     : "Search guides, standards, and roles..."
                 }
-                className="text-foreground placeholder:text-muted-foreground h-14 w-full bg-transparent text-sm outline-none"
+                className="text-foreground placeholder:text-muted-foreground h-13 w-full bg-transparent text-sm outline-none"
               />
-              <kbd className="border-border bg-muted text-muted-foreground hidden rounded border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+              <kbd className="border-border bg-muted text-muted-foreground hidden rounded-sm border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
                 esc
               </kbd>
             </div>
@@ -173,22 +174,22 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
 
               {query.trim().length < 2 && (
                 <Command.Group
-                  heading="Quick links"
-                  className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase"
+                  heading="Quick routes"
+                  className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.1em] [&_[cmdk-group-heading]]:uppercase"
                 >
                   {visibleQuickLinks.map((link) => (
                     <Command.Item
                       key={link.href}
                       value={`quick-${link.href}`}
                       onSelect={() => go(link.href)}
-                      className="data-[selected=true]:bg-muted flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-sm outline-none"
+                      className="data-[selected=true]:bg-secondary data-[selected=true]:text-secondary-foreground flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2.5 text-sm outline-none"
                     >
                       <link.icon
                         aria-hidden="true"
-                        className="text-muted-foreground size-4"
+                        className="text-primary size-4 shrink-0"
                       />
                       <span className="flex-1">
-                        <span className="block font-medium">{link.label}</span>
+                        <span className="block font-semibold">{link.label}</span>
                         <span className="text-muted-foreground block text-xs">
                           {link.description}
                         </span>
@@ -203,19 +204,19 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
               )}
 
               <Command.Group
-                heading={query.trim().length < 2 ? "Pages" : "Results"}
-                className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase"
+                heading={query.trim().length < 2 ? "Index" : "Matches"}
+                className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.1em] [&_[cmdk-group-heading]]:uppercase"
               >
                 {results.map((entry) => (
                   <Command.Item
                     key={`${entry.kind}-${entry.slug}`}
                     value={`${entry.kind}-${entry.slug}`}
                     onSelect={() => go(entry.href)}
-                    className="data-[selected=true]:bg-muted flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2.5 text-sm outline-none"
+                    className="data-[selected=true]:bg-secondary flex cursor-pointer items-start gap-3 rounded-lg px-2.5 py-2.5 text-sm outline-none"
                   >
                     <span
                       className={cn(
-                        "mt-1.5 size-2 shrink-0 rounded-full",
+                        "mt-1.5 size-2 shrink-0 rounded-xs",
                         entry.kind === "guide" &&
                           entry.phase === "plan" &&
                           "bg-phase-plan",
@@ -229,13 +230,13 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
                           entry.phase === "defend" &&
                           "bg-phase-defend",
                         entry.kind === "standard" && "bg-primary",
-                        entry.kind === "role" && "bg-muted-foreground",
-                        entry.kind === "diagram" && "bg-primary/60",
-                        entry.kind === "scc" && "bg-phase-document",
+                        entry.kind === "role" && "bg-coral",
+                        entry.kind === "diagram" && "bg-primary",
+                        entry.kind === "scc" && "bg-coral",
                       )}
                     />
                     <span className="flex-1">
-                      <span className="block leading-snug font-medium">
+                      <span className="block leading-snug font-semibold">
                         {entry.title}
                       </span>
                       <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">
@@ -256,9 +257,9 @@ export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
               </Command.Group>
             </Command.List>
 
-            <div className="border-border text-muted-foreground flex items-center justify-between border-t px-4 py-2.5 text-[11px]">
-              <span>↑↓ navigate · ↵ open · esc close</span>
-              <span className="hidden sm:inline">{visibleEntries.length} pages</span>
+            <div className="border-border bg-muted/60 text-muted-foreground flex items-center justify-between border-t px-4 py-2 font-mono text-[11px]">
+              <span>Arrow keys navigate · Enter opens · Esc closes</span>
+              <span className="hidden sm:inline">{visibleEntries.length} indexed</span>
             </div>
           </Command>
         </Dialog.Content>

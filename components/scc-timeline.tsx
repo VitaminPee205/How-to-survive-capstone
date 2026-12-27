@@ -94,10 +94,10 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
 
   return (
     <div>
-      <div className="border-border bg-card rounded-2xl border p-4 shadow-sm sm:p-5">
+      <div className="border-border-strong bg-card rounded-xl border-2 p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-muted-foreground flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase">
+            <p className="text-muted-foreground flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.12em] uppercase">
               <SlidersHorizontal aria-hidden="true" className="text-primary size-3.5" />
               Filter the timeline
             </p>
@@ -126,7 +126,7 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
             <div>
               <label
                 htmlFor="scc-document-filter"
-                className="text-muted-foreground text-[10px] font-semibold tracking-[0.12em] uppercase"
+                className="text-muted-foreground font-mono text-[10px] font-bold tracking-[0.1em] uppercase"
               >
                 Document
               </label>
@@ -134,7 +134,7 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
                 id="scc-document-filter"
                 value={documentFilter}
                 onChange={(event) => setDocumentFilter(event.target.value)}
-                className="border-border bg-background text-foreground focus:border-primary/50 mt-1 block h-9 rounded-full border px-3 text-sm outline-none"
+                className="border-border bg-background text-foreground focus:border-primary mt-1 block h-9 rounded-md border px-3 text-sm outline-none"
               >
                 <option value="all">All documents</option>
                 {documents.map((document) => (
@@ -146,13 +146,7 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
             </div>
 
             {hasFilters && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={resetFilters}
-                className="rounded-full"
-              >
+              <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
                 <RotateCcw aria-hidden="true" className="size-3.5" />
                 Reset
               </Button>
@@ -160,7 +154,7 @@ export function SccTimeline({ milestones }: { milestones: SccTimelineMilestoneVi
           </div>
         </div>
 
-        <p className="text-muted-foreground mt-3 text-xs" aria-live="polite">
+        <p className="text-muted-foreground mt-3 font-mono text-xs" aria-live="polite">
           Showing {filtered.length} of {milestones.length} milestones.
         </p>
       </div>
@@ -347,10 +341,10 @@ function FilterButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-full border px-3 py-1 text-xs transition-colors",
+        "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
         active
           ? "border-primary bg-primary text-primary-foreground"
-          : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
+          : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground",
       )}
     >
       {label}

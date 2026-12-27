@@ -59,7 +59,7 @@ const STAGE_BANNERS: Record<
     title: string;
     subtitle: string;
     icon: typeof GraduationCap;
-    colorClass: string;
+    topBorder: string;
   }
 > = {
   "sem1-title": {
@@ -68,10 +68,9 @@ const STAGE_BANNERS: Record<
     pill: "Stage 1 · 1st Semester (Title Defense)",
     title: "Forming the Project & Title Defense (Defense 1)",
     subtitle:
-      "Start here: problem discovery, client MOA, and your first committee approval gate.",
+      "Start here: find a real client problem, sign the MOA, and pass your first defense.",
     icon: GraduationCap,
-    colorClass:
-      "border-blue-500/40 bg-blue-500/10 text-blue-800 dark:text-blue-200 shadow-2xs",
+    topBorder: "border-t-phase-plan",
   },
   "sem1-proposal": {
     id: "phase-build",
@@ -79,10 +78,9 @@ const STAGE_BANNERS: Record<
     pill: "Stage 2 · 1st Semester (Proposal Defense)",
     title: "Requirements, Architecture & Proposal Defense (Defense 2)",
     subtitle:
-      "Baseline your SRS, Master Use Case Diagram, SDD, and SPMP to earn clearance for the build.",
+      "Finish your SRS, Use Case Diagram, SDD, and SPMP to get approval to start building.",
     icon: Flag,
-    colorClass:
-      "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 shadow-2xs",
+    topBorder: "border-t-phase-document",
   },
   "sem2-build-final": {
     id: "phase-document",
@@ -90,21 +88,19 @@ const STAGE_BANNERS: Record<
     pill: "Stage 3 · 2nd Semester (Build & Final Defense)",
     title: "Implementation, STD Verification & Final Defense (Defense 3)",
     subtitle:
-      "Deliver working software, executed STD test cases, RTM coverage, UAT sign-off, and final oral defense.",
+      "Build the working system, run your STD tests, match requirements, and pass your final oral defense.",
     icon: Award,
-    colorClass:
-      "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 shadow-2xs",
+    topBorder: "border-t-phase-build",
   },
   "culmination-festival": {
     id: "phase-defend",
     stageId: "culmination-festival",
     pill: "Stage 4 · Post-Defense (Research Festival & Turnover)",
-    title: "The Research Festival, Expo & Institutional Turnover",
+    title: "The Research Festival & Final Submission",
     subtitle:
-      "Clear panel revisions, bind hardbound manuscripts, and present your poster and live booth.",
+      "Finish panel revisions, print your hardbound book, and present your poster and live demo.",
     icon: Trophy,
-    colorClass:
-      "border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200 shadow-2xs",
+    topBorder: "border-t-coral",
   },
 };
 
@@ -204,7 +200,7 @@ export function RoadmapCanvas({
       </div>
 
       {/* ================= CONNECTED DIAGRAM CANVAS ================= */}
-      <div className="paper-grid border-border/70 bg-card/35 relative overflow-hidden rounded-2xl border px-3 py-8 sm:px-6 sm:py-10">
+      <div className="border-border-strong bg-muted/45 relative overflow-hidden rounded-xl border-2 px-3 py-8 sm:px-6 sm:py-10">
         <div className="relative space-y-10 lg:space-y-12">
           {stageGroups.map(({ stageId, banner, levels }, stageIdx) => (
             <section key={stageId} id={banner.id} className="relative scroll-mt-28">
@@ -219,7 +215,7 @@ export function RoadmapCanvas({
                     height="36"
                     viewBox="0 0 24 36"
                     fill="none"
-                    className="text-primary/60"
+                    className="text-primary/70"
                   >
                     <line
                       x1="12"
@@ -241,23 +237,23 @@ export function RoadmapCanvas({
                 </div>
               )}
 
-              {/* Stage Boundary Header Shape (kept clear of spine lines) */}
-              <div className="relative z-10 mb-8 flex flex-col items-center text-center">
-                <div
-                  className={cn(
-                    "inline-flex items-center gap-2 rounded-full border-2 px-4 py-1.5 font-mono text-xs font-bold tracking-wide",
-                    banner.colorClass,
-                  )}
-                >
-                  <banner.icon className="size-4 shrink-0" />
-                  {banner.pill}
-                </div>
-                <h3 className="mt-2.5 px-3 font-serif text-xl font-bold tracking-tight sm:text-2xl">
+              {/* Stage Divider Cardstock Sheet (heading leads without eyebrow) */}
+              <div
+                className={cn(
+                  "border-border bg-card relative z-10 mx-auto mb-8 max-w-2xl border border-t-4 p-5 text-center",
+                  banner.topBorder,
+                )}
+              >
+                <h3 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">
                   {banner.title}
                 </h3>
-                <p className="text-muted-foreground mx-auto mt-1 max-w-lg px-2 text-sm leading-relaxed">
+                <p className="text-muted-foreground mx-auto mt-1.5 max-w-lg text-sm leading-relaxed">
                   {banner.subtitle}
                 </p>
+                <div className="border-border text-muted-foreground mt-3 inline-flex items-center gap-1.5 border-t border-dashed pt-2.5 font-mono text-[11px] font-bold">
+                  <banner.icon className="text-primary size-3.5 shrink-0" />
+                  {banner.pill}
+                </div>
               </div>
 
               {/* Stage Levels & Per-Segment Spine Connectors */}
@@ -812,7 +808,7 @@ function RoadmapShapeBox({
   const checkedCount = node.checklist.filter((item) => checkedItems[item.id]).length;
   const totalChecklist = node.checklist.length;
 
-  function handleShapeClick(e: MouseEvent<HTMLDivElement>) {
+  function handleShapeClick(e: MouseEvent<HTMLButtonElement>) {
     if (e.shiftKey) {
       e.preventDefault();
       onCycleStatus();
@@ -821,65 +817,43 @@ function RoadmapShapeBox({
     onSelect();
   }
 
-  function handleContextMenu(e: MouseEvent<HTMLDivElement>) {
+  function handleContextMenu(e: MouseEvent<HTMLElement>) {
     e.preventDefault();
     onCycleStatus();
   }
 
+  const statusText = status === "completed" ? "Done" : status === "in-progress" ? "Doing" : "Mark";
+
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-label={`${node.title} (${status}). Click to open details, Shift+Click or Right-Click to cycle status.`}
-      onClick={handleShapeClick}
       onContextMenu={handleContextMenu}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
       className={cn(
-        "group bg-card relative z-10 w-full cursor-pointer rounded-2xl border-2 px-4 py-3.5 text-left transition-all duration-150 select-none",
-        "hover:-translate-y-0.5 hover:shadow-md",
-        // roadmap.sh distinct shape colorings by variant (opaque bg-card base + linear gradient tint)
-        status === "pending" &&
-          variant === "spine" &&
-          "border-amber-600/75 bg-linear-to-br from-amber-500/12 to-amber-500/5 shadow-sm dark:border-amber-400/75 dark:from-amber-500/15 dark:to-amber-950/25",
-        status === "pending" && variant === "branch" && "border-primary/70 shadow-sm",
-        status === "pending" &&
-          variant === "defense" &&
-          "border-rose-600/80 bg-linear-to-br from-rose-500/12 to-rose-500/5 shadow-sm dark:border-rose-400/80 dark:from-rose-500/15 dark:to-rose-950/25",
-        status === "pending" &&
-          variant === "festival" &&
-          "border-amber-600/85 bg-linear-to-br from-amber-500/15 to-amber-500/5 shadow-sm dark:border-amber-400 dark:from-amber-500/20 dark:to-amber-950/30",
-        // Completed / In-progress state overrides
-        status === "completed" &&
-          "border-emerald-600 bg-linear-to-br from-emerald-500/12 to-emerald-500/5 dark:border-emerald-400 dark:from-emerald-500/18 dark:to-emerald-950/25",
-        status === "in-progress" &&
-          "border-blue-600 bg-linear-to-br from-blue-500/12 to-blue-500/5 dark:border-blue-400 dark:from-blue-500/18 dark:to-blue-950/25",
-        // Active drawer selection or search highlight
+        "bindery-tab-slide group bg-card relative z-10 w-full border border-t-4 px-4 py-3.5 text-left select-none",
+        "hover:-translate-y-0.5 hover:border-foreground",
+        status === "pending" && variant === "spine" && "border-t-primary border-border",
+        status === "pending" && variant === "branch" && "border-t-phase-document border-border",
+        status === "pending" && variant === "defense" && "border-t-coral border-coral/35",
+        status === "pending" && variant === "festival" && "border-t-coral border-coral/40",
+        status === "completed" && "border-t-phase-build border-phase-build/45",
+        status === "in-progress" && "border-t-primary border-primary/50",
         isSelected && "ring-primary ring-2 ring-offset-2",
-        isMatch && "ring-2 ring-amber-500 ring-offset-2",
+        isMatch && "ring-coral ring-2 ring-offset-2",
       )}
     >
       {/* Top Row: Quick-Toggle Status Pill + Role/Gate Badges */}
-      <div className="flex items-center justify-between gap-2">
-        {/* Direct One-Click Status Cycle Button */}
+      <div className="relative z-20 flex items-center justify-between gap-2 pointer-events-none">
+        {/* Direct One-Click Status Cycle Button (sibling, not nested inside main button) */}
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onCycleStatus();
-          }}
+          onClick={onCycleStatus}
           title="Click to cycle status: Pending → In Progress → Done"
-          aria-label={`Change status for ${node.title}. Current status: ${status}`}
+          aria-label={`${statusText} — change status for ${node.title}`}
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-transform hover:scale-105",
+            "pointer-events-auto inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-transform hover:scale-105",
             status === "completed"
-              ? "border-emerald-600/50 bg-emerald-600 text-white"
+              ? "border-emerald-700/50 bg-emerald-700 text-white"
               : status === "in-progress"
-                ? "border-blue-600/50 bg-blue-600 text-white"
+                ? "border-primary/50 bg-primary text-primary-foreground"
                 : "border-border bg-background/90 text-muted-foreground hover:border-primary hover:text-foreground",
           )}
         >
@@ -890,7 +864,7 @@ function RoadmapShapeBox({
             </>
           ) : status === "in-progress" ? (
             <>
-              <Clock className="size-3 animate-pulse" />
+              <Clock className="size-3" />
               Doing
             </>
           ) : (
@@ -904,69 +878,62 @@ function RoadmapShapeBox({
         {/* Right Badges: Gate / Role */}
         <div className="flex flex-wrap items-center gap-1.5">
           {node.isFestival ? (
-            <Badge
-              variant="outline"
-              className="gap-1 border-amber-600/50 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-800 dark:text-amber-200"
-            >
-              <Trophy className="size-3 text-amber-500" />
+            <Badge variant="coral">
+              <Trophy className="size-3" />
               EXPO GATE
             </Badge>
           ) : node.isDefense ? (
-            <Badge
-              variant="outline"
-              className="gap-1 border-rose-500/50 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300"
-            >
+            <Badge variant="coral">
               <Flag className="size-3" />
               DEFENSE {node.defenseNumber}
             </Badge>
           ) : null}
 
-          <Badge
-            variant="secondary"
-            className="gap-1 px-2 py-0.5 font-mono text-[10px] font-semibold"
-          >
+          <Badge variant="secondary">
             <RoleIcon role={node.role} className="size-3" />
             {node.track.toUpperCase()}
           </Badge>
         </div>
       </div>
 
-      {/* Node Shape Title & Subtitle */}
-      <div className="mt-2">
-        <h3
+      {/* Main Stretched Action Button (contains its own visible text + status in accessible name) */}
+      <button
+        type="button"
+        onClick={handleShapeClick}
+        className="focus-visible:ring-ring mt-2 block w-full cursor-pointer rounded-md text-left after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:ring-2 focus-visible:outline-none"
+      >
+        <span
           className={cn(
-            "group-hover:text-primary font-serif text-lg leading-snug font-bold tracking-tight transition-colors",
+            "group-hover:text-primary block font-display text-lg leading-snug font-extrabold tracking-tight transition-colors",
             status === "completed" &&
               "text-emerald-950 line-through decoration-emerald-600/60 dark:text-emerald-100",
           )}
         >
           {node.title}
-        </h3>
-        <p className="text-muted-foreground mt-0.5 line-clamp-1 text-xs font-medium">
+          <span className="sr-only"> ({status})</span>
+        </span>
+        <span className="text-muted-foreground mt-0.5 line-clamp-1 block text-xs font-medium">
           {node.subtitle}
-        </p>
-      </div>
+        </span>
+      </button>
 
       {/* Compact Footer Strip inside Shape: Expand/Collapse Sub-Tasks + Open Drawer */}
-      <div className="border-border/60 text-muted-foreground mt-3 flex items-center justify-between border-t pt-2 text-xs">
+      <div className="border-border/60 text-muted-foreground relative z-20 pointer-events-none mt-3 flex items-center justify-between border-t pt-2 text-xs">
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleSubShapes();
-          }}
+          onClick={onToggleSubShapes}
           title={
             subShapesExpanded
               ? "Hide checklist sub-shapes on canvas"
               : "Show checklist sub-shapes on canvas"
           }
-          className="hover:text-foreground inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium transition-colors"
+          className="hover:text-foreground pointer-events-auto inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium transition-colors"
         >
           <CheckCircle2
             className={cn(
               "size-3.5",
               checkedCount === totalChecklist && totalChecklist > 0
-                ? "text-emerald-600 dark:text-emerald-400"
+                ? "text-phase-build"
                 : "text-primary",
             )}
           />
@@ -1059,7 +1026,7 @@ function SubTopicChecklistShape({
         type="button"
         onClick={onInspect}
         title="Inspect milestone details & guides"
-        aria-label={`Inspect details for ${item.label}`}
+        aria-label={`guide — inspect details for ${item.label}`}
         className="text-muted-foreground hover:text-primary shrink-0 cursor-pointer rounded px-1.5 py-0.5 font-mono text-[10px] opacity-0 transition-opacity group-hover/item:opacity-100 focus:opacity-100"
       >
         guide →

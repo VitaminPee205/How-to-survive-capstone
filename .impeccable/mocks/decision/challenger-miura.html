@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Miura Spec Packet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #F8F9FA; color: #121519; font-family: 'Onest', sans-serif;
+    display: grid; grid-template-rows: 64px 168px 1fr;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 44px; border-bottom: 1px solid #CFD6DF; background: #FFFFFF;
+  }
+  .foil {
+    background: linear-gradient(135deg, #D49B27, #E9BE59);
+    color: #121519; font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 700; padding: 6px 12px;
+  }
+  .crease-band {
+    background: #FFFFFF; border-bottom: 1px solid #CFD6DF;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: relative;
+  }
+  .cell {
+    padding: 22px 28px; border-right: 1px solid #D5DCE4;
+    background: linear-gradient(162deg, #FFFFFF 0%, #F3F6FA 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cell.valley { border-top: 4px solid #7DA2C4; }
+  .cell.mountain { border-top: 4px solid #D49B27; }
+  .cid { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6777; font-weight: 700; }
+  .cname { font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; }
+  .body-grid {
+    display: grid; grid-template-columns: 280px 1fr 360px; height: 100%;
+  }
+  .rail {
+    border-right: 1px solid #CFD6DF; padding: 32px 28px; background: #F3F5F8;
+  }
+  .rail-item {
+    padding: 12px 0; border-bottom: 1px solid #DCE2EA;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  }
+  .sheet { padding: 44px 56px; background: #FFFFFF; }
+  h1 {
+    font-family: 'Archivo', sans-serif; font-size: 52px; font-weight: 800;
+    line-height: 1.04; letter-spacing: -0.025em;
+  }
+  .prose { margin-top: 20px; font-size: 18px; line-height: 1.68; color: #2D3540; max-width: 60ch; }
+  .matrix {
+    margin-top: 32px; border: 1px solid #CFD6DF;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .m-col { padding: 18px; border-right: 1px solid #DCE2EA; }
+  .m-col:last-child { border-right: 0; }
+  .inspector {
+    border-left: 1px solid #CFD6DF; padding: 32px 28px; background: #F8F9FA;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .packet-card {
+    background: #FFFFFF; border: 1px solid #CFD6DF; border-left: 4px solid #D49B27; padding: 18px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span class="foil">PACKET · CSG-04</span>
+      <strong style="font-family:'Archivo';font-size:19px;">Capstone Survival Guide</strong>
+    </div>
+    <div style="font-family:'JetBrains Mono';font-size:12px;display:flex;gap:24px;">
+      <span>[01] ROADMAP</span><span>[02] 18 GUIDES</span><span>[03] TRACEABILITY</span><span>[04] SPECIMENS</span><span>[SCC IT]</span>
+    </div>
+  </header>
+  <section class="crease-band">
+    <div class="cell mountain"><span class="cid">CREASE M-01 · AGREEMENT</span><span class="cname">MOA · 8p</span><span class="cid"> unfolding → REQ</span></div>
+    <div class="cell valley"><span class="cid">CREASE V-02 · REQUIREMENTS</span><span class="cname">SRS · 56p</span><span class="cid"> unfolding → USE CASES</span></div>
+    <div class="cell mountain"><span class="cid">CREASE M-03 · ARCHITECTURE</span><span class="cname">SDD · 117p</span><span class="cid"> unfolding → UML + ERD</span></div>
+    <div class="cell valley"><span class="cid">CREASE V-04 · SCHEDULE</span><span class="cname">SPMP · 61p</span><span class="cid"> unfolding → ROLES</span></div>
+    <div class="cell mountain"><span class="cid">CREASE M-05 · VERIFICATION</span><span class="cname">STD · 84p</span><span class="cid"> deployed → DEFENSE</span></div>
+  </section>
+  <main class="body-grid">
+    <aside class="rail">
+      <div style="font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:#5B6777;margin-bottom:14px;">DEPLOYED PHASES</div>
+      <div class="rail-item" style="color:#121519;font-weight:700;">▶ FOLD 01 · PLAN &amp; SCOPE</div>
+      <div class="rail-item">  FOLD 02 · BUILD &amp; GIT</div>
+      <div class="rail-item">  FOLD 03 · DOCUMENT</div>
+      <div class="rail-item">  FOLD 04 · DEFEND</div>
+      <div style="margin-top:28px;font-family:'JetBrains Mono';font-size:11px;color:#5B6777;">ROLE OWNERSHIP</div>
+      <div class="rail-item">PM · SPMP &amp; Charter</div>
+      <div class="rail-item">DEV · SDD &amp; Build</div>
+      <div class="rail-item">QA · STD &amp; Evidence</div>
+    </aside>
+    <section class="sheet">
+      <div style="font-family:'JetBrains Mono';font-size:12px;color:#7DA2C4;font-weight:700;margin-bottom:12px;">TRACEABILITY FIELD SHEET · SAINT COLUMBAN COLLEGE BSIT</div>
+      <h1>Pull one requirement. See every document unfold.</h1>
+      <p class="prose">Capstone projects fail when chapters drift out of sync. Unfold the exact ripple from your SRS use cases into SDD diagrams, SPMP milestones, and STD test tables.</p>
+      <div class="matrix">
+        <div class="m-col"><span class="cid">GATE 01</span><div style="font-weight:700;font-size:18px;margin-top:6px;">Proposal</div><p style="font-size:13px;color:#555;margin-top:6px;">3 user interviews &amp; cut line</p></div>
+        <div class="m-col"><span class="cid">GATE 02</span><div style="font-weight:700;font-size:18px;margin-top:6px;">MVP Build</div><p style="font-size:13px;color:#555;margin-top:6px;">Free stack &amp; clean PRs</p></div>
+        <div class="m-col"><span class="cid">GATE 03</span><div style="font-weight:700;font-size:18px;margin-top:6px;">IEEE Set</div><p style="font-size:13px;color:#555;margin-top:6px;">5 synced RAMSTONE PDFs</p></div>
+        <div class="m-col"><span class="cid">GATE 04</span><div style="font-weight:700;font-size:18px;margin-top:6px;">Defense</div><p style="font-size:13px;color:#555;margin-top:6px;">5-min demo &amp; 30 Q&amp;As</p></div>
+      </div>
+    </section>
+    <aside class="inspector">
+      <div style="font-family:'JetBrains Mono';font-size:11px;font-weight:700;">IMMEDIATE ACTIONS</div>
+      <div class="packet-card">
+        <div class="cid">SCC IT EDITION</div>
+        <strong style="font-size:18px;display:block;margin-top:6px;">Open SCC SRS Skeleton →</strong>
+        <p style="font-size:13px;color:#4B5563;margin-top:6px;">Cover, approval signatures, change history, and use cases.</p>
+      </div>
+      <div class="packet-card" style="border-left-color:#7DA2C4;">
+        <div class="cid">SELF-DIAGNOSTIC · 3 MIN</div>
+        <strong style="font-size:18px;display:block;margin-top:6px;">Run 10-Point Readiness Quiz →</strong>
+        <p style="font-size:13px;color:#4B5563;margin-top:6px;">Pinpoint scope, Git, or defense gaps before panel week.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
+

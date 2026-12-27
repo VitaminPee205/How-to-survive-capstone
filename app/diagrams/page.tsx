@@ -232,6 +232,8 @@ const diagramDetails: Record<string, DiagramDetail> = {
     templateLabel: "SDD template (PDF)",
     guideHref: "/guides/architecture-101-for-capstones",
     guideLabel: "Architecture guide",
+    pageHref: "/diagrams/sequence-diagram",
+    pageLabel: "Open the sequence diagram reference",
   },
   "Activity diagram": {
     document: "SDD",
@@ -282,7 +284,7 @@ function DiagramIcon({ name, className }: { name: string; className?: string }) 
 const diagramNav = [
   { label: "01 Use case", href: "#use-case-diagram", current: true },
   { label: "02 Class", href: "/diagrams/class-diagram", current: false },
-  { label: "03 Sequence", href: "#next-diagrams", current: false },
+  { label: "03 Sequence", href: "/diagrams/sequence-diagram", current: false },
   { label: "04 Activity", href: "#next-diagrams", current: false },
   { label: "05 Collaboration", href: "#next-diagrams", current: false },
 ];
@@ -290,30 +292,35 @@ const diagramNav = [
 export default function DiagramsPage() {
   return (
     <div>
-      <section className="border-border relative overflow-hidden border-b">
-        <div
-          aria-hidden="true"
-          className="paper-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-50"
-        />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-          <h1 className="max-w-3xl font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+      <section className="border-border-strong bg-spine text-spine-foreground border-b-2">
+        <div className="mx-auto w-full max-w-none px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+          <h1 className="max-w-3xl font-display text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             Draw the use case diagram
             <br />
-            <span className="text-primary italic">before you build.</span>
+            <span className="text-spine-accent">before you build.</span>
           </h1>
-          <p className="text-muted-foreground mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+          <p className="text-spine-muted mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
             The use case diagram locks what the system does, who uses it, and where scope
             ends. Finalize it before drawing your SDD class, sequence, activity, and
             collaboration views.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Button asChild size="lg" className="rounded-full">
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Button
+              asChild
+              size="lg"
+              className="bg-spine-accent text-spine-accent-foreground hover:bg-spine-accent/90"
+            >
               <a href="#use-case-diagram">
                 Inspect sample &amp; notation
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full">
+            <Button
+              asChild
+              variant="spine"
+              size="lg"
+              className="border-spine-border text-white hover:bg-white/10"
+            >
               <Link href="/diagrams/class-diagram">
                 02 · Class diagram
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -323,15 +330,17 @@ export default function DiagramsPage() {
         </div>
       </section>
 
-      <section className="border-border bg-card/40 border-b">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-4 sm:px-6 lg:px-8">
-          <span className="text-muted-foreground mr-1 text-xs font-medium">Runbook:</span>
+      <section className="border-border bg-card border-b">
+        <div className="mx-auto flex w-full max-w-none flex-wrap items-center gap-2 px-4 py-3.5 sm:px-6 lg:px-8">
+          <span className="text-muted-foreground mr-1 font-mono text-xs font-bold uppercase">
+            Runbook:
+          </span>
           {diagramNav.map((item) =>
             item.current ? (
               <span
                 key={item.label}
                 aria-current="page"
-                className="border-primary/30 bg-primary/10 text-primary inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold"
+                className="bg-primary text-primary-foreground inline-flex items-center rounded-md px-3 py-1 font-mono text-xs font-bold"
               >
                 {item.label}
               </span>
@@ -339,7 +348,7 @@ export default function DiagramsPage() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="border-border bg-background/70 text-muted-foreground hover:border-primary/35 hover:text-foreground inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+                className="border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors"
               >
                 {item.label}
               </Link>
@@ -350,7 +359,7 @@ export default function DiagramsPage() {
 
       <section
         id="use-case-diagram"
-        className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+        className="mx-auto w-full max-w-none scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div>
@@ -389,9 +398,8 @@ export default function DiagramsPage() {
             </div>
             <figcaption className="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3 text-xs leading-relaxed">
               <span>
-                <strong className="text-foreground font-medium">Figure 1.</strong>{" "}
-                Illustrative sample—derive your own actors and goals from client
-                interviews.
+                <strong className="text-foreground font-medium">Figure 1.</strong> Example
+                only—replace the actors and goals with your own client&apos;s needs.
               </span>
               <a
                 href="/diagrams/use-case-diagram-sample.svg"
@@ -408,7 +416,7 @@ export default function DiagramsPage() {
       </section>
 
       <section className="border-border bg-card/40 border-y">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
               The seven symbols that matter
@@ -515,7 +523,7 @@ export default function DiagramsPage() {
       </section>
 
       <section id="use-case-checklist" className="scroll-mt-24">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid w-full max-w-none grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold">
               <ListChecks aria-hidden="true" className="text-primary size-5" />
@@ -560,7 +568,7 @@ export default function DiagramsPage() {
         id="next-diagrams"
         className="border-border bg-card/40 scroll-mt-24 border-y"
       >
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -578,6 +586,26 @@ export default function DiagramsPage() {
               Start with Class Diagram
               <ArrowRight aria-hidden="true" className="size-3.5" />
             </Link>
+          </div>
+
+          <div className="border-primary/25 bg-primary/5 mt-4 rounded-2xl border p-4 text-xs leading-relaxed">
+            <strong className="text-foreground font-medium">
+              Additional &amp; optional diagrams:
+            </strong>{" "}
+            <span className="text-muted-foreground">
+              Depending on your SDD and adviser, extra UML views (such as state machine,
+              component, deployment, or package diagrams) may also be required or
+              optional. Explore the full UML diagram overview in{" "}
+              <a
+                href="https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary font-medium hover:underline"
+              >
+                GeeksforGeeks: UML Introduction
+              </a>
+              .
+            </span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -655,7 +683,7 @@ export default function DiagramsPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <section className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/templates"
@@ -678,10 +706,10 @@ export default function DiagramsPage() {
           >
             <FileText aria-hidden="true" className="text-primary size-5" />
             <h2 className="group-hover:text-primary mt-3 font-serif text-lg font-semibold">
-              SRS specimen · 42p PDF
+              SRS example · 56p PDF
             </h2>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-              Goal-level use-case specifications and Appendix 4.1 diagram examples.
+              Use-case write-ups and Appendix 4.1 diagram examples.
             </p>
           </a>
 
@@ -693,7 +721,7 @@ export default function DiagramsPage() {
           >
             <Download aria-hidden="true" className="text-primary size-5" />
             <h2 className="group-hover:text-primary mt-3 font-serif text-lg font-semibold">
-              SDD specimen · 135p PDF
+              SDD example · 117p PDF
             </h2>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
               Class, sequence, activity, and collaboration diagrams plus ERD and APIs.

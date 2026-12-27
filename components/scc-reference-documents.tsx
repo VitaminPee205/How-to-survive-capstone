@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Calendar,
   CheckCircle2,
   ChevronDown,
   Download,
@@ -20,7 +21,7 @@ import {
   type SchoolReferenceDocument,
 } from "@/content/school-documents";
 import type { RoleId } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 type TermFilter = "all" | 1 | 2;
 type RoleFilter = "all" | RoleId;
@@ -41,25 +42,24 @@ export function SccReferenceDocuments() {
 
   return (
     <section id="ramstone-templates" className="scroll-mt-20">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="border-border-strong flex flex-col gap-3 border-b-2 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             RAMSTONE Document Specimens
           </h2>
           <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
-            Five real BSIT capstone PDFs (8 to 135 pages) showing the formatting, change
+            Five real BSIT capstone PDFs (8 to 117 pages) showing the formatting, change
             history, and test evidence expected by SCC panels.
           </p>
         </div>
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="text-primary font-mono text-xs font-bold">
           MOA · SRS · SDD · SPMP · STD
         </span>
       </div>
 
-      {/* Filter controls */}
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground mr-1 flex items-center gap-1 text-xs font-medium">
+          <span className="text-muted-foreground mr-1 flex items-center gap-1 font-mono text-xs font-bold uppercase">
             <Filter aria-hidden="true" className="size-3.5" />
             Term:
           </span>
@@ -73,10 +73,10 @@ export function SccReferenceDocuments() {
               type="button"
               onClick={() => setTermFilter(option.value)}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
                 termFilter === option.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-foreground hover:text-foreground",
               )}
             >
               {option.label}
@@ -85,7 +85,9 @@ export function SccReferenceDocuments() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground mr-1 text-xs font-medium">Role:</span>
+          <span className="text-muted-foreground mr-1 font-mono text-xs font-bold uppercase">
+            Role:
+          </span>
           {[
             { label: "All", value: "all" as const },
             { label: "PM", value: "project-manager" as const },
@@ -97,10 +99,10 @@ export function SccReferenceDocuments() {
               type="button"
               onClick={() => setRoleFilter(option.value)}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
                 roleFilter === option.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-foreground hover:text-foreground",
               )}
             >
               {option.label}
@@ -114,7 +116,7 @@ export function SccReferenceDocuments() {
                 setTermFilter("all");
                 setRoleFilter("all");
               }}
-              className="text-muted-foreground hover:text-foreground ml-1 text-xs underline underline-offset-4"
+              className="text-muted-foreground hover:text-foreground ml-1 cursor-pointer text-xs underline underline-offset-4"
             >
               Reset
             </button>
@@ -122,15 +124,14 @@ export function SccReferenceDocuments() {
         </div>
       </div>
 
-      {/* Templates list */}
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {filteredDocs.map((doc) => (
-          <DocumentCard key={doc.id} doc={doc} />
+        {filteredDocs.map((doc, idx) => (
+          <DocumentCard key={doc.id} doc={doc} accentCoral={idx % 2 === 1} />
         ))}
       </div>
 
       {filteredDocs.length === 0 && (
-        <div className="border-border bg-muted/20 mt-5 rounded-2xl border border-dashed p-8 text-center">
+        <div className="border-border bg-card mt-5 rounded-xl border border-dashed p-8 text-center">
           <p className="text-muted-foreground text-sm">
             No documents match your current filter selection.
           </p>
@@ -142,7 +143,7 @@ export function SccReferenceDocuments() {
               setTermFilter("all");
               setRoleFilter("all");
             }}
-            className="mt-3 rounded-full"
+            className="mt-3"
           >
             Show all 5 documents
           </Button>
@@ -152,41 +153,69 @@ export function SccReferenceDocuments() {
   );
 }
 
-function DocumentCard({ doc }: { doc: SchoolReferenceDocument }) {
+function DocumentCard({
+  doc,
+  accentCoral,
+}: {
+  doc: SchoolReferenceDocument;
+  accentCoral: boolean;
+}) {
   const role = roleBySlug[doc.owner];
 
   return (
-    <article className="border-border bg-card hover:border-primary/40 flex flex-col justify-between rounded-2xl border p-5 transition-colors">
+    <article
+      className={cn(
+        "bindery-tab-slide border-border bg-card hover:border-foreground flex h-full flex-col justify-between border border-t-4 p-5",
+        accentCoral ? "border-t-coral" : "border-t-primary",
+      )}
+    >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono text-xs font-bold">
-              {doc.code}
-            </Badge>
-            <span className="text-muted-foreground inline-flex items-center gap-1">
+            <Badge variant={accentCoral ? "coral" : "secondary"}>{doc.code}</Badge>
+            <span className="text-muted-foreground inline-flex items-center gap-1 font-medium">
               <RoleIcon role={doc.owner} className="size-3.5" />
               {role.name}
             </span>
           </div>
-          <span className="text-muted-foreground font-mono">
+          <span className="text-muted-foreground font-mono font-semibold">
             {doc.pages}p · {doc.fileSize}
           </span>
         </div>
 
-        <h3 className="mt-2.5 font-serif text-xl font-semibold">{doc.title}</h3>
+        <h3 className="mt-3 font-display text-xl font-extrabold">{doc.title}</h3>
         <p className="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
           {doc.description}
         </p>
 
+        {doc.note && (
+          <p className="border-phase-document/35 bg-phase-document/8 text-foreground/90 mt-3 rounded-lg border px-3 py-2 text-xs leading-relaxed">
+            {doc.note}
+          </p>
+        )}
+
+        <p className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+          <span className="inline-flex items-center gap-1">
+            <Calendar aria-hidden="true" className="size-3.5" />
+            <time dateTime={doc.updated}>Updated {formatDate(doc.updated)}</time>
+          </span>
+          {doc.documentDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Published {doc.documentDate}</span>
+            </>
+          )}
+        </p>
+
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button asChild size="sm" className="rounded-full text-xs">
+          <Button asChild size="sm">
             <a href={doc.file} download>
               <Download aria-hidden="true" className="size-3.5" />
               Download PDF
             </a>
           </Button>
 
-          <Button asChild variant="outline" size="sm" className="rounded-full text-xs">
+          <Button asChild variant="outline" size="sm">
             <a href={doc.file} target="_blank" rel="noopener noreferrer">
               <Eye aria-hidden="true" className="size-3.5" />
               Preview
@@ -196,7 +225,7 @@ function DocumentCard({ doc }: { doc: SchoolReferenceDocument }) {
           {doc.code === "SRS" && (
             <Link
               href="/scc/srs"
-              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-medium hover:underline"
+              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-bold hover:underline"
             >
               SRS guide
               <ArrowRight aria-hidden="true" className="size-3" />
@@ -206,7 +235,7 @@ function DocumentCard({ doc }: { doc: SchoolReferenceDocument }) {
           {doc.relatedStandardSlug && doc.code !== "SRS" && (
             <Link
               href={`/standards/${doc.relatedStandardSlug}`}
-              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-medium hover:underline"
+              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-bold hover:underline"
             >
               {doc.code} standard
               <ArrowRight aria-hidden="true" className="size-3" />
@@ -215,8 +244,8 @@ function DocumentCard({ doc }: { doc: SchoolReferenceDocument }) {
         </div>
       </div>
 
-      <details className="border-border/70 group mt-4 border-t pt-3">
-        <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium transition-colors">
+      <details className="border-border group mt-4 border-t border-dashed pt-3">
+        <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-semibold transition-colors">
           <span>
             What the panel evaluates ({doc.highlights.length}) · {doc.timing}
           </span>

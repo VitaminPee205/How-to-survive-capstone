@@ -5,10 +5,10 @@ import type { Guide, Heading } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const phaseStyles: Record<Guide["phase"], string> = {
-  plan: "border-phase-plan/25 bg-phase-plan/5 hover:bg-phase-plan/10",
-  build: "border-phase-build/25 bg-phase-build/5 hover:bg-phase-build/10",
-  document: "border-phase-document/25 bg-phase-document/5 hover:bg-phase-document/10",
-  defend: "border-phase-defend/25 bg-phase-defend/5 hover:bg-phase-defend/10",
+  plan: "border-phase-plan/30 bg-phase-plan/8 hover:bg-phase-plan/15",
+  build: "border-phase-build/30 bg-phase-build/8 hover:bg-phase-build/15",
+  document: "border-phase-document/35 bg-phase-document/10 hover:bg-phase-document/18",
+  defend: "border-phase-defend/30 bg-phase-defend/8 hover:bg-phase-defend/15",
 };
 
 export function GuideFlow({
@@ -28,12 +28,15 @@ export function GuideFlow({
 
   return (
     <section
-      className="border-border bg-card/60 mt-6 rounded-xl border px-4 py-3"
+      className="border-border bg-background mt-6 rounded-lg border px-4 py-3"
       aria-labelledby="guide-flow-heading"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="guide-flow-heading" className="text-muted-foreground text-xs font-medium">
-          In this guide · {steps.length} steps ({phaseMeta[phase].name})
+        <h2
+          id="guide-flow-heading"
+          className="text-muted-foreground font-mono text-[11px] font-bold tracking-[0.06em] uppercase"
+        >
+          Routing sequence · {steps.length} steps ({phaseMeta[phase].name})
         </h2>
       </div>
 
@@ -49,19 +52,19 @@ export function GuideFlow({
               <a
                 href={`#${step.id}`}
                 className={cn(
-                  "group inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors",
+                  "group inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors",
                   styles,
                 )}
               >
-                <span className="text-muted-foreground font-mono text-[10px] font-semibold">
+                <span className="text-muted-foreground font-mono text-[10px] font-bold">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-foreground font-medium">{step.text}</span>
+                <span className="text-foreground font-semibold">{step.text}</span>
               </a>
               {index < steps.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
-                  className="text-muted-foreground/60 size-3.5 shrink-0"
+                  className="text-muted-foreground size-3.5 shrink-0"
                 />
               )}
             </li>

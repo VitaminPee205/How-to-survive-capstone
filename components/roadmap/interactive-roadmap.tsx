@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
-  Compass,
   Flag,
   GraduationCap,
   Layers,
@@ -44,41 +43,40 @@ const STAGES: {
   title: string;
   tagline: string;
   badge: string;
-  badgeColor: string;
+  topRule: string;
 }[] = [
   {
     id: "sem1-title",
     shortLabel: "1. Title Defense",
     title: "1st Semester · Part 1: Title & Concept Defense",
-    tagline: "Problem discovery, bilateral client MOA & Gate 1 Title Defense",
-    badge: "1st Sem · Defense 1",
-    badgeColor: "border-blue-500/40 text-blue-700 dark:text-blue-300 bg-blue-500/10",
+    tagline: "Find a client problem, sign the MOA, and pass Title Defense",
+    badge: "1ST SEM · DEFENSE 1",
+    topRule: "border-t-phase-plan",
   },
   {
     id: "sem1-proposal",
     shortLabel: "2. Proposal Defense",
     title: "1st Semester · Part 2: Requirements & Proposal Defense",
-    tagline: "SRS, Master Use Case Diagram, SDD, SPMP & Gate 2 Proposal Defense",
-    badge: "1st Sem · Defense 2",
-    badgeColor: "border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10",
+    tagline: "Finish your SRS, Use Case Diagram, SDD, and SPMP for Proposal Defense",
+    badge: "1ST SEM · DEFENSE 2",
+    topRule: "border-t-phase-document",
   },
   {
     id: "sem2-build-final",
     shortLabel: "3. Final Defense",
     title: "2nd Semester · Part 3: Build, Testing & Final Defense",
-    tagline: "Full build, staging deploy, STD test evidence, UAT & Gate 3 Final Defense",
-    badge: "2nd Sem · Defense 3",
-    badgeColor:
-      "border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10",
+    tagline:
+      "Build the app, run your STD tests, get client sign-off, and pass Final Defense",
+    badge: "2ND SEM · DEFENSE 3",
+    topRule: "border-t-phase-build",
   },
   {
     id: "culmination-festival",
     shortLabel: "4. Research Festival",
     title: "Post-Defense · Part 4: The Research Festival & Turnover",
     tagline: "Hardbound manuscript, poster presentation, demo booth & awards",
-    badge: "🏆 Research Festival",
-    badgeColor:
-      "border-purple-500/40 text-purple-700 dark:text-purple-300 bg-purple-500/10",
+    badge: "RESEARCH FESTIVAL",
+    topRule: "border-t-coral",
   },
 ];
 
@@ -90,7 +88,6 @@ export function InteractiveRoadmap() {
   const [selectedNode, setSelectedNode] = useState<RoadmapNodeData | null>(null);
   const [expandAllSubShapes, setExpandAllSubShapes] = useState(false);
 
-  // Persistent user progress in localStorage
   const { value: nodeStatuses = EMPTY_STATUSES, setValue: setNodeStatuses } =
     useLocalStorage<Record<string, "completed" | "in-progress" | "pending">>(
       "csg-roadmap-status-map",
@@ -100,7 +97,6 @@ export function InteractiveRoadmap() {
   const { value: checkedItems = EMPTY_CHECKED, setValue: setCheckedItems } =
     useLocalStorage<Record<string, boolean>>("csg-roadmap-checklist-map", EMPTY_CHECKED);
 
-  // Identify the student's current recommended milestone & active stage so they aren't overwhelmed
   const nextRecommendedNode = useMemo(() => {
     const inProgress = roadmapNodes.find((n) => nodeStatuses[n.id] === "in-progress");
     if (inProgress) return inProgress;
@@ -113,7 +109,6 @@ export function InteractiveRoadmap() {
   const activeStageId: SemesterStage =
     stageFilter !== "all" ? stageFilter : nextRecommendedNode.stage;
 
-  // Support URL hash navigation from Homepage PhaseCards (#phase-plan, #phase-build, #phase-document, #phase-defend)
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
@@ -123,7 +118,6 @@ export function InteractiveRoadmap() {
     }
   }, []);
 
-  // Filter nodes according to track, stage, and search query
   const filteredNodes = useMemo(() => {
     return roadmapNodes.filter((node) => {
       if (trackFilter !== "all" && node.track !== "all" && node.track !== trackFilter) {
@@ -145,7 +139,6 @@ export function InteractiveRoadmap() {
     });
   }, [trackFilter, stageFilter, searchQuery]);
 
-  // Overall progress metrics
   const totalChecklistCount = useMemo(() => {
     return roadmapNodes.reduce((sum, node) => sum + node.checklist.length, 0);
   }, []);
@@ -199,7 +192,6 @@ export function InteractiveRoadmap() {
     };
     setCheckedItems(updatedChecked);
 
-    // Sync parent node status automatically when sub-shapes are checked off
     const targetNode =
       parentNode ??
       roadmapNodes.find((n) => n.checklist.some((item) => item.id === itemId));
@@ -227,7 +219,6 @@ export function InteractiveRoadmap() {
     }
   }
 
-  // Drawer Prev/Next navigation
   const currentIndex = selectedNode
     ? filteredNodes.findIndex((n) => n.id === selectedNode.id)
     : -1;
@@ -246,36 +237,37 @@ export function InteractiveRoadmap() {
 
   return (
     <div className="mt-6 space-y-5">
-      {/* ================= COMPACT NEXT MILESTONE SPOTLIGHT ================= */}
+      {/* Folded Stop-Flag Spotlight */}
       {completedCount < roadmapNodes.length && (
-        <div className="border-primary/25 bg-primary/5 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="border-t-coral border-border bg-card flex flex-col gap-3 border border-t-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-primary inline-flex items-center gap-1 font-semibold">
-                <Compass className="size-3.5" />
-                {completedCount === 0 && completedChecklistCount === 0
-                  ? "Start here"
-                  : "Next milestone"}
-              </span>
-              <span className="text-muted-foreground font-mono">
-                {nextRecommendedNode.stageLabel} · {nextNodeCheckedCount}/
-                {nextRecommendedNode.checklist.length} tasks
-              </span>
-            </div>
-            <h2 className="mt-0.5 font-serif text-xl font-semibold tracking-tight">
+            <h2 className="font-display text-xl font-extrabold tracking-tight">
               {nextRecommendedNode.title}{" "}
               <span className="text-muted-foreground font-sans text-sm font-normal">
                 — {nextRecommendedNode.subtitle}
               </span>
             </h2>
+            <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="text-coral font-bold uppercase">
+                {completedCount === 0 && completedChecklistCount === 0
+                  ? "START HERE"
+                  : "NEXT MILESTONE"}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {nextRecommendedNode.stageLabel} · {nextNodeCheckedCount}/
+                {nextRecommendedNode.checklist.length} tasks
+              </span>
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
             <Button
               type="button"
+              variant="coral"
               size="sm"
               onClick={() => setSelectedNode(nextRecommendedNode)}
-              className="cursor-pointer rounded-full"
+              className="cursor-pointer"
             >
               Open checklist
               <ArrowRight className="size-3.5" />
@@ -286,7 +278,7 @@ export function InteractiveRoadmap() {
                 variant="outline"
                 size="sm"
                 onClick={() => setStageFilter(nextRecommendedNode.stage)}
-                className="cursor-pointer rounded-full"
+                className="cursor-pointer"
               >
                 Focus stage
               </Button>
@@ -296,7 +288,7 @@ export function InteractiveRoadmap() {
                 variant="outline"
                 size="sm"
                 onClick={() => setStageFilter("all")}
-                className="cursor-pointer rounded-full"
+                className="cursor-pointer"
               >
                 All stages
               </Button>
@@ -305,16 +297,14 @@ export function InteractiveRoadmap() {
         </div>
       )}
 
-      {/* ================= COMPACT CONTROL & PROGRESS TOOLBAR ================= */}
-      <div className="border-border bg-card rounded-2xl border p-4">
+      {/* Bindery Control & Progress Console */}
+      <div className="border-border-strong bg-card rounded-xl border-2 p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Progress Bar & Stats */}
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-foreground font-medium">
-                {completedCount}/{roadmapNodes.length} milestones ·{" "}
-                {completedChecklistCount}/{totalChecklistCount} tasks (
-                {progressPercentage}
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span className="text-foreground font-bold">
+                {completedCount}/{roadmapNodes.length} MILESTONES ·{" "}
+                {completedChecklistCount}/{totalChecklistCount} TASKS ({progressPercentage}
                 %)
               </span>
               {(completedCount > 0 ||
@@ -330,19 +320,18 @@ export function InteractiveRoadmap() {
                 </button>
               )}
             </div>
-            <Progress value={progressPercentage} className="h-2" />
+            <Progress value={progressPercentage} label="Roadmap completion" />
           </div>
 
-          {/* View Mode & Detail Density Switcher */}
           <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
             {viewMode === "canvas" && (
               <button
                 type="button"
                 onClick={() => setExpandAllSubShapes((prev) => !prev)}
                 className={cn(
-                  "border-border inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+                  "border-border inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors",
                   expandAllSubShapes
-                    ? "border-primary/40 bg-primary/10 text-primary font-semibold"
+                    ? "border-primary bg-secondary text-secondary-foreground"
                     : "bg-background text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -356,14 +345,14 @@ export function InteractiveRoadmap() {
               </button>
             )}
 
-            <div className="border-border bg-muted/60 flex shrink-0 items-center rounded-xl border p-0.5">
+            <div className="border-border bg-muted flex shrink-0 items-center rounded-md border p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode("canvas")}
                 className={cn(
-                  "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
+                  "flex cursor-pointer items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-bold transition-colors",
                   viewMode === "canvas"
-                    ? "bg-card text-foreground shadow-2xs"
+                    ? "bg-card text-foreground"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -374,21 +363,20 @@ export function InteractiveRoadmap() {
                 type="button"
                 onClick={() => setViewMode("list")}
                 className={cn(
-                  "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
+                  "flex cursor-pointer items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-bold transition-colors",
                   viewMode === "list"
-                    ? "bg-card text-foreground shadow-2xs"
+                    ? "bg-card text-foreground"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Layers className="size-3.5 text-amber-500" />
-                Cards
+                <Layers className="text-coral size-3.5" />
+                Sheets
               </button>
             </div>
           </div>
         </div>
 
-        {/* Stage + Role + Search Filter Row */}
-        <div className="border-border/60 mt-3 flex flex-col gap-2.5 border-t pt-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="border-border mt-3 flex flex-col gap-2.5 border-t border-dashed pt-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {[
               { id: "all", label: "All stages" },
@@ -402,10 +390,10 @@ export function InteractiveRoadmap() {
                 type="button"
                 onClick={() => setStageFilter(st.id as StageFilter)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
                   stageFilter === st.id
-                    ? "border-primary bg-primary text-primary-foreground font-semibold"
-                    : "border-border/80 bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground",
                 )}
               >
                 {st.label}
@@ -427,9 +415,9 @@ export function InteractiveRoadmap() {
                 type="button"
                 onClick={() => setTrackFilter(track.id as TrackFilter)}
                 className={cn(
-                  "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors",
                   trackFilter === track.id
-                    ? "bg-primary/15 text-primary font-semibold"
+                    ? "bg-secondary text-secondary-foreground font-bold"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -452,21 +440,20 @@ export function InteractiveRoadmap() {
             )}
           </div>
 
-          {/* Search Box */}
           <div className="relative w-full lg:w-52">
-            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2" />
+            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Filter milestones"
               placeholder="Filter milestones..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-primary w-full rounded-full border py-1.5 pr-3 pl-8 text-xs focus-visible:ring-1 focus-visible:outline-none"
+              className="bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-primary w-full rounded-md border py-1.5 pr-3 pl-8 text-xs focus-visible:ring-1 focus-visible:outline-none"
             />
           </div>
         </div>
       </div>
 
-      {/* ================= MAIN VIEW DISPLAY ================= */}
       {viewMode === "canvas" ? (
         <RoadmapCanvas
           nodes={filteredNodes}
@@ -482,7 +469,6 @@ export function InteractiveRoadmap() {
           nextRecommendedNodeId={nextRecommendedNode.id}
         />
       ) : (
-        /* Semester Stages Breakdown View */
         <div className="space-y-8">
           {STAGES.map((stage) => {
             const stageNodes = filteredNodes.filter((n) => n.stage === stage.id);
@@ -491,24 +477,27 @@ export function InteractiveRoadmap() {
             return (
               <section
                 key={stage.id}
-                className="border-border bg-card rounded-3xl border p-6 shadow-sm"
+                className={cn(
+                  "border-border bg-card border border-t-4 p-6",
+                  stage.topRule,
+                )}
               >
                 <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-4">
                   <div className="flex items-center gap-2.5">
                     {stage.id === "sem1-title" && (
-                      <GraduationCap className="size-5 text-blue-500" />
+                      <GraduationCap className="text-phase-plan size-5" />
                     )}
                     {stage.id === "sem1-proposal" && (
-                      <Flag className="size-5 text-amber-500" />
+                      <Flag className="text-phase-document size-5" />
                     )}
                     {stage.id === "sem2-build-final" && (
-                      <Award className="size-5 text-emerald-500" />
+                      <Award className="text-phase-build size-5" />
                     )}
                     {stage.id === "culmination-festival" && (
-                      <Trophy className="size-5 text-purple-500" />
+                      <Trophy className="text-coral size-5" />
                     )}
                     <div>
-                      <h2 className="font-serif text-xl font-semibold sm:text-2xl">
+                      <h2 className="font-display text-xl font-extrabold sm:text-2xl">
                         {stage.title}
                       </h2>
                       <p className="text-muted-foreground mt-0.5 text-sm">
@@ -517,12 +506,7 @@ export function InteractiveRoadmap() {
                     </div>
                   </div>
 
-                  <Badge
-                    variant="outline"
-                    className={cn("font-mono text-xs", stage.badgeColor)}
-                  >
-                    {stage.badge}
-                  </Badge>
+                  <Badge variant="outline">{stage.badge}</Badge>
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -534,54 +518,45 @@ export function InteractiveRoadmap() {
                         type="button"
                         onClick={() => setSelectedNode(node)}
                         className={cn(
-                          "flex cursor-pointer flex-col rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md",
-                          node.isFestival && "border-purple-500/40 bg-purple-500/5",
-                          node.isDefense && "border-amber-500/40 bg-amber-500/5",
-                          status === "completed"
-                            ? "border-emerald-500/30 bg-emerald-500/5"
-                            : "bg-background border-border hover:border-primary/40",
+                          "bindery-tab-slide flex cursor-pointer flex-col rounded-xl border p-4 text-left hover:-translate-y-0.5",
+                          node.isFestival || node.isDefense
+                            ? "border-coral/40 bg-coral-wash/35"
+                            : status === "completed"
+                              ? "border-phase-build/40 bg-phase-build/8"
+                              : "bg-background border-border hover:border-foreground",
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-1.5 text-sm font-semibold">
+                          <span className="flex items-center gap-1.5 font-display text-sm font-bold">
                             {status === "completed" ? (
-                              <CheckCircle2 className="size-4 text-emerald-500" />
+                              <CheckCircle2 className="text-phase-build size-4" />
                             ) : status === "in-progress" ? (
-                              <Clock className="size-4 animate-pulse text-blue-500" />
+                              <Clock className="text-primary size-4" />
                             ) : (
-                              <span className="border-muted-foreground/40 size-3.5 rounded-full border" />
+                              <span className="border-muted-foreground/50 size-3.5 rounded-xs border" />
                             )}
                             {node.title}
                           </span>
                           <div className="flex items-center gap-1">
                             {node.isFestival ? (
-                              <Badge
-                                variant="outline"
-                                className="border-amber-500 bg-amber-500/10 font-mono text-[10px] text-amber-600"
-                              >
-                                FESTIVAL
-                              </Badge>
+                              <Badge variant="coral">FESTIVAL</Badge>
                             ) : node.isDefense ? (
-                              <Badge
-                                variant="outline"
-                                className="border-amber-500 bg-amber-500/10 font-mono text-[10px] text-amber-600"
-                              >
-                                DEFENSE {node.defenseNumber}
-                              </Badge>
+                              <Badge variant="coral">DEFENSE {node.defenseNumber}</Badge>
                             ) : null}
-                            <Badge variant="secondary" className="font-mono text-[10px]">
+                            <Badge variant="secondary">
                               {node.track.toUpperCase()}
                             </Badge>
                           </div>
                         </div>
-                        <p className="text-primary mt-1 text-xs font-medium">
+                        <p className="text-primary mt-1 text-xs font-semibold">
                           {node.subtitle}
                         </p>
                         <p className="text-muted-foreground mt-2 line-clamp-2 text-xs leading-relaxed">
                           {node.description}
                         </p>
-                        <span className="text-primary mt-3 inline-flex items-center gap-1 text-xs font-medium">
-                          Inspect &amp; Defense Checklist →
+                        <span className="text-primary mt-3 inline-flex items-center gap-1 font-mono text-xs font-bold">
+                          Inspect checklist
+                          <ArrowRight aria-hidden="true" className="size-3" />
                         </span>
                       </button>
                     );
@@ -593,7 +568,6 @@ export function InteractiveRoadmap() {
         </div>
       )}
 
-      {/* ================= INTERACTIVE NODE DRAWER ================= */}
       <RoadmapDrawer
         node={selectedNode}
         onClose={() => setSelectedNode(null)}

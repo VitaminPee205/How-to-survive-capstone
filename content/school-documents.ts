@@ -14,10 +14,13 @@ export interface SchoolReferenceDocument {
   file: string;
   fileSize: string;
   pages: number;
+  updated: string;
+  documentDate?: string;
   term: 1 | 2;
   timing: string;
   owner: RoleId;
   relatedStandardSlug?: "srs" | "sdd" | "std" | "spmp";
+  note?: string;
   highlights: string[];
 }
 
@@ -37,6 +40,8 @@ export const sccReferenceDocuments: SchoolReferenceDocument[] = [
     file: "/reference/scc/ramstone-moa.pdf",
     fileSize: "244 KB",
     pages: 8,
+    updated: "2026-10-25",
+    documentDate: "AY 2025–2026",
     term: 1,
     timing: "Early (Capstone 1)",
     owner: "project-manager",
@@ -60,8 +65,10 @@ export const sccReferenceDocuments: SchoolReferenceDocument[] = [
     collegeOrDept: "College of Computing Studies · BSIT",
     project: "RAMSTONE",
     file: "/reference/scc/ramstone-srs.pdf",
-    fileSize: "1.06 MB",
-    pages: 42,
+    fileSize: "3.68 MB",
+    pages: 56,
+    updated: "2026-12-26",
+    documentDate: "AY 2025–2026",
     term: 1,
     timing: "Early–Mid (Capstone 1)",
     owner: "project-manager",
@@ -79,19 +86,22 @@ export const sccReferenceDocuments: SchoolReferenceDocument[] = [
     title: "Software Design Description",
     subtitle: "System Architecture, Viewpoints & Data Design",
     description:
-      "Comprehensive 135-page architectural reference detailing the multi-tier application architecture, relational database design, API interface specifications, and component models.",
+      "Comprehensive 117-page architectural reference detailing the multi-tier application architecture, relational database design, API interface specifications, and component models.",
     schoolId: "scc",
     schoolName: "Saint Columban College",
     shortSchoolName: "SCC",
     collegeOrDept: "College of Computing Studies · BSIT",
     project: "RAMSTONE",
     file: "/reference/scc/ramstone-sdd.pdf",
-    fileSize: "11.8 MB",
-    pages: 135,
+    fileSize: "13.1 MB",
+    pages: 117,
+    updated: "2026-12-26",
+    documentDate: "AY 2025–2026",
     term: 1,
     timing: "Mid–Late (Capstone 1)",
     owner: "developer",
     relatedStandardSlug: "sdd",
+    note: "Minor formatting note: The footer Roman numeral numbering has a section-break quirk starting around the Table of Contents (PDF pages 6–10 repeat 'v' and page 11 shows '10' before Section 1 begins at '1 of 106'). This cannot be cleanly fixed in Google Docs alone — export and fix the section breaks/page numbering in Microsoft Word if using it as a layout template.",
     highlights: [
       "Multi-tier client/server architecture views and system context diagrams",
       "Complete relational database schema, Entity Relationship Diagram (ERD), and constraints",
@@ -112,8 +122,10 @@ export const sccReferenceDocuments: SchoolReferenceDocument[] = [
     collegeOrDept: "College of Computing Studies · BSIT",
     project: "RAMSTONE",
     file: "/reference/scc/ramstone-spmp.pdf",
-    fileSize: "2.64 MB",
-    pages: 57,
+    fileSize: "2.68 MB",
+    pages: 61,
+    updated: "2026-12-26",
+    documentDate: "AY 2025–2026",
     term: 1,
     timing: "Late (Capstone 1)",
     owner: "project-manager",
@@ -131,15 +143,17 @@ export const sccReferenceDocuments: SchoolReferenceDocument[] = [
     title: "Software Test Documentation",
     subtitle: "Test Strategy, Execution & Defect Evidence",
     description:
-      "Extensive 122-page verification suite detailing testing strategies, entry and exit criteria, executed test cases, defect resolution logs, and requirement coverage matrices.",
+      "Extensive 84-page verification suite detailing testing strategies, entry and exit criteria, executed test cases, defect resolution logs, and requirement coverage matrices.",
     schoolId: "scc",
     schoolName: "Saint Columban College",
     shortSchoolName: "SCC",
     collegeOrDept: "College of Computing Studies · BSIT",
     project: "RAMSTONE",
     file: "/reference/scc/ramstone-std.pdf",
-    fileSize: "7.31 MB",
-    pages: 122,
+    fileSize: "2.41 MB",
+    pages: 84,
+    updated: "2026-12-26",
+    documentDate: "AY 2025–2026",
     term: 2,
     timing: "Mid (Capstone 2)",
     owner: "qa",

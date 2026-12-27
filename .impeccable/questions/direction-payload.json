@@ -1,0 +1,245 @@
+{
+  "title": "Choose the visual world for Capstone Survival Guide",
+  "question": "The roll assigned Print-Row Riso Bindery (raised by three declined challengers). Keep it, pick an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Print-Row Riso Bindery",
+      "kicker": "THE ROLL",
+      "lineage": "Manila campus print-row risograph & ring-bound defense drafts",
+      "thesis": "A two-ink riso bindery manual with colored cardstock phase tabs and stamped document slips framing a calm bond-paper reading sheet.",
+      "palette": [
+        "#F4F3EE",
+        "#141418",
+        "#0057FF",
+        "#FF335F"
+      ],
+      "materials": [
+        "uncoated bond stock",
+        "soy-blue & coral cardstock dividers",
+        "stamped spec slips"
+      ],
+      "viewport": "Cardstock phase tabs (01-04) and an SCC/General edition stamp rail frame a bond-paper masthead, folded stop-flag resume bar, and 5-specimen RAMSTONE index.",
+      "risk": "Overprint ink energy hurts long reading sessions if grain or color crosses into the prose column.",
+      "raised": [
+        {
+          "from": "challenger-botanical",
+          "raise": "All five RAMSTONE capstone specimens register on one shared baseline and fixed structural scale."
+        },
+        {
+          "from": "challenger-exposure",
+          "raise": "Ink grain and divider color halt strictly outside a cleared, high-contrast bond-paper prose sanctuary."
+        },
+        {
+          "from": "challenger-cutting",
+          "raise": "A folded coral stop-flag on the binding rail marks the exact guide and gate where you left off."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Transit Standards Manual",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "1970 NYCTA Vignelli graphic standards binder",
+      "thesis": "Heavy signal-black structural beams and color-coded station discs turn two semesters of deliverables into an unmistakable transit standard.",
+      "palette": [
+        "#F5F4F0",
+        "#111111",
+        "#0039A6",
+        "#E63917",
+        "#00873E"
+      ],
+      "materials": [
+        "heavy black rule bars",
+        "punched station discs",
+        "modular binder sheets"
+      ],
+      "viewport": "A solid black header beam with numbered phase discs (1-4) and SCC/General route badge sits over a ruled 3-column guide and specimen index.",
+      "risk": "Standards-manual grids are a familiar pick for technical docs and read generic if rules and disc scale stay timid.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "label": "Terminal Yellow Wayfinding",
+      "verdict": "competitive",
+      "lineage": "Schiphol international airport overhead sign bands",
+      "thesis": "Overhead Schiphol-yellow directional bands with monumental gate numbers route stressed teams to this week's deliverable in seconds.",
+      "palette": [
+        "#F7C600",
+        "#111315",
+        "#FFFFFF",
+        "#F3F4F6"
+      ],
+      "materials": [
+        "Schiphol yellow sign bands",
+        "black inset pictogram squares",
+        "concourse reading sheet"
+      ],
+      "viewport": "Framed yellow overhead sign bands with monumental G1-G4 phase gates, edge-locked arrows, and reading-time minutes above a calm white reading floor.",
+      "case": "Wins raw high-stress wayfinding speed; narrower cultural tie to student thesis binding than Riso Bindery.",
+      "risk": "Saturated yellow fatigues the eye if allowed anywhere outside wayfinding bands.",
+      "html": ".impeccable/mocks/decision/challenger-wayfinding.html",
+      "comp": ".impeccable/mocks/decision/challenger-wayfinding.png",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "challenger-miura",
+      "label": "Miura Spec Packet",
+      "verdict": "competitive",
+      "lineage": "Aerospace deployable Miura-fold specification sheets",
+      "thesis": "A crisp matte specification packet where scored mountain-and-valley crease lines trace how one requirement unfolds across SRS, SDD, SPMP, and STD.",
+      "palette": [
+        "#F8F9FA",
+        "#121519",
+        "#D49B27",
+        "#7DA2C4",
+        "#9CA3AF"
+      ],
+      "materials": [
+        "matte white spec sheet",
+        "gold-foil packet accent",
+        "scored crease rules"
+      ],
+      "viewport": "Aerospace mono document IDs and a gold-foil edition seal top a linked traceability crease header above an orthogonal two-column guide sheet.",
+      "case": "Dramatizes cross-document traceability cleanly; loses narrowly on everyday warmth during late-night reading sprints.",
+      "risk": "Diagonal tessellation seams hurt table legibility if allowed inside the reading column.",
+      "html": ".impeccable/mocks/decision/challenger-miura.html",
+      "comp": ".impeccable/mocks/decision/challenger-miura.png",
+      "hero": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-miura-orbit-sheet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-miura-orbit-sheet.webp"
+    },
+    {
+      "id": "challenger-daylight",
+      "label": "Section-Cut Studio",
+      "verdict": "competitive",
+      "lineage": "Architectural daylight building sections & charcoal poche",
+      "thesis": "Deep charcoal section-cut poche walls frame luminous limewash reading rooms lit by a traveling gold band on your active capstone phase.",
+      "palette": [
+        "#F6F5F0",
+        "#1E2024",
+        "#E5A93B",
+        "#3B556D"
+      ],
+      "materials": [
+        "limewash white ground",
+        "charcoal section-cut poche",
+        "gold active-phase beam"
+      ],
+      "viewport": "A heavy charcoal poche left rail and header cut open into four luminous phase rooms, with a warm gold highlight across the active term gate.",
+      "case": "Creates a serene architectural reading frame; solar-angle metaphor needs translation into semester weeks.",
+      "risk": "Reads like an architecture portfolio if software spec codes and diagrams stay secondary.",
+      "html": ".impeccable/mocks/decision/challenger-daylight.html",
+      "comp": ".impeccable/mocks/decision/challenger-daylight.png",
+      "hero": "https://impeccable.style/worlds/cards/architecture-inhabitable-space-daylight-section-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/architecture-inhabitable-space-daylight-section.webp"
+    },
+    {
+      "id": "challenger-botanical",
+      "label": "Botanical Season Folio",
+      "verdict": "declined",
+      "lineage": "Natural-history five-stage botanical plate folios",
+      "thesis": "Five cream plates align on one shared baseline to show a project growing from proposal bud to final turnover.",
+      "palette": [
+        "#F7F2E7",
+        "#3A352F",
+        "#2D5A3C",
+        "#B83227"
+      ],
+      "materials": [
+        "warm cream plate ground",
+        "hairline sepia rules",
+        "engraved italic captions"
+      ],
+      "viewport": "Five fixed-scale lifecycle plates sit across a sepia-ruled cream masthead above calm scholarly guide columns.",
+      "case": "Warm cream and botanical greens repeat the polite collegiate parchment look you want to leave behind.",
+      "risk": "Drifts straight back into the incumbent academic handbook aesthetic.",
+      "kept": "Fixed-baseline lifecycle registration across all five RAMSTONE specimens.",
+      "hero": "https://impeccable.style/worlds/cards/editorial-sequence-montage-botanical-folio-season-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/editorial-sequence-montage-botanical-folio-season.webp"
+    },
+    {
+      "id": "challenger-exposure",
+      "label": "Exposure Zone Record",
+      "verdict": "declined",
+      "lineage": "Darkroom enlarger exposure cards & 11-step zone wedges",
+      "thesis": "An eleven-step neutral zone ramp with dichroic magenta active markers and cross-hatched conflict zones around cleared reading sheets.",
+      "palette": [
+        "#EFEFEF",
+        "#1A1A1A",
+        "#E6007E",
+        "#6E6E6E"
+      ],
+      "materials": [
+        "11-step backlit tonal ramp",
+        "dichroic magenta ink",
+        "directional hatch overlays"
+      ],
+      "viewport": "A stepped tonal wedge header and skewed translucent phase sheet open onto a cleared white guide column with magenta active-edition tags.",
+      "case": "Darkroom filtration jargon and skewed sheets add friction for undergraduate IT teams.",
+      "risk": "Cross-hatched zones and angled overlays clutter dense IEEE tables.",
+      "kept": "Cleared prose sanctuary where ink grain halts strictly outside the reading column.",
+      "hero": "https://impeccable.style/worlds/cards/operate-b-exposure-record-zone-sheets-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/operate-b-exposure-record-zone-sheets.webp"
+    },
+    {
+      "id": "challenger-cutting",
+      "label": "Cutting Bench Select Rail",
+      "verdict": "declined",
+      "lineage": "35mm film cutting bench rails & folded tape flags",
+      "thesis": "A perforated orange-and-black phase strip with a folded tape flag where you stopped, above punched white reading windows.",
+      "palette": [
+        "#0A0A0A",
+        "#FF5A1F",
+        "#FFFFFF",
+        "#8C8C8C"
+      ],
+      "materials": [
+        "coarse grain flag orange",
+        "true-black bench ground",
+        "punched white windows"
+      ],
+      "viewport": "A horizontal perforated select rail with a folded orange stop-flag spans a black frame above white guide and specimen windows.",
+      "case": "35mm work-print marks feel foreign to software capstones, and one condensed grotesk size hurts long prose hierarchy.",
+      "risk": "True-black and 33% orange frame creates harsh contrast glare around light reading windows.",
+      "kept": "Persistent folded stop-flag on the index rail marking where the student left off.",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "Modern Developer Docs Portal",
+    "thesis": "The familiar Stripe- and Mintlify-grade documentation hub, executed cleanly with a left tree, crisp neutral cards, and royal-blue accents.",
+    "palette": [
+      "#FFFFFF",
+      "#0F172A",
+      "#2563EB",
+      "#F1F5F9"
+    ],
+    "materials": [
+      "clean neutral grid",
+      "hairline slate borders",
+      "sidebar navigation tree"
+    ],
+    "viewport": "Top search bar, left phase-and-guide tree, clean central documentation hero, and 4-column phase cards on crisp white.",
+    "risk": "Clean and effortless to use, though visually indistinguishable from standard developer docs.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}
+

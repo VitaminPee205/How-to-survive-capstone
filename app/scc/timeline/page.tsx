@@ -49,9 +49,9 @@ const milestones = sccTimeline.map((milestone) => ({
 
 export default function SccTimelinePage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-xs">
           <li>
             <Link href="/" className="hover:text-foreground">
               Home
@@ -64,17 +64,17 @@ export default function SccTimelinePage() {
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-foreground/80" aria-current="page">
+          <li className="text-foreground font-semibold" aria-current="page">
             Timeline
           </li>
         </ol>
       </nav>
 
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
           The SCC IT capstone timeline
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
           {sccTimeline.length} milestones across AY {sccTimelineTerms[1].academicYear} →{" "}
           {sccTimelineTerms[2].academicYear} ({sccTrack}). Filter by term or document to
           focus on what is due right now.
@@ -89,12 +89,12 @@ export default function SccTimelinePage() {
 
       <p className="text-muted-foreground mt-6 text-xs">
         Academic years and timing windows are editable defaults in{" "}
-        <code className="bg-muted rounded px-1.5 py-0.5">content/scc.ts</code>.
+        <code className="bg-muted rounded px-1.5 py-0.5 font-mono">content/scc.ts</code>.
       </p>
 
-      <div className="border-border bg-muted/40 mt-10 flex flex-col gap-4 rounded-3xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="border-t-primary border-border bg-card mt-10 flex flex-col gap-4 border border-t-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h2 className="font-serif text-xl font-semibold">
+          <h2 className="font-display text-xl font-extrabold">
             Need the SCC IT document structure?
           </h2>
           <p className="text-muted-foreground mt-1 max-w-xl text-sm leading-relaxed">
@@ -103,13 +103,13 @@ export default function SccTimelinePage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button asChild className="rounded-full">
+          <Button asChild>
             <Link href="/scc/srs">
               Open the SCC SRS
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline">
             <Link href="/scc">SCC edition home</Link>
           </Button>
         </div>

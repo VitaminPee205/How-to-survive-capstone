@@ -65,7 +65,7 @@ export function GoogleOAuthButton({
         variant="outline"
         onClick={handleGoogleSignIn}
         disabled={loading}
-        className="w-full rounded-full"
+        className="w-full"
       >
         <GoogleIcon />
         {loading ? "Redirecting to Google..." : label}

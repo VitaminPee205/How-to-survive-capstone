@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transit Standards Manual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #F5F4F0; color: #111111; font-family: 'Inter', sans-serif;
+  }
+  .beam {
+    background: #111111; color: #F5F4F0; padding: 22px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .beam-title { font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .discs { display: flex; align-items: center; gap: 14px; }
+  .disc {
+    width: 36px; height: 36px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 16px; color: #FFF;
+  }
+  .d1 { background: #0039A6; }
+  .d2 { background: #00873E; }
+  .d3 { background: #F2B705; color: #111; }
+  .d4 { background: #E63917; }
+  .wrap { padding: 34px 48px; }
+  .thick-rule { border-top: 6px solid #111111; padding-top: 22px; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; padding-bottom: 32px; }
+  h1 {
+    font-family: 'Archivo', sans-serif; font-size: 62px; font-weight: 900;
+    line-height: 0.96; letter-spacing: -0.035em;
+  }
+  .sub { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #333333; max-width: 600px; }
+  .route-box {
+    border-top: 6px solid #0039A6; background: #FFFFFF; padding: 22px;
+    border-left: 1px solid #D5D3CC; border-right: 1px solid #D5D3CC; border-bottom: 1px solid #D5D3CC;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+  .cols {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    border-top: 4px solid #111111; padding-top: 24px;
+  }
+  .station {
+    background: #FFFFFF; padding: 22px; border: 1px solid #D5D3CC;
+    display: flex; flex-direction: column; justify-content: space-between; height: 250px;
+  }
+  .st-top { display: flex; justify-content: space-between; align-items: center; }
+  .st-name { font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800; margin-top: 16px; }
+  .st-desc { font-size: 14px; line-height: 1.5; color: #444; margin-top: 8px; }
+  .ledger {
+    margin-top: 26px; border-top: 4px solid #111111; padding-top: 18px;
+    display: grid; grid-template-columns: 260px repeat(5, 1fr); gap: 16px; align-items: center;
+  }
+  .spec-pill {
+    background: #111111; color: #F5F4F0; padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+</style>
+</head>
+<body>
+  <header class="beam">
+    <div style="display:flex;align-items:center;gap:20px;">
+      <span class="beam-title">CAPSTONE SURVIVAL MANUAL</span>
+      <span class="mono" style="color:#F2B705;">SCC IT EDITION · STD-2026</span>
+    </div>
+    <div class="discs">
+      <span class="disc d1">1</span><span class="disc d2">2</span><span class="disc d3">3</span><span class="disc d4">4</span>
+      <span class="mono" style="margin-left:14px;">18 GUIDES · SPECIMENS · QUIZ · CMD+K</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="thick-rule hero-grid">
+      <div>
+        <div class="mono" style="margin-bottom:12px;">SECTION 00 · GRAPHIC &amp; PROCEDURAL WAYFINDING</div>
+        <h1>Four stations from proposal to defense.</h1>
+        <p class="sub">Follow the line that matches your week. Every ISO/IEEE standard, UML reference, and role playbook connects directly to verified BSIT PDF specimens.</p>
+      </div>
+      <div class="route-box">
+        <div class="mono" style="color:#0039A6;">ACTIVE TRACK · SCC BSIT</div>
+        <div style="font-family:'Archivo';font-size:26px;font-weight:800;margin-top:10px;">SRS &amp; Timeline Gate</div>
+        <p style="font-size:14px;line-height:1.5;color:#444;margin-top:8px;">Cover &amp; signature sheet, change history table, use-case traceability, and term schedule.</p>
+        <div style="margin-top:18px;background:#111;color:#FFF;padding:12px 16px;font-weight:700;font-size:14px;display:inline-block;">Enter Station 01 →</div>
+      </div>
+    </section>
+    <section class="cols">
+      <div class="station">
+        <div><div class="st-top"><span class="disc d1">1</span><span class="mono">SEM 1 · WK 1-6</span></div><div class="st-name">Plan</div><p class="st-desc">Problem validation, MVP cut line, adviser fit, and proposal sign-off.</p></div>
+        <div class="mono">5 GUIDES · MOA SPECIMEN →</div>
+      </div>
+      <div class="station">
+        <div><div class="st-top"><span class="disc d2">2</span><span class="mono">SEM 1-2 · SPRINT</span></div><div class="st-name">Build</div><p class="st-desc">Stack choice, clean Git workflow, database ERD, auth, and scope defense.</p></div>
+        <div class="mono">6 GUIDES · SDD 117P →</div>
+      </div>
+      <div class="station">
+        <div><div class="st-top"><span class="disc d3">3</span><span class="mono">IEEE / SCC</span></div><div class="st-name">Document</div><p class="st-desc">SRS use cases, traceability matrix, Roman-numeral SDD, and STD test tables.</p></div>
+        <div class="mono">4 GUIDES · 5 PDFS →</div>
+      </div>
+      <div class="station">
+        <div><div class="st-top"><span class="disc d4">4</span><span class="mono">PANEL GATE</span></div><div class="st-name">Defend</div><p class="st-desc">5-minute demo script, recorded fallback, rubric slides, and 30 Q&amp;A prompts.</p></div>
+        <div class="mono">3 GUIDES · READINESS QUIZ →</div>
+      </div>
+    </section>
+    <section class="ledger">
+      <div><div class="mono">RAMSTONE SPECIMEN INDEX</div><div style="font-size:13px;color:#444;margin-top:4px;">Complete reference archive</div></div>
+      <div class="spec-pill"><strong style="font-size:22px;font-family:'Archivo';">MOA</strong><span class="mono">8P</span></div>
+      <div class="spec-pill"><strong style="font-size:22px;font-family:'Archivo';">SRS</strong><span class="mono">56P</span></div>
+      <div class="spec-pill"><strong style="font-size:22px;font-family:'Archivo';">SDD</strong><span class="mono">117P</span></div>
+      <div class="spec-pill"><strong style="font-size:22px;font-family:'Archivo';">SPMP</strong><span class="mono">61P</span></div>
+      <div class="spec-pill"><strong style="font-size:22px;font-family:'Archivo';">STD</strong><span class="mono">84P</span></div>
+    </section>
+  </main>
+</body>
+</html>
+

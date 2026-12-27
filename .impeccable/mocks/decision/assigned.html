@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Print-Row Riso Bindery</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #141418; color: #141418;
+    font-family: 'Onest', sans-serif;
+    display: grid; grid-template-columns: 96px 1fr;
+  }
+  .spine {
+    background: #141418; color: #F4F3EE;
+    border-right: 3px solid #141418;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px 0; position: relative;
+  }
+  .tabs { display: flex; flex-direction: column; gap: 10px; padding-left: 12px; }
+  .tab {
+    padding: 16px 10px; font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    writing-mode: vertical-rl; text-orientation: mixed;
+    border-radius: 8px 0 0 8px; border: 2px solid #141418; border-right: 0;
+  }
+  .t-active { background: #0057FF; color: #FFFFFF; transform: translateX(4px); }
+  .t-coral { background: #FF335F; color: #FFFFFF; }
+  .t-paper { background: #E4E2DA; color: #141418; }
+  .sheet {
+    background: #F4F3EE; height: 900px;
+    display: grid; grid-template-rows: auto auto 1fr auto;
+    position: relative;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 44px; border-bottom: 2px solid #141418;
+    background: #ECEAE2;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .stamp {
+    background: #0057FF; color: #FFF; font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 700; padding: 5px 10px; letter-spacing: 0.06em;
+  }
+  .nav { display: flex; gap: 26px; font-size: 14px; font-weight: 600; }
+  .stop-flag {
+    background: #FF335F; color: #FFF; padding: 10px 44px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+    border-bottom: 2px solid #141418;
+  }
+  .main {
+    display: grid; grid-template-columns: 1.25fr 0.95fr;
+    gap: 48px; padding: 40px 44px 28px;
+  }
+  .kicker {
+    display: inline-block; border: 2px solid #0057FF; color: #0057FF;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Archivo', sans-serif; font-size: 58px; font-weight: 900;
+    line-height: 0.98; letter-spacing: -0.03em; color: #141418;
+  }
+  h1 span { color: #0057FF; }
+  .lead {
+    margin-top: 20px; font-size: 18px; line-height: 1.62;
+    max-width: 560px; color: #2B2B33;
+  }
+  .actions { margin-top: 26px; display: flex; gap: 14px; }
+  .btn-primary {
+    background: #141418; color: #F4F3EE; padding: 14px 24px;
+    font-weight: 700; font-size: 15px; border: 2px solid #141418;
+    box-shadow: 5px 5px 0 #0057FF;
+  }
+  .btn-sec {
+    background: #F4F3EE; color: #141418; padding: 14px 22px;
+    font-weight: 700; font-size: 15px; border: 2px solid #141418;
+  }
+  .reading-list {
+    background: #FFFFFF; border: 2px solid #141418; padding: 26px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .rl-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid #141418; padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .rl-title { font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800; }
+  .guide-row {
+    padding: 13px 0; border-bottom: 1px dashed #BDBAB0;
+    display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 12px;
+  }
+  .g-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    background: #EBF1FF; color: #0057FF; padding: 3px 7px; text-align: center;
+  }
+  .g-name { font-size: 16px; font-weight: 600; }
+  .g-min { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C5C66; }
+  .baseline-shelf {
+    border-top: 2px solid #141418; background: #ECEAE2;
+    padding: 22px 44px 28px;
+  }
+  .shelf-head {
+    display: flex; justify-content: space-between; margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+  .specimens {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: end;
+  }
+  .spec {
+    background: #FFFFFF; border: 2px solid #141418; padding: 14px 16px;
+    border-top: 6px solid #0057FF; height: 112px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .spec.hot { border-top-color: #FF335F; }
+  .spec-code { font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 900; }
+  .spec-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A4A55; }
+</style>
+</head>
+<body>
+  <aside class="spine">
+    <div class="tabs">
+      <div class="tab t-active">01 · PLAN</div>
+      <div class="tab t-coral">02 · BUILD</div>
+      <div class="tab t-paper">03 · DOCS</div>
+      <div class="tab t-paper">04 · DEFEND</div>
+    </div>
+  </aside>
+  <div class="sheet">
+    <header class="topbar">
+      <div class="brand">
+        <span class="stamp">CSG · BINDERY ED.</span>
+        <strong style="font-family:'Archivo';font-size:18px;">Capstone Survival Guide</strong>
+      </div>
+      <nav class="nav">
+        <span>Roadmap</span><span>18 Guides</span><span>SCC SRS</span><span>Diagrams</span><span>Templates</span><span>Quiz</span>
+      </nav>
+      <span class="stamp" style="background:#141418;">EDITION: SCC IT · Cmd+K</span>
+    </header>
+    <div class="stop-flag">
+      <span>▶ FOLDED STOP-FLAG · WHERE YOU LEFT OFF: SCC SRS Section 3.2 Use-Case Traceability</span>
+      <span>RESUME READING →</span>
+    </div>
+    <section class="main">
+      <div>
+        <span class="kicker">SAINT COLUMBAN COLLEGE · CCS BSIT FIELD MANUAL</span>
+        <h1>Survive capstone.<br/><span>Bind the proof.</span></h1>
+        <p class="lead">Every weekly gate, role playbook, and ISO/IEEE chapter wired directly to a complete 5-document BSIT specimen set — kept clean for 2 AM reading sprints.</p>
+        <div class="actions">
+          <div class="btn-primary">Open SCC IT Edition →</div>
+          <div class="btn-sec">Browse all 18 guides</div>
+        </div>
+      </div>
+      <div class="reading-list">
+        <div class="rl-head">
+          <span class="rl-title">Start This Week</span>
+          <span style="font-family:'JetBrains Mono';font-size:12px;color:#0057FF;">CLEARED READING SHEET</span>
+        </div>
+        <div class="guide-row"><span class="g-tag">PLAN</span><span class="g-name">Scoping to an MVP Without Panic</span><span class="g-min">6 MIN</span></div>
+        <div class="guide-row"><span class="g-tag">SRS</span><span class="g-name">Writing the Proposal &amp; Objectives</span><span class="g-min">8 MIN</span></div>
+        <div class="guide-row"><span class="g-tag">BUILD</span><span class="g-name">Git, Branches &amp; Role Ownership</span><span class="g-min">7 MIN</span></div>
+        <div class="guide-row" style="border:0;"><span class="g-tag" style="background:#FFE8EE;color:#FF335F;">DEFEND</span><span class="g-name">Panel Q&amp;A Bank: 30 Real Questions</span><span class="g-min">9 MIN</span></div>
+      </div>
+    </section>
+    <footer class="baseline-shelf">
+      <div class="shelf-head">
+        <span>RAMSTONE / KINGPAO SPECIMEN FOLIO — REGISTERED LIFECYCLE BASELINE</span>
+        <span>5 VERIFIED PDF SPECIMENS · 326 PAGES</span>
+      </div>
+      <div class="specimens">
+        <div class="spec"><span class="spec-code">MOA</span><span class="spec-meta">CLIENT AGREEMENT · 8P PDF</span></div>
+        <div class="spec hot"><span class="spec-code">SRS</span><span class="spec-meta">IEEE 830 / SCC · 56P PDF</span></div>
+        <div class="spec"><span class="spec-code">SDD</span><span class="spec-meta">ROMAN FOOTER · 117P PDF</span></div>
+        <div class="spec"><span class="spec-code">SPMP</span><span class="spec-meta">PM SCHEDULE · 61P PDF</span></div>
+        <div class="spec hot"><span class="spec-code">STD</span><span class="spec-meta">QA TEST CASES · 84P PDF</span></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+

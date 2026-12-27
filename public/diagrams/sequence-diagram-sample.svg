@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="100%" height="100%" style="background:#ffffff; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <marker id="sync-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#1e40af" />
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6" />
+    </marker>
+    <filter id="box-shadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="800" fill="#ffffff" />
+
+  <!-- ================= HEADER ================= -->
+  <rect x="0" y="0" width="1120" height="52" fill="#0f172a" />
+  <circle cx="28" cy="26" r="6" fill="#3b82f6" />
+  <text x="44" y="31" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0.5">UML SEQUENCE DIAGRAM SPECIMEN</text>
+  <text x="1080" y="31" text-anchor="end" fill="#94a3b8" font-size="12" font-weight="500">SDD Design View - Place Order &amp; Pay (CampusHub)</text>
+
+  <!-- ================= MAIN PANEL ================= -->
+  <rect x="20" y="64" width="1080" height="642" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="40" y="90" fill="#0f172a" font-size="13" font-weight="700" letter-spacing="0.4">USE CASE REALIZATION: PLACE ORDER &amp; PAY</text>
+  <text x="40" y="106" fill="#64748b" font-size="10" font-style="italic">Time flows top to bottom. Participant names match the SRS use cases and SDD class diagram.</text>
+
+  <!-- ================= LIFELINE HEADERS ================= -->
+  <!-- 1. Student (Actor) x=115 -->
+  <g transform="translate(115, 122)">
+    <circle cx="0" cy="8" r="8" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+    <line x1="0" y1="16" x2="0" y2="32" stroke="#1e40af" stroke-width="2" />
+    <line x1="-12" y1="22" x2="12" y2="22" stroke="#1e40af" stroke-width="2" />
+    <line x1="0" y1="32" x2="-9" y2="44" stroke="#1e40af" stroke-width="2" />
+    <line x1="0" y1="32" x2="9" y2="44" stroke="#1e40af" stroke-width="2" />
+    <text x="0" y="60" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Student</text>
+  </g>
+
+  <!-- 2. :OrderUI x=325 -->
+  <g filter="url(#box-shadow)">
+    <rect x="255" y="130" width="140" height="44" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <text x="325" y="148" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">&lt;&lt;boundary&gt;&gt;</text>
+    <text x="325" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">:OrderUI</text>
+  </g>
+
+  <!-- 3. :OrderController x=545 -->
+  <g filter="url(#box-shadow)">
+    <rect x="465" y="130" width="160" height="44" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <text x="545" y="148" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">&lt;&lt;control&gt;&gt;</text>
+    <text x="545" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">:OrderController</text>
+  </g>
+
+  <!-- 4. :Order x=765 -->
+  <g filter="url(#box-shadow)">
+    <rect x="695" y="130" width="140" height="44" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+    <text x="765" y="148" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">&lt;&lt;entity&gt;&gt;</text>
+    <text x="765" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">:Order</text>
+  </g>
+
+  <!-- 5. :PaymentGateway x=985 -->
+  <g filter="url(#box-shadow)">
+    <rect x="905" y="130" width="160" height="44" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+    <text x="985" y="148" text-anchor="middle" fill="#7c3aed" font-size="9.5" font-weight="600">&lt;&lt;external&gt;&gt;</text>
+    <text x="985" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">:PaymentGateway</text>
+  </g>
+
+  <!-- ================= VERTICAL LIFELINES ================= -->
+  <line x1="115" y1="188" x2="115" y2="686" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5" />
+  <line x1="325" y1="174" x2="325" y2="686" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5" />
+  <line x1="545" y1="174" x2="545" y2="686" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5" />
+  <line x1="765" y1="174" x2="765" y2="686" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5" />
+  <line x1="985" y1="174" x2="985" y2="686" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5" />
+
+  <!-- ================= ACTIVATION BARS ================= -->
+  <rect x="319" y="210" width="12" height="456" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+  <rect x="539" y="250" width="12" height="398" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+  <rect x="759" y="286" width="12" height="52" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+  <rect x="979" y="400" width="12" height="60" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+  <rect x="759" y="484" width="12" height="42" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+
+  <!-- ================= COMBINED FRAGMENT (ALT) ================= -->
+  <rect x="275" y="362" width="770" height="296" rx="8" fill="#ffffff" fill-opacity="0.55" stroke="#64748b" stroke-width="1.5" />
+  <!-- Fragment Pentagon Label -->
+  <polygon points="275,362 332,362 332,378 322,386 275,386" fill="#0f172a" />
+  <text x="299" y="378" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">alt</text>
+  <text x="344" y="378" fill="#0f172a" font-size="11" font-weight="700">[paymentAuthorized = true]</text>
+
+  <!-- Divider between alt branches -->
+  <line x1="275" y1="560" x2="1045" y2="560" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" />
+  <text x="290" y="578" fill="#b91c1c" font-size="11" font-weight="700">[else: payment declined]</text>
+
+  <!-- ================= MESSAGES ================= -->
+  <!-- 1: Student -> OrderUI -->
+  <line x1="115" y1="216" x2="317" y2="216" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="216" y="209" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">1: selectItems(menuItemId, qty)</text>
+
+  <!-- 2: OrderUI -> OrderController -->
+  <line x1="331" y1="256" x2="537" y2="256" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="434" y="249" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">2: createOrder(studentId, items)</text>
+
+  <!-- 3: OrderController -> Order -->
+  <line x1="551" y1="292" x2="757" y2="292" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="654" y="285" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">3: calculateTotal(items)</text>
+
+  <!-- 4: Order -> OrderController (return) -->
+  <line x1="759" y1="332" x2="553" y2="332" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="654" y="325" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">4: totalAmount</text>
+
+  <!-- 5: OrderController -> PaymentGateway -->
+  <line x1="551" y1="406" x2="977" y2="406" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="765" y="399" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">5: authorizePayment(orderId, totalAmount)</text>
+
+  <!-- 6: PaymentGateway -> OrderController (return) -->
+  <line x1="979" y1="450" x2="553" y2="450" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="765" y="443" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">6: paymentApproved(txRef)</text>
+
+  <!-- 7: OrderController -> Order -->
+  <line x1="551" y1="490" x2="757" y2="490" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="654" y="483" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">7: markPaid(txRef)</text>
+
+  <!-- 8: OrderController -> OrderUI -> Student (return receipt) -->
+  <line x1="539" y1="534" x2="333" y2="534" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="436" y="527" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">8: orderConfirmed(receipt)</text>
+
+  <line x1="319" y1="544" x2="117" y2="544" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="218" y="537" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">displayReceipt()</text>
+
+  <!-- Else branch: 5b Payment declined -> 6b Show error -->
+  <line x1="539" y1="606" x2="333" y2="606" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="436" y="599" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="600">5b: paymentDeclined(reason)</text>
+
+  <line x1="319" y1="636" x2="117" y2="636" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="218" y="629" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="600">6b: showRetryError(reason)</text>
+
+  <!-- ================= LEGEND ================= -->
+  <rect x="20" y="722" width="1080" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="40" y="746" fill="#0f172a" font-size="11" font-weight="700" letter-spacing="0.4">NOTATION KEY:</text>
+
+  <line x1="150" y1="742" x2="195" y2="742" stroke="#1e40af" stroke-width="1.8" marker-end="url(#sync-arrow)" />
+  <text x="204" y="746" fill="#334155" font-size="11">Synchronous call</text>
+
+  <line x1="330" y1="742" x2="375" y2="742" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#return-arrow)" />
+  <text x="384" y="746" fill="#334155" font-size="11">Return message</text>
+
+  <rect x="505" y="734" width="10" height="16" rx="2" fill="#dbeafe" stroke="#1e40af" stroke-width="1.4" />
+  <text x="524" y="746" fill="#334155" font-size="11">Activation bar</text>
+
+  <rect x="630" y="734" width="26" height="16" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4" />
+  <text x="643" y="746" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">alt</text>
+  <text x="664" y="746" fill="#334155" font-size="11">Conditional branch</text>
+
+  <text x="40" y="768" fill="#64748b" font-size="10">Tip: Create one sequence diagram per key use case (or complex flow) in your SDD, using exact method names from your class diagram.</text>
+</svg>

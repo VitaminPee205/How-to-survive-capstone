@@ -4,6 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /* Print-Row Bindery — Warm Cream Paper & Deep Pine-Teal Ink (Light Mode) */
   --background: #fbf9f4;
   --foreground: #1d1c19;
   --card: #fffdf8;
@@ -11,24 +12,37 @@
   --muted: #f1ece1;
   --muted-foreground: #5f594d;
   --border: #e3dccd;
+  --border-strong: #2b2923;
   --input: #d9d1c0;
   --ring: #0f766e;
   --primary: #115e59;
   --primary-foreground: #f5fffd;
-  --secondary: #f1ece1;
-  --secondary-foreground: #2b2923;
+  --secondary: #e7f2ef;
+  --secondary-foreground: #0f3f3a;
+  --coral: #0f766e;
+  --coral-foreground: #f5fffd;
+  --coral-wash: #e7f2ef;
   --accent: #e7f2ef;
   --accent-foreground: #0f3f3a;
   --destructive: #b91c1c;
   --destructive-foreground: #fff7f7;
+  --spine: #14130f;
+  --spine-elevated: #1b1a15;
+  --spine-border: #332f26;
+  --spine-foreground: #ece7dc;
+  --spine-muted: #b2ab9d;
+  --spine-accent: #5eead4;
+  --spine-accent-foreground: #0b2925;
   --phase-plan: #1d4ed8;
   --phase-build: #047857;
   --phase-document: #92400e;
   --phase-defend: #be123c;
+  --ease-bindery: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 .dark {
+  /* Print-Row Bindery — Warm Obsidian Charcoal & Luminous Mint-Teal (Dark Mode) */
   --background: #14130f;
   --foreground: #ece7dc;
   --card: #1b1a15;
@@ -36,16 +50,27 @@
   --muted: #24221b;
   --muted-foreground: #b2ab9d;
   --border: #332f26;
+  --border-strong: #4a4438;
   --input: #3d382e;
   --ring: #5eead4;
   --primary: #5eead4;
   --primary-foreground: #0b2925;
-  --secondary: #24221b;
-  --secondary-foreground: #ece7dc;
+  --secondary: #1d2f2b;
+  --secondary-foreground: #b8f5e8;
+  --coral: #2dd4bf;
+  --coral-foreground: #07221f;
+  --coral-wash: #1d2f2b;
   --accent: #1d2f2b;
   --accent-foreground: #b8f5e8;
   --destructive: #f87171;
   --destructive-foreground: #2a0a0a;
+  --spine: #0e0d0a;
+  --spine-elevated: #1b1a15;
+  --spine-border: #332f26;
+  --spine-foreground: #ece7dc;
+  --spine-muted: #b2ab9d;
+  --spine-accent: #5eead4;
+  --spine-accent-foreground: #0b2925;
   --phase-plan: #93b4ff;
   --phase-build: #4ade9e;
   --phase-document: #fbbf24;
@@ -61,25 +86,39 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-coral: var(--coral);
+  --color-coral-foreground: var(--coral-foreground);
+  --color-coral-wash: var(--coral-wash);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-spine: var(--spine);
+  --color-spine-elevated: var(--spine-elevated);
+  --color-spine-border: var(--spine-border);
+  --color-spine-foreground: var(--spine-foreground);
+  --color-spine-muted: var(--spine-muted);
+  --color-spine-accent: var(--spine-accent);
+  --color-spine-accent-foreground: var(--spine-accent-foreground);
   --color-phase-plan: var(--phase-plan);
   --color-phase-build: var(--phase-build);
   --color-phase-document: var(--phase-document);
   --color-phase-defend: var(--phase-defend);
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    "Archivo Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif:
-    "Newsreader Variable", ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "Archivo Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
@@ -97,13 +136,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
-    line-height: 1.65;
+    line-height: 1.66;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     caret-color: var(--color-primary);
-    scrollbar-color: color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)
+    scrollbar-color: color-mix(in oklab, var(--color-muted-foreground) 40%, transparent)
       transparent;
   }
 
@@ -127,17 +165,19 @@
 
   h1,
   h2 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   h3,
   h4 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
-    line-height: 1.28;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 1.22;
     text-wrap: balance;
   }
 
@@ -167,15 +207,7 @@
   }
 }
 
-@utility paper-grid {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in oklab, var(--color-foreground) 9%, transparent) 1px,
-    transparent 0
-  );
-  background-size: 22px 22px;
-}
-
+/* Cleared reading sanctuary: pure ground, 68ch measure, zero background interference */
 .prose {
   --tw-prose-body: var(--color-foreground);
   --tw-prose-headings: var(--color-foreground);
@@ -186,21 +218,16 @@
   --tw-prose-bullets: var(--color-muted-foreground);
   --tw-prose-hr: var(--color-border);
   --tw-prose-quotes: var(--color-foreground);
-  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-quote-borders: var(--color-primary);
   --tw-prose-captions: var(--color-muted-foreground);
   --tw-prose-code: var(--color-foreground);
   --tw-prose-pre-code: #f4f1e8;
-  --tw-prose-pre-bg: #22201a;
+  --tw-prose-pre-bg: #1b1a15;
   --tw-prose-th-borders: var(--color-border);
   --tw-prose-td-borders: var(--color-border);
-  max-width: 66ch;
-  font-size: 1.03125rem;
-  line-height: 1.78;
-}
-
-.dark .prose {
-  line-height: 1.8;
-  letter-spacing: 0.005em;
+  max-width: 68ch;
+  font-size: 1.025rem;
+  line-height: 1.76;
 }
 
 .prose :where(p):not(:where([class~="not-prose"] *)) {
@@ -209,15 +236,15 @@
 }
 
 .prose :where(li):not(:where([class~="not-prose"] *)) {
-  margin-top: 0.4em;
-  margin-bottom: 0.4em;
+  margin-top: 0.42em;
+  margin-bottom: 0.42em;
   line-height: 1.7;
 }
 
 .prose :where(h2, h3):not(:where([class~="not-prose"] *)) {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.022em;
   scroll-margin-top: 6rem;
   text-wrap: balance;
 }
@@ -225,24 +252,24 @@
 .prose :where(h2):not(:where([class~="not-prose"] *)) {
   margin-top: 2.5em;
   margin-bottom: 0.7em;
-  padding-top: 0.55em;
+  padding-top: 0.65em;
   border-top: 1px solid var(--color-border);
-  font-size: 1.65rem;
-  line-height: 1.25;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 .prose :where(h3):not(:where([class~="not-prose"] *)) {
   margin-top: 1.85em;
   margin-bottom: 0.5em;
-  font-size: 1.275rem;
-  line-height: 1.32;
+  font-size: 1.25rem;
+  line-height: 1.28;
 }
 
 .prose :where(a):not(:where([class~="not-prose"] *)) {
-  font-weight: 500;
-  text-decoration-thickness: 1px;
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
 }
 
 .prose :where(a):not(:where([class~="not-prose"] *)):hover {
@@ -251,10 +278,12 @@
 
 .prose :where(code):not(:where([class~="not-prose"], pre *)) {
   border-radius: 0.35rem;
+  border: 1px solid var(--color-border);
   background-color: var(--color-muted);
-  padding: 0.15rem 0.4rem;
-  font-size: 0.875em;
-  font-weight: 500;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.86em;
+  font-weight: 600;
+  font-family: var(--font-mono);
 }
 
 .prose :where(code):not(:where([class~="not-prose"], pre *))::before,
@@ -263,17 +292,17 @@
 }
 
 .prose :where(pre):not(:where([class~="not-prose"] *)) {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-spine-border);
   border-radius: 0.75rem;
   line-height: 1.65;
 }
 
 .prose :where(blockquote):not(:where([class~="not-prose"] *)) {
-  border-left-width: 2px;
+  border-left-width: 1px;
   border-left-color: var(--color-primary);
   background-color: var(--color-muted);
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.5rem 1.15rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.75rem 1.2rem;
   font-style: normal;
 }
 
@@ -288,8 +317,8 @@
 }
 
 .prose :where(th):not(:where([class~="not-prose"] *)) {
-  font-family: var(--font-sans);
-  font-size: 0.775rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-muted-foreground);
@@ -300,7 +329,7 @@
   color: var(--color-muted-foreground);
   text-decoration: none;
   opacity: 0;
-  transition: opacity 150ms ease;
+  transition: opacity 160ms var(--ease-bindery);
 }
 
 .prose :is(h2, h3):hover .heading-anchor,
@@ -321,4 +350,33 @@
   .print-avoid-break {
     break-inside: avoid;
   }
+}
+
+/* Print-Row Bindery structural vocabulary */
+@utility riso-registration-bar {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 68%,
+    var(--color-spine-accent) 68%,
+    var(--color-spine-accent) 100%
+  );
+}
+
+@utility bindery-sheet {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+@utility bindery-rule-top {
+  border-top: 2px solid var(--color-border-strong);
+}
+
+@utility bindery-tab-slide {
+  transition:
+    transform 220ms var(--ease-bindery),
+    border-color 180ms var(--ease-bindery),
+    background-color 180ms var(--ease-bindery),
+    color 180ms var(--ease-bindery);
 }

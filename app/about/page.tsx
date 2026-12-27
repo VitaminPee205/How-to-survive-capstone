@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Heart,
-  Shield,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Shield, Users } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -37,29 +28,25 @@ const principles = [
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <Heart aria-hidden="true" className="size-3" />
-          About this project
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
           The guide I wish existed before capstone
         </h1>
-        <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
+        <p className="text-muted-foreground mt-4 max-w-3xl text-lg leading-relaxed">
           Capstone advice is usually scattered across group chats, upperclassmen lore, and
-          a PDF nobody reads until week ten. This site puts the useful parts in one place
-          and organizes them around the four phases every team goes through.
+          a PDF nobody reads until week ten. This site binds the useful parts in one place
+          around the four phases every team goes through.
         </p>
       </div>
 
-      <div className="border-phase-document/30 bg-phase-document/5 text-muted-foreground mt-8 rounded-2xl border p-5 text-sm leading-relaxed">
-        <p className="flex items-start gap-2">
+      <div className="border-phase-document/35 bg-phase-document/8 text-muted-foreground mt-8 rounded-xl border p-5 text-sm leading-relaxed">
+        <p className="flex items-start gap-2.5">
           <Shield
             aria-hidden="true"
             className="text-phase-document mt-0.5 size-4 shrink-0"
           />
           <span>
-            <span className="text-foreground font-medium">
+            <span className="text-foreground font-semibold">
               This is an unofficial student resource.
             </span>{" "}
             It is not affiliated with or endorsed by SCC. Requirements change by program
@@ -71,21 +58,27 @@ export default function AboutPage() {
       </div>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl font-semibold">Who it is for</h2>
+        <h2 className="font-display text-2xl font-extrabold">Who it is for</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="border-border bg-card rounded-2xl border p-5">
-            <Users aria-hidden="true" className="text-primary size-5" />
-            <h3 className="mt-3 font-medium">Students about to start</h3>
-            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-              Use the roadmap to understand what the next few months actually look like,
-              then save the guide you need next.
+          <div className="border-t-primary border-border bg-card border border-t-4 p-5">
+            <div className="flex items-center gap-2">
+              <Users aria-hidden="true" className="text-primary size-4.5" />
+              <h3 className="font-display text-base font-bold">
+                Students about to start
+              </h3>
+            </div>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              Use the roadmap to understand what the next two semesters actually look
+              like, then save the guide you need next.
             </p>
           </div>
-          <div className="border-border bg-card rounded-2xl border p-5">
-            <BookOpen aria-hidden="true" className="text-primary size-5" />
-            <h3 className="mt-3 font-medium">Students in the middle</h3>
-            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-              Jump straight to the guide for your current problem: scope creep, git
+          <div className="border-t-coral border-border bg-card border border-t-4 p-5">
+            <div className="flex items-center gap-2">
+              <BookOpen aria-hidden="true" className="text-coral size-4.5" />
+              <h3 className="font-display text-base font-bold">Students in the middle</h3>
+            </div>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              Jump straight to the guide for your current problem: scope creep, Git
               conflicts, a missing teammate, or a defense deck.
             </p>
           </div>
@@ -93,8 +86,8 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl font-semibold">What this is not</h2>
-        <ul className="mt-4 space-y-3">
+        <h2 className="font-display text-2xl font-extrabold">What this is not</h2>
+        <ul className="border-border bg-card mt-4 space-y-3 rounded-xl border p-5">
           {[
             "Not a replacement for your capstone handbook, syllabus, or adviser.",
             "Not a promise that any topic, stack, or timeline will be approved.",
@@ -116,16 +109,15 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl font-semibold">Principles</h2>
-        <div className="mt-4 space-y-3">
+        <h2 className="font-display text-2xl font-extrabold">Principles</h2>
+        <div className="border-border bg-card divide-border mt-4 divide-y rounded-xl border">
           {principles.map((principle, index) => (
-            <div
-              key={principle.title}
-              className="border-border bg-card flex gap-4 rounded-2xl border p-5"
-            >
-              <span className="text-primary font-mono text-xs">0{index + 1}</span>
+            <div key={principle.title} className="flex gap-4 p-5">
+              <span className="text-primary font-mono text-xs font-bold">
+                0{index + 1}
+              </span>
               <div>
-                <h3 className="font-medium">{principle.title}</h3>
+                <h3 className="font-display text-base font-bold">{principle.title}</h3>
                 <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
                   {principle.body}
                 </p>
@@ -136,44 +128,43 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl font-semibold">How it is built</h2>
+        <h2 className="font-display text-2xl font-extrabold">How it is built</h2>
         <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
           Next.js, TypeScript, Tailwind CSS, and MDX. Content lives in the repository so
-          every guide is versioned and reviewable. Saved guides stay in your browser;
-          there is no account and no tracking. The project is intentionally small enough
-          to maintain between terms.
+          every guide is versioned and reviewable. Local progress works immediately in
+          your browser without an account, with optional profile bookmark sync.
         </p>
       </section>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl font-semibold">Creator and updates</h2>
-        <div className="border-border bg-card mt-4 rounded-2xl border p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-extrabold">Creator and updates</h2>
+        <div className="border-border bg-card mt-4 rounded-xl border p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-medium">Rendonn Clyde M. Pidor</p>
+            <p className="font-display font-bold">Rendonn Clyde M. Pidor</p>
             <a
               href="https://github.com/VitaminPee205"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary text-xs font-medium underline underline-offset-4"
+              className="text-primary font-mono text-xs font-bold underline underline-offset-4"
             >
               github.com/VitaminPee205
             </a>
           </div>
-          <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-            This site is a student-maintained project, and it is open for collaboration,
+          <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+            This site is a student-maintained project open for collaboration,
             corrections, and updates. Open an issue or PR on{" "}
             <a
               href="https://github.com/VitaminPee205/How-to-survive-capstone"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary underline underline-offset-4"
+              className="text-primary font-semibold underline underline-offset-4"
             >
               GitHub
             </a>
             , or email{" "}
             <a
               href="mailto:cpidor72@gmail.com"
-              className="text-primary underline underline-offset-4"
+              className="text-primary font-semibold underline underline-offset-4"
             >
               cpidor72@gmail.com
             </a>{" "}
@@ -182,27 +173,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="border-border bg-muted/40 mt-12 rounded-3xl border p-6 sm:p-8">
-        <div className="flex items-start gap-3">
-          <Sparkles aria-hidden="true" className="text-primary mt-0.5 size-5 shrink-0" />
-          <div>
-            <h2 className="font-serif text-xl font-semibold">
-              Start with one guide, not the whole site
-            </h2>
-            <p className="text-muted-foreground mt-1.5 max-w-xl text-sm leading-relaxed">
-              Pick the phase that matches your week and read one guide. Then do one thing
-              from it. That is enough for today.
-            </p>
-          </div>
-        </div>
+      <div className="border-t-primary border-border bg-card mt-12 border border-t-4 p-6 sm:p-8">
+        <h2 className="font-display text-xl font-extrabold">
+          Start with one guide, not the whole site
+        </h2>
+        <p className="text-muted-foreground mt-1.5 max-w-xl text-sm leading-relaxed">
+          Pick the phase that matches your week and read one guide. Then do one thing from
+          it. That is enough for today.
+        </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Button asChild className="rounded-full">
+          <Button asChild>
             <Link href="/roadmap">
               Open the roadmap
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline">
             <Link href="/guides">Browse guides</Link>
           </Button>
         </div>

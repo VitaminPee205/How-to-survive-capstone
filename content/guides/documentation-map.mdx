@@ -4,7 +4,7 @@ description: "What goes in each chapter, how to build a traceability matrix, and
 pillar: docs
 phase: document
 order: 1
-updated: "2026-10-22"
+updated: "2026-12-26"
 tags: ["documentation", "chapters", "evidence", "traceability"]
 featured: false
 draft: false
@@ -42,25 +42,60 @@ Some capstone programs require a formal document set instead of, or alongside, t
 | [STD](/standards/std) | Test strategy, cases, results, and coverage | QA |
 | [SPMP](/standards/spmp) | WBS, schedule, risks, quality gates, and change control | Project manager |
 
+<Callout type="note" title="Typical owner does not mean solo work">
+
+Each document has a typical owner to coordinate drafts, version history, and sign-off, **not** to write it alone. Building and keeping all four documents consistent requires teamwork across the whole group:
+
+- **Project manager** aligns scope, schedule, risks, and change control across the SRS, SPMP, and client approvals.
+- **Developer** contributes technical requirements, interfaces, architecture details, and realistic effort estimates across the SRS, SDD, and SPMP.
+- **QA** reviews testability, measurable acceptance criteria, and traceability across the SRS, SDD, and STD.
+
+</Callout>
+
 Use one ID chain across all four: `REQ-F-001` → `DES-003` → `TC-012` → `RES-012`. The [traceability matrix](/standards/traceability) explains how to keep it current. If your school provides its own templates, use those headings and treat this mapping as a cross-check.
 
 At SCC, use the [SCC IT edition](/scc/srs) for the BSIT SRS structure: cover page, signature page, change history, preface, use-case-driven Section 3.2, and appendices.
 
 ## The traceability matrix
 
-This is the single most useful documentation artifact you can build. It connects every objective to a feature, a test, and a piece of evidence.
+In plain English, a **traceability matrix** is a checklist table that proves you actually built and tested everything you promised.
 
-| Objective | Feature | Test or evidence | Result |
-| --- | --- | --- | --- |
-| Record attendance in under two minutes | Event check-in screen | Timed task test with five users | Average 1:42 |
-| Prevent duplicate bookings | Unique slot constraint | Duplicate submission test | Rejected with clear error |
-| Let officers export a member summary | CSV export | Export test with 100 records | Correct totals, 3 seconds |
+Every capstone starts with promises—your **objectives** in Chapter 1 or your **requirements** in the SRS. The matrix draws a straight line from each promise to:
 
-When a panel asks "how do you know it works?", you point to a row. When a chapter feels vague, the matrix shows what is missing. Build it early and update it as the system changes.
+1. **The feature** you built to fulfill it (and where it is in your design/SDD).
+2. **The test or proof** you ran to check it.
+3. **The result** that happened when you tested it.
+4. **The status** (Pass, Needs Fix, or Pending).
+
+### Expanded example
+
+| ID | Objective / Requirement | Feature (SDD / Code) | Test or Evidence (STD) | Result | Status |
+| --- | --- | --- | --- | --- | --- |
+| `REQ-F-001` | Let authorized users sign in securely | Login page + role-based session check (`DES-001`) | `TC-001`: valid login, wrong password, and locked route test | Valid login enters dashboard; invalid/unauthorized blocked | Pass |
+| `REQ-F-002` | Record attendance in under two minutes | Event check-in screen (`DES-002`) | `TC-002`: timed task test with five users | Average **1:42** (all 5 under 2:00) | Pass |
+| `REQ-F-003` | Prevent duplicate bookings | Unique slot rule in database + form warning (`DES-003`) | `TC-003`: submit the same slot twice in a row | Second request rejected with clear error message | Pass |
+| `REQ-F-004` | Let officers export a member summary | CSV export button + server report query (`DES-004`) | `TC-004`: export test with 100 sample records | Totals match database; download finishes in **3 seconds** | Pass |
+| `REQ-NF-001` | Work smoothly on mobile phones | Responsive layout and touch-friendly forms (`DES-005`) | `TC-005`: test core flow on 360px phone screen + screenshots | No horizontal scroll; buttons easy to tap | Pass |
+| `REQ-NF-002` | Recover safely if an external API fails | Fallback message + retry state (`DES-006`) | `TC-006`: disconnect network / mock failed API response | Shows friendly error and retry button; no blank crash | Pass |
+
+### Why this helps during defense
+
+- **Empty "Feature" column?** You promised something in Chapter 1 or your SRS that you never built.
+- **Empty "Test or Evidence" column?** You built a feature, but you have no proof it works.
+- **Panel asks "How do you know it works?"** You point to the exact row and its test result instead of guessing.
+
+### How to make your own (4 quick steps)
+
+1. List every objective from Chapter 1 or every requirement from your SRS (`REQ-F-001`, `REQ-F-002`, etc.).
+2. Next to each one, write the screen, button, or database rule you built for it.
+3. Add a simple test you can repeat (what you did, what you typed, or who tried it).
+4. Record the actual result, date, and status after you test it—not before.
+
+Want to see the full formal ID chain (`SRS → SDD → Code → STD`)? Read the [Traceability Matrix guide](/standards/traceability).
 
 <Callout type="tip" title="Write the matrix before the chapters">
 
-The matrix exposes scope gaps while you can still fix them. It also gives each chapter a job, which is the fastest cure for blank-page paralysis.
+The matrix shows missing features and missing tests while you still have time to fix them. It also gives each chapter a clear job, which is the fastest cure for blank-page paralysis.
 
 </Callout>
 

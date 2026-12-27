@@ -18,10 +18,13 @@ export function Progress({
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped)}
       aria-label={label}
-      className={cn("bg-muted h-2 w-full overflow-hidden rounded-full", className)}
+      className={cn(
+        "border-border bg-muted h-2.5 w-full overflow-hidden rounded-sm border",
+        className,
+      )}
     >
       <div
-        className="bg-primary h-full rounded-full transition-[width] duration-300"
+        className="bg-primary h-full transition-[width] duration-300"
         style={{ width: `${clamped}%` }}
       />
     </div>

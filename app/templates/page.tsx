@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Calendar,
   CheckCircle2,
   ChevronDown,
   Download,
@@ -20,6 +21,7 @@ import { getSchoolDocumentBySlug } from "@/content/school-documents";
 import { standardsDocs } from "@/content/standards";
 import { templatesByCategory } from "@/content/templates";
 import { getGuideBySlug } from "@/lib/content";
+import { cn, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Templates & Writing Guides",
@@ -29,42 +31,47 @@ export const metadata: Metadata = {
 
 export default function TemplatesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-xs">
           <li>
             <Link href="/" className="hover:text-foreground">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-foreground/80" aria-current="page">
+          <li className="text-foreground font-semibold" aria-current="page">
             Templates &amp; Guides
           </li>
         </ol>
       </nav>
 
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
-          Steal the structure
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
+          Capstone document examples
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-          Five real SCC BSIT capstone PDFs (RAMSTONE), paired with writing guides and
-          review checks. Use them for structure and depth—always follow your own
-          school&apos;s required headings (see the{" "}
-          <Link href="/scc/srs" className="text-primary font-medium hover:underline">
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
+          Five real SCC BSIT capstone PDFs (RAMSTONE, AY 2025–2026), paired with writing
+          guides and panel checklists. Use them to see how each document looks—always
+          follow your own school&apos;s required headings (see the{" "}
+          <Link href="/scc/srs" className="text-primary font-semibold hover:underline">
             SCC SRS guide
           </Link>
           ,{" "}
-          <Link href="/standards" className="text-primary font-medium hover:underline">
+          <Link href="/standards" className="text-primary font-semibold hover:underline">
             ISO/IEEE standards
           </Link>
           , and{" "}
-          <Link href="/diagrams" className="text-primary font-medium hover:underline">
+          <Link href="/diagrams" className="text-primary font-semibold hover:underline">
             diagram reference
           </Link>
           ).
+        </p>
+        <p className="border-phase-document/35 bg-phase-document/8 text-muted-foreground mt-4 max-w-2xl rounded-lg border px-4 py-3 text-xs leading-relaxed">
+          <strong className="text-foreground font-semibold">Note:</strong> These
+          templates are from AY 2025–2026 and can change depending on the instructor or
+          adviser handling the capstone subject. Always confirm the current required
+          format with whoever handles your class.
         </p>
       </div>
 
@@ -76,17 +83,17 @@ export default function TemplatesPage() {
               <div className="border-border flex items-end justify-between gap-3 border-b pb-3">
                 <h2
                   id={`cat-${group.category}`}
-                  className="font-serif text-2xl font-semibold"
+                  className="font-display text-2xl font-extrabold"
                 >
                   {group.category} Capstone Document Set
                 </h2>
-                <span className="text-muted-foreground font-mono text-xs">
-                  RAMSTONE · {group.items.length} PDFs
+                <span className="text-primary font-mono text-xs font-bold">
+                  RAMSTONE · {group.items.length} PDFS
                 </span>
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-                {group.items.map((template) => {
+                {group.items.map((template, idx) => {
                   const schoolDoc = getSchoolDocumentBySlug(template.slug);
                   const primaryGuide = template.guideSlug
                     ? getGuideBySlug(template.guideSlug)
@@ -98,61 +105,75 @@ export default function TemplatesPage() {
                     ? standardsDocs.find((s) => s.slug === template.standardSlug)
                     : null;
                   const ownerRole = schoolDoc?.owner ? roleBySlug[schoolDoc.owner] : null;
+                  const accentCoral = idx % 2 === 1;
 
                   return (
                     <article
                       key={template.slug}
-                      className="border-border bg-card hover:border-primary/40 flex h-full flex-col justify-between rounded-2xl border p-5 transition-colors sm:p-6"
+                      className={cn(
+                        "bindery-tab-slide border-border bg-card hover:border-foreground flex h-full flex-col justify-between border border-t-4 p-5 sm:p-6",
+                        accentCoral ? "border-t-coral" : "border-t-primary",
+                      )}
                     >
                       <div>
-                        {/* Card Header */}
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2">
-                            <Badge
-                              variant="outline"
-                              className="font-mono text-xs font-bold"
-                            >
+                            <Badge variant={accentCoral ? "coral" : "secondary"}>
                               {template.code ?? "PDF"}
                             </Badge>
                             {ownerRole && schoolDoc && (
                               <Link
                                 href={`/roles/${schoolDoc.owner}`}
-                                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
+                                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
                               >
                                 <RoleIcon role={schoolDoc.owner} className="size-3.5" />
                                 {ownerRole.name}
                               </Link>
                             )}
                           </div>
-                          <span className="text-muted-foreground font-mono">
+                          <span className="text-muted-foreground font-mono font-semibold">
                             {schoolDoc
                               ? `${schoolDoc.pages}p · ${schoolDoc.fileSize}`
                               : template.format}
                           </span>
                         </div>
 
-                        {/* Title and Description */}
-                        <h3 className="mt-3 font-serif text-xl font-semibold sm:text-2xl">
+                        <h3 className="mt-3 font-display text-xl font-extrabold sm:text-2xl">
                           {template.title}
                         </h3>
                         <p className="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
                           {template.description}
                         </p>
 
-                        {/* Primary Actions */}
+                        {schoolDoc?.note && (
+                          <p className="border-phase-document/35 bg-phase-document/8 text-foreground/90 mt-3 rounded-lg border px-3 py-2 text-xs leading-relaxed">
+                            {schoolDoc.note}
+                          </p>
+                        )}
+
+                        <p className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar aria-hidden="true" className="size-3.5" />
+                            <time dateTime={template.updated}>
+                              Updated {formatDate(template.updated)}
+                            </time>
+                          </span>
+                          {schoolDoc?.documentDate && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span>{schoolDoc.documentDate}</span>
+                            </>
+                          )}
+                        </p>
+
                         <div className="mt-4 flex flex-wrap items-center gap-2">
-                          <Button asChild size="sm" className="rounded-full text-xs">
+                          <Button asChild size="sm">
                             <a href={template.file} download>
                               <Download aria-hidden="true" className="size-3.5" />
                               Download PDF
                             </a>
                           </Button>
-                          <Button
-                            asChild
-                            variant="outline"
-                            size="sm"
-                            className="rounded-full text-xs"
-                          >
+                          <Button asChild variant="outline" size="sm">
                             <a
                               href={template.file}
                               target="_blank"
@@ -165,7 +186,7 @@ export default function TemplatesPage() {
                           {primaryGuide && (
                             <Link
                               href={`/guides/${primaryGuide.slug}`}
-                              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-medium hover:underline"
+                              className="text-primary ml-1 inline-flex items-center gap-1 text-xs font-bold hover:underline"
                             >
                               <BookOpen aria-hidden="true" className="size-3.5" />
                               Writing guide ({primaryGuide.readingTime}m)
@@ -174,13 +195,12 @@ export default function TemplatesPage() {
                         </div>
                       </div>
 
-                      {/* Progressive Disclosure: Panel Checks & Standards */}
                       {(schoolDoc?.highlights?.length ||
                         standardDoc ||
                         template.schoolGuideUrl ||
                         secondaryGuide) && (
-                        <details className="border-border/70 group mt-4 border-t pt-3">
-                          <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-medium transition-colors">
+                        <details className="border-border group mt-4 border-t border-dashed pt-3">
+                          <summary className="text-muted-foreground hover:text-foreground flex cursor-pointer list-none items-center justify-between text-xs font-semibold transition-colors">
                             <span>
                               Panel checks &amp; related standards
                               {schoolDoc?.timing ? ` · ${schoolDoc.timing}` : ""}
@@ -194,9 +214,9 @@ export default function TemplatesPage() {
                           <div className="mt-3 space-y-3">
                             {schoolDoc?.highlights && schoolDoc.highlights.length > 0 && (
                               <ul className="space-y-1.5 text-xs">
-                                {schoolDoc.highlights.map((item, idx) => (
+                                {schoolDoc.highlights.map((item, hIdx) => (
                                   <li
-                                    key={idx}
+                                    key={hIdx}
                                     className="text-muted-foreground flex items-start gap-2 leading-relaxed"
                                   >
                                     <CheckCircle2
@@ -213,7 +233,7 @@ export default function TemplatesPage() {
                               {standardDoc && (
                                 <Link
                                   href={`/standards/${standardDoc.slug}`}
-                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                                  className="text-primary inline-flex items-center gap-1 font-bold hover:underline"
                                 >
                                   <Layers className="size-3" />
                                   {standardDoc.code} Standard
@@ -222,7 +242,7 @@ export default function TemplatesPage() {
                               {template.schoolGuideUrl && (
                                 <Link
                                   href={template.schoolGuideUrl}
-                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                                  className="text-primary inline-flex items-center gap-1 font-bold hover:underline"
                                 >
                                   <Sparkles className="size-3" />
                                   SCC SRS Guide
@@ -231,7 +251,7 @@ export default function TemplatesPage() {
                               {template.code === "STD" && (
                                 <Link
                                   href="/standards/traceability"
-                                  className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                                  className="text-primary inline-flex items-center gap-1 font-bold hover:underline"
                                 >
                                   <Layers className="size-3" />
                                   Traceability Matrix
@@ -258,10 +278,9 @@ export default function TemplatesPage() {
           ))}
       </div>
 
-      {/* Bottom Roadmap & Standards Strip */}
-      <div className="border-border bg-muted/40 mt-14 grid gap-4 rounded-3xl border p-6 sm:grid-cols-2 sm:items-center">
+      <div className="border-t-primary border-border bg-card mt-14 grid gap-4 border border-t-4 p-6 sm:grid-cols-2 sm:items-center">
         <div>
-          <h3 className="font-serif text-lg font-semibold">
+          <h3 className="font-display text-lg font-extrabold">
             Want to know when to submit each document?
           </h3>
           <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -269,14 +288,14 @@ export default function TemplatesPage() {
             and defense milestones.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-          <Button asChild variant="outline" className="rounded-full text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+          <Button asChild variant="outline" size="sm">
             <Link href="/standards">
               Browse Standards
               <ArrowRight aria-hidden="true" className="size-3.5" />
             </Link>
           </Button>
-          <Button asChild className="rounded-full text-xs">
+          <Button asChild size="sm">
             <Link href="/roadmap">
               Open the Roadmap
               <ArrowRight aria-hidden="true" className="size-3.5" />

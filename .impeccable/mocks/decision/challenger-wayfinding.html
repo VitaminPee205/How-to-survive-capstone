@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Terminal Yellow Wayfinding</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #F3F4F6; color: #111315; font-family: 'Onest', sans-serif;
+  }
+  .sign-frame {
+    background: #111315; padding: 14px 28px 18px;
+  }
+  .sign-band {
+    background: #F7C600; color: #111315;
+    border: 3px solid #111315;
+    display: grid; grid-template-columns: 320px repeat(4, 1fr);
+  }
+  .sign-cell {
+    padding: 16px 20px; border-right: 2px solid #111315;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sign-cell:last-child { border-right: 0; }
+  .picto {
+    width: 38px; height: 38px; background: #111315; color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; margin-right: 12px;
+  }
+  .gate-no { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .concourse {
+    max-width: 1360px; margin: 0 auto; padding: 36px 28px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px;
+  }
+  .reading-sheet {
+    background: #FFFFFF; border: 1px solid #D1D5DB; padding: 40px 44px;
+  }
+  h1 { font-size: 54px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+  .lead { margin-top: 18px; font-size: 18px; line-height: 1.65; color: #374151; max-width: 58ch; }
+  .cta-band {
+    margin-top: 28px; display: inline-flex; align-items: center; gap: 16px;
+    background: #F7C600; color: #111315; padding: 14px 22px; font-weight: 800; font-size: 17px;
+    border: 2px solid #111315;
+  }
+  .doc-strip {
+    margin-top: 34px; padding-top: 24px; border-top: 1px solid #E5E7EB;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  }
+  .doc-box { background: #F9FAFB; border: 1px solid #D1D5DB; padding: 12px; }
+  .departures {
+    background: #FFFFFF; border: 1px solid #D1D5DB;
+    display: flex; flex-direction: column;
+  }
+  .dep-head {
+    background: #111315; color: #FFFFFF; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .dep-row {
+    padding: 18px 24px; border-bottom: 1px solid #E5E7EB;
+    display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 14px;
+  }
+  .dep-gate {
+    background: #F7C600; font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 15px; padding: 6px 10px; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <header class="sign-frame">
+    <div class="sign-band">
+      <div class="sign-cell">
+        <div style="display:flex;align-items:center;">
+          <span class="picto">↑</span>
+          <div>
+            <div style="font-weight:800;font-size:18px;">Capstone Guide</div>
+            <div style="font-size:12px;font-weight:700;">SCC IT Edition · Search</div>
+          </div>
+        </div>
+      </div>
+      <div class="sign-cell"><div><div class="gate-no">G1</div><div style="font-size:14px;font-weight:700;">Plan · 6 min</div></div><span style="font-size:26px;font-weight:800;">↗</span></div>
+      <div class="sign-cell" style="background:#111315;color:#F7C600;"><div><div class="gate-no">G2</div><div style="font-size:14px;font-weight:700;">Build · Active</div></div><span style="font-size:26px;font-weight:800;">→</span></div>
+      <div class="sign-cell"><div><div class="gate-no">G3</div><div style="font-size:14px;font-weight:700;">Docs · 5 PDFs</div></div><span style="font-size:26px;font-weight:800;">→</span></div>
+      <div class="sign-cell"><div><div class="gate-no">G4</div><div style="font-size:14px;font-weight:700;">Defend · Quiz</div></div><span style="font-size:26px;font-weight:800;">↘</span></div>
+    </div>
+  </header>
+  <main class="concourse">
+    <section class="reading-sheet">
+      <div style="font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:#4B5563;margin-bottom:12px;">CONCOURSE A · SAINT COLUMBAN COLLEGE BSIT TRACK</div>
+      <h1>Nine days to panel defense. Know your next gate.</h1>
+      <p class="lead">Clear directional wayfinding above a calm reading column. Jump directly to the SRS skeleton, traceability rules, role playbooks, and verified RAMSTONE specimens.</p>
+      <div class="cta-band"><span>Proceed to SCC SRS Gate G3</span><span style="font-size:22px;">→</span></div>
+      <div class="doc-strip">
+        <div class="doc-box"><strong style="font-size:22px;">MOA</strong><div style="font-size:12px;color:#6B7280;">8 pages</div></div>
+        <div class="doc-box"><strong style="font-size:22px;">SRS</strong><div style="font-size:12px;color:#6B7280;">56 pages</div></div>
+        <div class="doc-box"><strong style="font-size:22px;">SDD</strong><div style="font-size:12px;color:#6B7280;">117 pages</div></div>
+        <div class="doc-box"><strong style="font-size:22px;">SPMP</strong><div style="font-size:12px;color:#6B7280;">61 pages</div></div>
+        <div class="doc-box"><strong style="font-size:22px;">STD</strong><div style="font-size:12px;color:#6B7280;">84 pages</div></div>
+      </div>
+    </section>
+    <aside class="departures">
+      <div class="dep-head">
+        <strong style="font-size:20px;">Immediate Connections</strong>
+        <span style="font-family:'JetBrains Mono';font-size:12px;color:#F7C600;">18 GUIDES</span>
+      </div>
+      <div class="dep-row"><span class="dep-gate">G1.1</span><div><strong style="font-size:16px;">Scoping to an MVP</strong><div style="font-size:13px;color:#6B7280;">Cut line &amp; must/should/won't</div></div><span style="font-family:'JetBrains Mono';font-size:13px;">6m →</span></div>
+      <div class="dep-row"><span class="dep-gate">G2.3</span><div><strong style="font-size:16px;">Git &amp; Team Roles</strong><div style="font-size:13px;color:#6B7280;">PM, Developer &amp; QA ownership</div></div><span style="font-family:'JetBrains Mono';font-size:13px;">8m →</span></div>
+      <div class="dep-row"><span class="dep-gate">G3.1</span><div><strong style="font-size:16px;">SCC SRS Structure</strong><div style="font-size:13px;color:#6B7280;">Signatures, history &amp; use cases</div></div><span style="font-family:'JetBrains Mono';font-size:13px;">10m →</span></div>
+      <div class="dep-row"><span class="dep-gate">G3.4</span><div><strong style="font-size:16px;">Traceability Matrix</strong><div style="font-size:13px;color:#6B7280;">Ripple rules across 4 IEEE docs</div></div><span style="font-family:'JetBrains Mono';font-size:13px;">7m →</span></div>
+      <div class="dep-row" style="border:0;"><span class="dep-gate">G4.2</span><div><strong style="font-size:16px;">Readiness Self-Check</strong><div style="font-size:13px;color:#6B7280;">10 questions before defense day</div></div><span style="font-family:'JetBrains Mono';font-size:13px;">3m →</span></div>
+    </aside>
+  </main>
+</body>
+</html>
+

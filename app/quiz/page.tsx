@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Sparkles } from "lucide-react";
 
 import { QuizApp } from "@/components/quiz-app";
 import { Badge } from "@/components/ui/badge";
@@ -20,21 +19,20 @@ export default function QuizPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-3xl">
-        <Badge variant="outline" className="gap-2">
-          <Sparkles aria-hidden="true" className="size-3" />
-          {quizQuestions.length} questions
-        </Badge>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
           How ready are you, really?
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
           Ten questions on the habits that decide most capstone outcomes. Answer honestly;
           the score is for you, not for a grade.
         </p>
-        <p className="text-muted-foreground mt-3 text-xs">
-          No account, no email, no server. Your answers stay in this tab.
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <Badge variant="coral">{quizQuestions.length} QUESTIONS</Badge>
+          <span className="text-muted-foreground font-mono text-xs">
+            No account · answers stay in this browser tab
+          </span>
+        </div>
       </div>
 
       <div className="mt-8">

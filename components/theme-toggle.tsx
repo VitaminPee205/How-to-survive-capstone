@@ -33,12 +33,12 @@ export function ThemeToggle() {
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="outline"
       size="icon"
       onClick={toggleTheme}
       aria-label="Toggle color theme"
       title="Toggle color theme"
-      className="rounded-full"
+      className="rounded-md"
     >
       <Sun aria-hidden="true" className="hidden size-4 dark:block" />
       <Moon aria-hidden="true" className="block size-4 dark:hidden" />

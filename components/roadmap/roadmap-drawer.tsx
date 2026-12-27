@@ -84,45 +84,27 @@ export function RoadmapDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="bg-card border-border animate-in slide-in-from-right relative z-10 flex h-full w-full max-w-xl flex-col border-l shadow-2xl duration-300"
+        className="bg-card border-border-strong animate-in slide-in-from-right relative z-10 flex h-full w-full max-w-xl flex-col border-l-2 shadow-2xl duration-300"
       >
+        <div className="riso-registration-bar h-1.5 w-full shrink-0" aria-hidden="true" />
         {/* Drawer Header */}
         <div className="border-border flex items-center justify-between border-b p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              variant="outline"
-              className={cn(
-                "font-mono text-xs uppercase",
-                node.semester === 1 &&
-                  "border-blue-500/40 bg-blue-500/5 text-blue-700 dark:text-blue-300",
-                node.semester === 2 &&
-                  "border-emerald-500/40 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300",
-                node.semester === "festival" &&
-                  "border-purple-500/40 bg-purple-500/5 text-purple-700 dark:text-purple-300",
-              )}
-            >
-              {node.stageLabel}
-            </Badge>
+            <Badge variant="secondary">{node.stageLabel}</Badge>
 
             {node.isFestival ? (
-              <Badge
-                variant="outline"
-                className="gap-1 border-purple-500/40 bg-purple-500/15 font-mono text-xs font-bold text-purple-700 dark:text-purple-300"
-              >
-                <Trophy className="size-3 text-amber-500" />
+              <Badge variant="coral">
+                <Trophy className="size-3" />
                 {node.gateLabel ?? "Research Festival"}
               </Badge>
             ) : node.isDefense ? (
-              <Badge
-                variant="outline"
-                className="gap-1 border-amber-500/40 bg-amber-500/15 font-mono text-xs font-bold text-amber-700 dark:text-amber-300"
-              >
+              <Badge variant="coral">
                 <Flag className="size-3" />
                 {node.gateLabel ?? `Defense ${node.defenseNumber}`}
               </Badge>
             ) : null}
 
-            <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+            <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-xs">
               <RoleIcon role={node.role} className="size-3.5" />
               {role.name}
             </span>
@@ -131,10 +113,10 @@ export function RoadmapDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer rounded-full p-2 transition-colors"
+            className="border-border text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer rounded-md border p-1.5 transition-colors"
             aria-label="Close drawer"
           >
-            <X className="size-5" />
+            <X className="size-4.5" />
           </button>
         </div>
 

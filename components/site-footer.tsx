@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 
-import { Logo } from "@/components/logo";
 import { useSchool } from "@/hooks/use-school";
 
 const exploreLinks = [
@@ -35,16 +34,35 @@ export function SiteFooter() {
     : exploreLinks.filter((link) => !link.href.startsWith("/scc"));
 
   return (
-    <footer className="border-border bg-card/50 mt-20 border-t">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
+    <footer className="bg-spine text-spine-foreground mt-20">
+      <div className="riso-registration-bar h-1.5 w-full" aria-hidden="true" />
+
+      <div className="mx-auto grid w-full max-w-none gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.45fr_1fr_1fr] lg:px-8">
         <div className="max-w-sm">
-          <Logo />
-          <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-            A practical field guide for capstone students, with an SCC IT edition. Plan
-            the work, build the smallest thing that proves the point, and walk into the
-            defense prepared.
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="border-spine-border bg-spine-elevated relative flex h-8 items-center overflow-hidden rounded-md border px-2 font-mono text-[11px] font-bold tracking-[0.08em] text-white"
+            >
+              <span className="bg-spine-accent absolute inset-y-0 left-0 w-1.5" />
+              <span className="pl-1.5">CSG</span>
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-lg font-extrabold tracking-tight text-white">
+                Capstone Survival Guide
+              </span>
+              <span className="text-spine-muted mt-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase">
+                Print-Row Bindery Edition
+              </span>
+            </span>
+          </Link>
+
+          <p className="text-spine-muted mt-4 text-sm leading-relaxed">
+            A practical field manual for capstone students, with an SCC IT edition. Scope
+            the real problem, bind verifiable documents, and walk into defense prepared.
           </p>
-          <p className="text-muted-foreground mt-4 text-xs leading-relaxed">
+
+          <p className="border-spine-border bg-spine-elevated text-spine-muted mt-4 rounded-lg border p-3 text-xs leading-relaxed">
             Unofficial student resource. Not affiliated with or endorsed by {affiliation}.
             Always follow your official capstone handbook and your adviser&apos;s
             instructions.
@@ -52,15 +70,15 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Explore">
-          <h2 className="text-muted-foreground text-xs font-semibold tracking-[0.14em] uppercase">
+          <h2 className="border-spine-border border-b pb-2 font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
             Explore
           </h2>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-3.5 space-y-2">
             {visibleExploreLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-foreground/80 hover:text-primary text-sm transition-colors"
+                  className="text-spine-muted block text-sm transition-colors hover:text-white hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -70,15 +88,15 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="Resources">
-          <h2 className="text-muted-foreground text-xs font-semibold tracking-[0.14em] uppercase">
+          <h2 className="border-spine-border border-b pb-2 font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
             Resources
           </h2>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-3.5 space-y-2">
             {resourceLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-foreground/80 hover:text-primary text-sm transition-colors"
+                  className="text-spine-muted block text-sm transition-colors hover:text-white hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -88,11 +106,11 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="border-border border-t">
-        <div className="text-muted-foreground mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-spine-border border-t">
+        <div className="text-spine-muted mx-auto flex w-full max-w-none flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             Created by{" "}
-            <span className="text-foreground font-medium">Rendonn Clyde M. Pidor</span>.
+            <span className="font-semibold text-white">Rendonn Clyde M. Pidor</span>.
           </p>
           <p>
             Open for collaboration —{" "}
@@ -100,14 +118,14 @@ export function SiteFooter() {
               href="https://github.com/VitaminPee205/How-to-survive-capstone"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground hover:text-primary underline underline-offset-4 transition-colors"
+              className="text-white underline underline-offset-4 transition-colors hover:opacity-80"
             >
               contribute on GitHub
             </a>{" "}
             or{" "}
             <a
               href="mailto:cpidor72@gmail.com"
-              className="text-foreground hover:text-primary underline underline-offset-4 transition-colors"
+              className="text-white underline underline-offset-4 transition-colors hover:opacity-80"
             >
               email me
             </a>{" "}

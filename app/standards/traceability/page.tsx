@@ -70,15 +70,15 @@ export default function TraceabilityPage() {
         </ol>
       </nav>
 
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
           Requirements traceability
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-          Prove every requirement became a design element, code, a test case, and a
-          verified result:
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
+          Show how every feature in your SRS connects to a design part, your code, and a
+          passing test:
         </p>
-        <p className="border-primary/25 bg-primary/5 mt-4 inline-block rounded-xl border px-4 py-2.5 font-mono text-sm">
+        <p className="border-primary/30 bg-secondary text-secondary-foreground mt-4 inline-block rounded-lg border px-4 py-2 font-mono text-sm font-bold">
           REQ-F-001 → DES-003 → TC-012 → RES-012
         </p>
       </div>
@@ -198,7 +198,7 @@ export default function TraceabilityPage() {
               <span className="block font-medium">Traceability in the STD</span>
               <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
                 Executed test cases, results, and the requirement coverage matrix in the
-                122-page RAMSTONE STD.
+                84-page RAMSTONE STD.
               </span>
               <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">
                 Open the STD PDF
@@ -217,7 +217,7 @@ export default function TraceabilityPage() {
             <span className="flex-1">
               <span className="block font-medium">Document control in the SRS</span>
               <span className="text-muted-foreground mt-1 block text-sm leading-relaxed">
-                Signature page, change history, and version log in the 42-page RAMSTONE
+                Signature page, change history, and version log in the 56-page RAMSTONE
                 SRS.
               </span>
               <span className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium">

@@ -13,55 +13,50 @@ export const metadata: Metadata = {
 
 export default function RoadmapPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-xs">
           <li>
             <Link href="/" className="hover:text-foreground">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-foreground/80" aria-current="page">
+          <li className="text-foreground font-semibold" aria-current="page">
             Interactive Roadmap
           </li>
         </ol>
       </nav>
 
-      {/* Page Header */}
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
           The Capstone Roadmap
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
           Focus on one defense gate at a time: Title and Proposal Defense in your first
-          term, then build, STD testing, Final Defense, and the Research Festival.
+          term, then build, STD verification, Final Defense, and the Research Festival.
         </p>
       </div>
 
-      {/* Main Interactive Roadmap Component */}
       <InteractiveRoadmap />
 
-      {/* Bottom Cross-links Banner */}
-      <div className="border-border bg-muted/40 mt-14 grid gap-4 rounded-2xl border p-6 sm:grid-cols-2 sm:items-center">
+      <div className="border-t-primary border-border bg-card mt-14 grid gap-4 border border-t-4 p-6 sm:grid-cols-2 sm:items-center">
         <div>
-          <h2 className="font-serif text-lg font-semibold">
-            Ready to inspect the formal specifications?
+          <h2 className="font-display text-xl font-extrabold">
+            Ready to inspect the actual documents?
           </h2>
           <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-            Download the real-world RAMSTONE PDF templates or study the ISO/IEC/IEEE
-            document standards.
+            Download the five RAMSTONE PDF specimens or check ISO/IEEE review gates.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-          <Button asChild variant="outline" className="rounded-full text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+          <Button asChild variant="outline" size="sm">
             <Link href="/templates">
               <FileText aria-hidden="true" className="size-3.5" />
               Download Templates
             </Link>
           </Button>
-          <Button asChild className="rounded-full text-xs">
+          <Button asChild size="sm">
             <Link href="/standards">
               <Layers aria-hidden="true" className="size-3.5" />
               Browse Standards

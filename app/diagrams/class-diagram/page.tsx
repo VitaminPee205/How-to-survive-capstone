@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const diagramNav = [
   { label: "01 Use case", href: "/diagrams#use-case-diagram", current: false },
   { label: "02 Class", href: "/diagrams/class-diagram", current: true },
-  { label: "03 Sequence", href: "/diagrams#next-diagrams", current: false },
+  { label: "03 Sequence", href: "/diagrams/sequence-diagram", current: false },
   { label: "04 Activity", href: "/diagrams#next-diagrams", current: false },
   { label: "05 Collaboration", href: "/diagrams#next-diagrams", current: false },
 ];
@@ -264,52 +264,55 @@ const references = [
 export default function ClassDiagramPage() {
   return (
     <div>
-      <section className="border-border relative overflow-hidden border-b">
-        <div
-          aria-hidden="true"
-          className="paper-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-50"
-        />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-          <Link
-            href="/diagrams"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs font-medium"
-          >
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
-            Diagram reference
-          </Link>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+      <section className="border-border-strong bg-spine text-spine-foreground border-b-2">
+        <div className="mx-auto w-full max-w-none px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+          <h1 className="max-w-3xl font-display text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             Turn the use case nouns
             <br />
-            <span className="text-primary italic">into a class diagram.</span>
+            <span className="text-spine-accent">into a class diagram.</span>
           </h1>
-          <p className="text-muted-foreground mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
-            The static domain view of your system: classes, attributes, operations, and
-            multiplicities. Draw it after your use case diagram is signed off, and before
-            sequence diagrams.
+          <p className="text-spine-muted mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+            Shows the building blocks of your system: the classes, what data they hold,
+            what actions they do, and how they connect. Draw it after your use case
+            diagram is approved, and before sequence diagrams.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Button asChild size="lg" className="rounded-full">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <Button
+              asChild
+              size="lg"
+              className="bg-spine-accent text-spine-accent-foreground hover:bg-spine-accent/90"
+            >
               <a href="#sample-diagram">
                 Inspect sample &amp; notation
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full">
-              <Link href="/diagrams#use-case-diagram">01 · Use case diagram</Link>
+            <Button
+              asChild
+              variant="spine"
+              size="lg"
+              className="border-spine-border text-white hover:bg-white/10"
+            >
+              <Link href="/diagrams#use-case-diagram">
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                01 · Use case diagram
+              </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      <section className="border-border bg-card/40 border-b">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-4 sm:px-6 lg:px-8">
-          <span className="text-muted-foreground mr-1 text-xs font-medium">Runbook:</span>
+      <section className="border-border bg-card border-b">
+        <div className="mx-auto flex w-full max-w-none flex-wrap items-center gap-2 px-4 py-3.5 sm:px-6 lg:px-8">
+          <span className="text-muted-foreground mr-1 font-mono text-xs font-bold uppercase">
+            Runbook:
+          </span>
           {diagramNav.map((item) =>
             item.current ? (
               <span
                 key={item.label}
                 aria-current="page"
-                className="border-primary/30 bg-primary/10 text-primary inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold"
+                className="bg-primary text-primary-foreground inline-flex items-center rounded-md px-3 py-1 font-mono text-xs font-bold"
               >
                 {item.label}
               </span>
@@ -317,7 +320,7 @@ export default function ClassDiagramPage() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="border-border bg-background/70 text-muted-foreground hover:border-primary/35 hover:text-foreground inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+                className="border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors"
               >
                 {item.label}
               </Link>
@@ -328,7 +331,7 @@ export default function ClassDiagramPage() {
 
       <section
         id="scope"
-        className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+        className="mx-auto w-full max-w-none scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
       >
         <div className="max-w-2xl">
           <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -342,23 +345,28 @@ export default function ClassDiagramPage() {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {scopeOptions.map((option) => (
+          {scopeOptions.map((option, idx) => (
             <article
               key={option.badge}
-              className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5"
+              className={
+                "border-border bg-card flex flex-col justify-between border border-t-4 p-5 " +
+                (idx === 1 ? "border-t-coral" : "border-t-primary")
+              }
             >
               <div>
-                <Badge variant="outline" className="w-fit font-mono text-[10px]">
-                  {option.badge}
-                </Badge>
-                <h3 className="mt-2.5 font-serif text-lg font-semibold">
-                  {option.title}
-                </h3>
-                <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-lg font-extrabold">
+                    {option.title}
+                  </h3>
+                  <Badge variant="outline" className="shrink-0">
+                    {option.badge}
+                  </Badge>
+                </div>
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
                   {option.detail}
                 </p>
               </div>
-              <p className="border-border/70 text-muted-foreground mt-3 border-t pt-2.5 text-xs leading-relaxed">
+              <p className="border-border text-muted-foreground mt-3 border-t border-dashed pt-2.5 text-xs leading-relaxed">
                 <strong className="text-foreground">Example:</strong> {option.example}
               </p>
             </article>
@@ -370,16 +378,16 @@ export default function ClassDiagramPage() {
         id="sample-diagram"
         className="border-border bg-card/40 scroll-mt-24 border-y"
       >
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-                System-wide class model specimen
+                Whole-system class diagram example
               </h2>
               <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-                Option B specimen showing multiplicities, composition, generalization, and
-                interface dependency. Note: a class diagram models domain behavior—do not
-                paste raw SQL foreign-key columns from your ERD.
+                Option B example showing counts (1 or many), whole-part links,
+                parent-child classes, and external services. Keep it about your system
+                concepts—do not paste raw SQL foreign keys from your ERD.
               </p>
             </div>
             <a
@@ -405,15 +413,14 @@ export default function ClassDiagramPage() {
               />
             </div>
             <figcaption className="border-border text-muted-foreground border-t px-4 py-3 text-xs leading-relaxed">
-              <strong className="text-foreground font-medium">Figure 1.</strong>{" "}
-              Illustrative sample—derive your own classes from your signed-off use cases
-              and SRS glossary.
+              <strong className="text-foreground font-medium">Figure 1.</strong> Example
+              only—get your own classes from your approved use cases and SRS terms.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <section className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
             The symbols the panel will check
@@ -527,7 +534,7 @@ export default function ClassDiagramPage() {
       </section>
 
       <section className="border-border bg-card/40 border-y">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid w-full max-w-none grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold">
               <ListChecks aria-hidden="true" className="text-primary size-5" />
@@ -568,7 +575,7 @@ export default function ClassDiagramPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <section className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/standards/sdd"
@@ -591,7 +598,7 @@ export default function ClassDiagramPage() {
           >
             <Download aria-hidden="true" className="text-primary size-5" />
             <h2 className="group-hover:text-primary mt-3 font-serif text-lg font-semibold">
-              SDD specimen · 135p PDF
+              SDD specimen · 117p PDF
             </h2>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
               Real SDD with class, sequence, activity, and collaboration diagrams.

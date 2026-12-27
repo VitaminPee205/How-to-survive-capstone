@@ -91,6 +91,7 @@ export interface TemplateMeta {
   file: string;
   format: string;
   category: string;
+  updated: string;
   code?: "MOA" | "SRS" | "SDD" | "SPMP" | "STD";
   guideSlug?: string;
   secondaryGuideSlug?: string;

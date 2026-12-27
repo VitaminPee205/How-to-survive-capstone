@@ -2,8 +2,9 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, RotateCcw, Sparkles, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { quizQuestions } from "@/content/quiz";
@@ -94,22 +95,19 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
       {submitted && (
         <div
           ref={resultsRef}
-          className="border-primary/25 bg-primary/5 mb-8 scroll-mt-24 rounded-3xl border p-6 sm:p-8"
+          className="border-t-coral border-border bg-card mb-8 scroll-mt-24 border border-t-4 p-6 sm:p-8"
           aria-live="polite"
         >
-          <p className="text-primary flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase">
-            <Sparkles aria-hidden="true" className="size-4" />
-            Your result
-          </p>
-          <div className="mt-3 flex flex-wrap items-end gap-x-3 gap-y-2">
-            <span className="font-serif text-6xl leading-none font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-2xl font-extrabold">Your result</h2>
+            <Badge variant="coral">{band.title}</Badge>
+          </div>
+          <div className="mt-4 flex flex-wrap items-end gap-x-2">
+            <span className="font-display text-6xl leading-none font-black">
               {score}
             </span>
-            <span className="text-muted-foreground pb-1 text-lg">
+            <span className="text-muted-foreground pb-1 font-mono text-lg font-bold">
               / {quizQuestions.length}
-            </span>
-            <span className="border-primary/20 bg-background text-primary ml-auto rounded-full border px-3 py-1 text-xs font-medium">
-              {band.title}
             </span>
           </div>
           <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed">
@@ -117,16 +115,14 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
           </p>
 
           {wrongGuides.length > 0 && (
-            <div className="mt-6">
-              <h2 className="text-muted-foreground text-xs font-semibold tracking-[0.12em] uppercase">
-                Read these next
-              </h2>
+            <div className="border-border mt-6 border-t border-dashed pt-4">
+              <h3 className="font-display text-base font-bold">Read these next</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {wrongGuides.map((guide) => (
                   <Link
                     key={guide.slug}
                     href={`/guides/${guide.slug}`}
-                    className="border-border bg-card hover:border-primary/30 hover:text-primary inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                    className="border-border bg-background hover:border-foreground hover:text-primary inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors"
                   >
                     {guide.title}
                     <ArrowRight aria-hidden="true" className="size-3" />
@@ -137,16 +133,11 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
           )}
 
           <div className="mt-6 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={retake}
-              className="rounded-full"
-            >
+            <Button type="button" variant="outline" onClick={retake}>
               <RotateCcw aria-hidden="true" className="size-3.5" />
               Retake quiz
             </Button>
-            <Button asChild className="rounded-full">
+            <Button asChild>
               <Link href="/roadmap">
                 Open the roadmap
                 <ArrowRight aria-hidden="true" className="size-3.5" />
@@ -165,12 +156,12 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
             <fieldset
               key={question.id}
               className={cn(
-                "bg-card rounded-2xl border p-5 transition-colors sm:p-6",
+                "bg-card border p-5 transition-colors sm:p-6",
                 submitted
                   ? isCorrect
-                    ? "border-phase-build/40"
-                    : "border-phase-defend/40"
-                  : "border-border",
+                    ? "border-t-phase-build border-phase-build/45 border-t-4"
+                    : "border-t-coral border-coral/45 border-t-4"
+                  : "border-border rounded-xl",
               )}
             >
               <legend className="sr-only">
@@ -178,10 +169,10 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
               </legend>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="border-border bg-muted text-muted-foreground mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]">
+                  <span className="border-border bg-muted text-foreground mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-sm border font-mono text-[11px] font-bold">
                     {String(questionIndex + 1).padStart(2, "0")}
                   </span>
-                  <p className="leading-snug font-medium">{question.question}</p>
+                  <p className="leading-snug font-bold">{question.question}</p>
                 </div>
                 {submitted &&
                   (isCorrect ? (
@@ -192,7 +183,7 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
                   ) : (
                     <XCircle
                       aria-label="Incorrect"
-                      className="text-phase-defend size-5 shrink-0"
+                      className="text-coral size-5 shrink-0"
                     />
                   ))}
               </div>
@@ -206,15 +197,17 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
                     <label
                       key={option}
                       className={cn(
-                        "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors",
+                        "flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm transition-colors",
                         isSelected
-                          ? "border-primary bg-primary/5"
+                          ? "border-primary bg-secondary/70"
                           : "border-border hover:bg-muted/50",
-                        submitted && isAnswer && "border-phase-build/50 bg-phase-build/5",
+                        submitted &&
+                          isAnswer &&
+                          "border-phase-build/50 bg-phase-build/10",
                         submitted &&
                           isSelected &&
                           !isAnswer &&
-                          "border-phase-defend/50 bg-phase-defend/5",
+                          "border-coral/50 bg-coral-wash",
                         submitted && "cursor-default",
                       )}
                     >
@@ -239,11 +232,11 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
               </div>
 
               {submitted && (
-                <div className="bg-muted/50 text-muted-foreground mt-4 rounded-xl p-3 text-sm leading-relaxed sm:ml-9">
+                <div className="border-border bg-background text-muted-foreground mt-4 rounded-lg border p-3.5 text-sm leading-relaxed sm:ml-9">
                   <p>{question.explanation}</p>
                   <Link
                     href={`/guides/${question.guideSlug}`}
-                    className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
+                    className="text-primary mt-2 inline-flex items-center gap-1.5 text-xs font-bold hover:underline"
                   >
                     Read the related guide
                     <ArrowRight aria-hidden="true" className="size-3" />
@@ -256,23 +249,23 @@ export function QuizApp({ guides }: { guides: QuizGuide[] }) {
       </div>
 
       {!submitted && (
-        <div className="border-border bg-card/95 sticky bottom-4 mt-6 rounded-2xl border p-4 shadow-lg backdrop-blur">
+        <div className="border-border-strong bg-card/95 sticky bottom-4 mt-6 rounded-xl border-2 p-4 shadow-lg backdrop-blur">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <Progress
                 value={(answeredCount / quizQuestions.length) * 100}
                 label="Quiz completion"
-                className="h-1.5 w-28"
+                className="w-32"
               />
-              <span className="text-muted-foreground text-xs">
-                {answeredCount} of {quizQuestions.length} answered
+              <span className="text-muted-foreground font-mono text-xs font-semibold">
+                {answeredCount}/{quizQuestions.length} ANSWERED
               </span>
             </div>
             <Button
               type="button"
+              variant="coral"
               onClick={submit}
               disabled={!allAnswered}
-              className="rounded-full"
             >
               See my score
               <ArrowRight aria-hidden="true" className="size-3.5" />

@@ -12,32 +12,45 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
-  const guides = getAllGuides().map(toGuideSummary);
+  const guideRecords = getAllGuides();
+  const guides = guideRecords.map(toGuideSummary);
+  const headingsBySlug = Object.fromEntries(
+    guideRecords.map((guide) => [
+      guide.slug,
+      guide.headings.map((heading) => ({ id: heading.id, text: heading.text })),
+    ]),
+  );
   const readingMinutes = guides.reduce((total, guide) => total + guide.readingTime, 0);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
-          All the guides
-        </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-          {guides.length} practical guides ({readingMinutes} min total) across the four
-          pillars. Read in order or search the exact problem you hit today.
-        </p>
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="border-border-strong flex flex-col gap-3 border-b-2 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
+            All the guides
+          </h1>
+          <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+            Practical field chapters across all four pillars. Read in phase order or pull
+            the exact problem your team hit today.
+          </p>
+        </div>
+        <div className="border-border bg-card shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-bold">
+          {guides.length} GUIDES · {readingMinutes} MIN TOTAL
+        </div>
       </div>
 
       <div className="mt-8">
-        <GuideBrowser guides={guides} />
+        <GuideBrowser guides={guides} headingsBySlug={headingsBySlug} />
       </div>
 
-      <div className="border-border bg-muted/40 mt-12 flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t-primary border-border bg-card mt-12 flex flex-col gap-3 border border-t-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted-foreground text-sm">
-          Not sure where to start? The roadmap maps each guide to a phase.
+          Not sure where to start? The interactive roadmap wires every guide directly to
+          its defense milestone.
         </p>
         <Link
           href="/roadmap"
-          className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+          className="text-primary inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
         >
           Open the phase roadmap
           <ArrowRight aria-hidden="true" className="size-3.5" />

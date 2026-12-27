@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { rolePlaybooks, roleBySlug } from "@/content/roles";
 import { standardsDocs } from "@/content/standards";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Standards Track",
@@ -16,16 +17,16 @@ export const metadata: Metadata = {
 
 export default function StandardsPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
-          Documents that survive an ISO review
+    <div className="mx-auto w-full max-w-none px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
+          Documents your panel expects
         </h1>
-        <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-          Required sections, role ownership, review gates, and panel questions for SRS,
-          SDD, STD, and SPMP. Always prioritize your school&apos;s handbook if headings
+        <p className="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed">
+          What goes inside your SRS, SDD, STD, and SPMP, who writes each part, and what
+          questions panels ask. Always follow your school&apos;s handbook if headings
           differ—or open the{" "}
-          <Link href="/scc/srs" className="text-primary font-medium hover:underline">
+          <Link href="/scc/srs" className="text-primary font-semibold hover:underline">
             SCC IT edition
           </Link>{" "}
           for the Saint Columban College BSIT format.
@@ -33,64 +34,76 @@ export default function StandardsPage() {
       </div>
 
       <section className="mt-8" aria-labelledby="documents-heading">
-        <h2 id="documents-heading" className="font-serif text-2xl font-semibold">
+        <h2
+          id="documents-heading"
+          className="font-display text-2xl font-extrabold tracking-tight"
+        >
           The four core documents
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {standardsDocs.map((doc) => (
-            <Link
-              key={doc.slug}
-              href={`/standards/${doc.slug}`}
-              className="group border-border bg-card hover:border-primary/40 focus-visible:ring-ring focus-visible:ring-offset-background flex flex-col rounded-2xl border p-5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <Badge variant="outline" className="font-mono">
-                  {doc.code}
-                </Badge>
-                <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
-                  <RoleIcon role={doc.owner} className="size-3.5" />
-                  {roleBySlug[doc.owner].name}
-                </span>
-              </div>
-              <h3 className="group-hover:text-primary mt-3 font-serif text-xl leading-snug font-semibold">
-                {doc.name}
-              </h3>
-              <p className="text-muted-foreground mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed">
-                {doc.purpose}
-              </p>
-              <div className="border-border/70 text-muted-foreground mt-4 flex items-center justify-between border-t pt-3 text-xs">
-                <span>
-                  {doc.reviewGate.name} · {doc.reviewGate.exit.length} exit checks
-                </span>
-                <span className="font-mono text-[11px]">{doc.standard}</span>
-              </div>
-            </Link>
-          ))}
+          {standardsDocs.map((doc, idx) => {
+            const accentCoral = idx % 2 === 1;
+            return (
+              <Link
+                key={doc.slug}
+                href={`/standards/${doc.slug}`}
+                className={cn(
+                  "bindery-tab-slide group border-border bg-card hover:border-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex flex-col border border-t-4 p-5 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+                  accentCoral ? "border-t-coral" : "border-t-primary",
+                )}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <Badge variant={accentCoral ? "coral" : "secondary"}>
+                    {doc.code}
+                  </Badge>
+                  <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+                    <RoleIcon role={doc.owner} className="size-3.5" />
+                    {roleBySlug[doc.owner].name}
+                  </span>
+                </div>
+                <h3 className="group-hover:text-primary mt-3 font-display text-xl leading-snug font-extrabold">
+                  {doc.name}
+                </h3>
+                <p className="text-muted-foreground mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed">
+                  {doc.purpose}
+                </p>
+                <div className="border-border text-muted-foreground mt-4 flex items-center justify-between border-t border-dashed pt-3 text-xs">
+                  <span>
+                    {doc.reviewGate.name} · {doc.reviewGate.exit.length} exit checks
+                  </span>
+                  <span className="font-mono text-[11px]">{doc.standard}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
       <section className="mt-8" aria-labelledby="traceability-heading">
         <Link
           href="/standards/traceability"
-          className="group border-primary/25 bg-primary/5 hover:border-primary/45 flex flex-col gap-4 rounded-2xl border p-5 transition-colors sm:flex-row sm:items-center sm:justify-between"
+          className="group border-t-coral border-border bg-card hover:border-foreground flex flex-col gap-4 border border-t-4 p-5 transition-colors sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
-            <span className="bg-background text-primary flex size-9 shrink-0 items-center justify-center rounded-xl">
+            <span className="border-border bg-muted text-primary flex size-9 shrink-0 items-center justify-center rounded-lg border">
               <GitBranch aria-hidden="true" className="size-4" />
             </span>
             <div>
-              <h2 id="traceability-heading" className="font-serif text-xl font-semibold">
+              <h2
+                id="traceability-heading"
+                className="font-display text-xl font-extrabold"
+              >
                 One chain, four documents (RTM)
               </h2>
-              <p className="text-muted-foreground mt-0.5 text-sm">
-                Prove every requirement maps to design, test case, and verified result:{" "}
-                <code className="text-foreground font-mono text-xs">
+              <p className="text-muted-foreground mt-1 text-sm">
+                Show that every feature you promised was designed, built, and tested:{" "}
+                <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs font-semibold">
                   REQ-F-001 → DES-003 → TC-012 → RES-012
                 </code>
               </p>
             </div>
           </div>
-          <span className="text-primary inline-flex shrink-0 items-center gap-1.5 text-sm font-medium">
+          <span className="text-primary inline-flex shrink-0 items-center gap-1.5 text-sm font-bold">
             Open traceability
             <ArrowRight
               aria-hidden="true"
@@ -103,7 +116,7 @@ export default function StandardsPage() {
       <section className="mt-10" aria-labelledby="roles-heading">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="roles-heading" className="font-serif text-2xl font-semibold">
+            <h2 id="roles-heading" className="font-display text-2xl font-extrabold">
               Pick your role
             </h2>
             <p className="text-muted-foreground mt-1 text-sm">
@@ -112,26 +125,26 @@ export default function StandardsPage() {
           </div>
           <Link
             href="/roles"
-            className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+            className="text-primary inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
           >
             Compare role playbooks
             <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="border-border bg-card divide-border mt-4 grid divide-y overflow-hidden rounded-xl border md:grid-cols-3 md:divide-x md:divide-y-0">
           {rolePlaybooks.map((role) => (
             <Link
               key={role.slug}
               href={`/roles/${role.slug}`}
-              className="group border-border bg-card hover:border-primary/35 rounded-2xl border p-5 transition-colors"
+              className="group hover:bg-muted/50 p-5 transition-colors"
             >
               <div className="flex items-center gap-2.5">
-                <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-lg">
+                <span className="border-border bg-muted text-primary flex size-8 items-center justify-center rounded-md border">
                   <RoleIcon role={role.slug} className="size-4" />
                 </span>
                 <div>
-                  <h3 className="group-hover:text-primary font-serif text-lg font-semibold">
+                  <h3 className="group-hover:text-primary font-display text-lg font-bold">
                     {role.name}
                   </h3>
                   <p className="text-muted-foreground text-xs">{role.short}</p>
@@ -145,13 +158,13 @@ export default function StandardsPage() {
         </div>
       </section>
 
-      <section className="border-border bg-muted/40 mt-10 flex flex-col gap-4 rounded-3xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <section className="border-t-primary border-border bg-card mt-10 flex flex-col gap-4 border border-t-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="bg-background text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
+          <span className="border-border bg-muted text-primary flex size-10 shrink-0 items-center justify-center rounded-lg border">
             <ListChecks aria-hidden="true" className="size-5" />
           </span>
           <div>
-            <h2 className="font-serif text-xl font-semibold">
+            <h2 className="font-display text-xl font-extrabold">
               Need the starting documents?
             </h2>
             <p className="text-muted-foreground mt-1 max-w-xl text-sm leading-relaxed">
@@ -160,7 +173,7 @@ export default function StandardsPage() {
             </p>
           </div>
         </div>
-        <Button asChild variant="outline" className="shrink-0 rounded-full">
+        <Button asChild variant="outline" className="shrink-0">
           <Link href="/templates">
             Browse standards templates
             <ShieldCheck aria-hidden="true" className="size-4" />

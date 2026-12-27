@@ -52,21 +52,16 @@ function SchoolForm({
   return (
     <>
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.16em] uppercase">
-            Welcome
-          </p>
-          <Dialog.Title className="mt-2 font-serif text-2xl font-semibold tracking-tight">
-            Which school are you from?
-          </Dialog.Title>
-        </div>
+        <Dialog.Title className="font-display text-2xl font-extrabold tracking-tight">
+          Which school are you from?
+        </Dialog.Title>
         <Dialog.Close asChild>
           <Button
             type="button"
             variant="ghost"
             size="icon"
             aria-label="Close"
-            className="rounded-full"
+            className="rounded-md"
           >
             <X aria-hidden="true" className="size-4" />
           </Button>
@@ -74,20 +69,20 @@ function SchoolForm({
       </div>
 
       <Dialog.Description className="text-muted-foreground mt-2 text-sm leading-relaxed">
-        Choose your school and place so the guide shows the right edition. SCC students
-        get the SCC IT edition; other schools get the general capstone track. This stays
-        in your browser, and you can change it from the header anytime.
+        Choose your school and place so the bindery loads the matching edition. SCC
+        students get the SCC IT edition; other schools get the general standards track.
+        Saved locally in your browser.
       </Dialog.Description>
 
       <fieldset className="mt-5">
         <legend className="sr-only">School</legend>
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <label
             className={cn(
-              "border-border bg-background/60 focus-within:ring-ring focus-within:ring-offset-background relative flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-offset-2",
+              "border-border bg-background focus-within:ring-ring focus-within:ring-offset-background relative flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors focus-within:ring-2 focus-within:ring-offset-2",
               choice === "scc"
-                ? "border-primary bg-primary/5"
-                : "hover:border-primary/40",
+                ? "border-primary bg-secondary/70"
+                : "hover:border-foreground/50",
             )}
           >
             <input
@@ -101,16 +96,16 @@ function SchoolForm({
             <span
               aria-hidden="true"
               className={cn(
-                "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border",
-                choice === "scc" ? "border-primary bg-primary" : "border-border",
+                "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border",
+                choice === "scc" ? "border-primary bg-primary" : "border-border-strong/40",
               )}
             >
               {choice === "scc" && <Check className="text-primary-foreground size-3" />}
             </span>
             <span className="min-w-0">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold">{sccSchool.name}</span>
-                <span className="border-border bg-muted text-muted-foreground rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-[0.08em] uppercase">
+                <span className="text-sm font-bold">{sccSchool.name}</span>
+                <span className="border-primary/30 bg-primary text-primary-foreground rounded-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.06em] uppercase">
                   SCC edition
                 </span>
               </span>
@@ -122,10 +117,10 @@ function SchoolForm({
 
           <label
             className={cn(
-              "border-border bg-background/60 focus-within:ring-ring focus-within:ring-offset-background relative flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-offset-2",
+              "border-border bg-background focus-within:ring-ring focus-within:ring-offset-background relative flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors focus-within:ring-2 focus-within:ring-offset-2",
               choice === "other"
-                ? "border-primary bg-primary/5"
-                : "hover:border-primary/40",
+                ? "border-primary bg-secondary/70"
+                : "hover:border-foreground/50",
             )}
           >
             <input
@@ -139,14 +134,16 @@ function SchoolForm({
             <span
               aria-hidden="true"
               className={cn(
-                "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border",
-                choice === "other" ? "border-primary bg-primary" : "border-border",
+                "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border",
+                choice === "other"
+                  ? "border-primary bg-primary"
+                  : "border-border-strong/40",
               )}
             >
               {choice === "other" && <Check className="text-primary-foreground size-3" />}
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-semibold">Another school</span>
+              <span className="block text-sm font-bold">Another school</span>
               <span className="text-muted-foreground mt-1 block text-xs leading-relaxed">
                 Type your school and place. You will get the general capstone track.
               </span>
@@ -158,7 +155,7 @@ function SchoolForm({
       {choice === "other" && (
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="school-name" className="text-xs font-medium">
+            <label htmlFor="school-name" className="text-xs font-semibold">
               School name
             </label>
             <input
@@ -168,11 +165,11 @@ function SchoolForm({
               maxLength={80}
               autoComplete="organization"
               placeholder="Your school"
-              className="border-border bg-background focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-10 w-full rounded-xl border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="border-border bg-background focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="school-place" className="text-xs font-medium">
+            <label htmlFor="school-place" className="text-xs font-semibold">
               City / place
             </label>
             <input
@@ -182,26 +179,21 @@ function SchoolForm({
               maxLength={60}
               autoComplete="address-level2"
               placeholder="City or municipality"
-              className="border-border bg-background focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-10 w-full rounded-xl border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="border-border bg-background focus-visible:ring-ring focus-visible:ring-offset-background mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             />
           </div>
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <button
           type="button"
           onClick={onCancel}
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background rounded-md text-xs font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background rounded-md text-xs font-semibold underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {school ? "Cancel" : "Skip for now"}
         </button>
-        <Button
-          type="button"
-          onClick={handleSave}
-          disabled={!canSave}
-          className="rounded-full"
-        >
+        <Button type="button" onClick={handleSave} disabled={!canSave}>
           {school ? "Save school" : "Continue"}
           <ArrowRight aria-hidden="true" className="size-4" />
         </Button>
@@ -260,9 +252,9 @@ export function SchoolPicker() {
             : "Choose school"
         }
         title={school ? `${school.name} · ${school.place}` : "Choose your school"}
-        className="border-border bg-card/60 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background hidden h-9 items-center gap-2 rounded-full border px-3 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:inline-flex"
+        className="border-border bg-card text-foreground hover:border-foreground hover:bg-muted focus-visible:ring-ring focus-visible:ring-offset-background hidden h-9 items-center gap-2 rounded-md border px-2.5 font-mono text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:inline-flex"
       >
-        <GraduationCap aria-hidden="true" className="size-4" />
+        <GraduationCap aria-hidden="true" className="text-primary size-3.5" />
         <span className="max-w-32 truncate">
           {school ? (school.shortName ?? school.name) : "Choose school"}
         </span>
@@ -270,8 +262,9 @@ export function SchoolPicker() {
 
       <Dialog.Root open={open} onOpenChange={handleOpenChange}>
         <Dialog.Portal>
-          <Dialog.Overlay className="bg-foreground/25 fixed inset-0 z-50 backdrop-blur-sm" />
-          <Dialog.Content className="border-border bg-card fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border p-5 shadow-2xl focus:outline-none sm:p-6">
+          <Dialog.Overlay className="bg-foreground/40 fixed inset-0 z-50" />
+          <Dialog.Content className="border-border-strong bg-card fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border-2 p-5 shadow-2xl focus:outline-none sm:p-6">
+            <div className="riso-registration-bar -mx-5 -mt-5 mb-5 h-1.5 sm:-mx-6 sm:-mt-6" aria-hidden="true" />
             <SchoolForm school={school} onSave={handleSave} onCancel={handleCancel} />
           </Dialog.Content>
         </Dialog.Portal>

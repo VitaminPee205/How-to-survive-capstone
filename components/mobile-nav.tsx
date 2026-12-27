@@ -24,29 +24,30 @@ export function MobileNav() {
       <Dialog.Trigger asChild>
         <Button
           type="button"
-          variant="ghost"
+          variant="outline"
           size="icon"
           aria-label="Open menu"
-          className="rounded-full lg:hidden"
+          className="rounded-md lg:hidden"
         >
-          <Menu aria-hidden="true" className="size-5" />
+          <Menu aria-hidden="true" className="size-4.5" />
         </Button>
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="bg-foreground/25 fixed inset-0 z-50 backdrop-blur-sm lg:hidden" />
-        <Dialog.Content className="border-border bg-background fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col overflow-y-auto border-l p-5 shadow-2xl lg:hidden">
-          <div className="flex items-start justify-between gap-4">
+        <Dialog.Overlay className="bg-foreground/35 fixed inset-0 z-50 lg:hidden" />
+        <Dialog.Content className="border-border-strong bg-background fixed inset-y-0 right-0 z-50 flex w-[min(21rem,88vw)] flex-col overflow-y-auto border-l-2 p-5 shadow-2xl lg:hidden">
+          <div className="riso-registration-bar -mx-5 -mt-5 mb-4 h-1.5" aria-hidden="true" />
+          <div className="border-border flex items-center justify-between gap-4 border-b pb-4">
             <Logo />
             <Dialog.Close asChild>
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="icon"
                 aria-label="Close menu"
-                className="rounded-full"
+                className="rounded-md"
               >
-                <X aria-hidden="true" className="size-5" />
+                <X aria-hidden="true" className="size-4.5" />
               </Button>
             </Dialog.Close>
           </div>
@@ -56,14 +57,14 @@ export function MobileNav() {
             Navigate to the main sections of the Capstone Survival Guide.
           </Dialog.Description>
 
-          <nav className="mt-8" aria-label="Mobile navigation">
-            <ul className="flex flex-col gap-1">
+          <nav className="mt-5" aria-label="Mobile navigation">
+            <ul className="divide-border divide-y border-y">
               {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                    className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -74,7 +75,7 @@ export function MobileNav() {
                   <Link
                     href="/account"
                     onClick={() => setOpen(false)}
-                    className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                    className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                   >
                     Profile
                   </Link>
@@ -86,7 +87,7 @@ export function MobileNav() {
                     <Link
                       href="/login"
                       onClick={() => setOpen(false)}
-                      className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                      className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                     >
                       Log in
                     </Link>
@@ -95,7 +96,7 @@ export function MobileNav() {
                     <Link
                       href="/register"
                       onClick={() => setOpen(false)}
-                      className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                      className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                     >
                       Create account
                     </Link>
@@ -106,7 +107,7 @@ export function MobileNav() {
                 <Link
                   href="/roles"
                   onClick={() => setOpen(false)}
-                  className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                  className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                 >
                   Role playbooks
                 </Link>
@@ -117,7 +118,7 @@ export function MobileNav() {
                     <Link
                       href="/scc/srs"
                       onClick={() => setOpen(false)}
-                      className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                      className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                     >
                       SCC SRS
                     </Link>
@@ -126,7 +127,7 @@ export function MobileNav() {
                     <Link
                       href="/scc/timeline"
                       onClick={() => setOpen(false)}
-                      className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                      className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                     >
                       SCC timeline
                     </Link>
@@ -137,7 +138,7 @@ export function MobileNav() {
                 <Link
                   href="/quiz"
                   onClick={() => setOpen(false)}
-                  className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                  className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                 >
                   Readiness quiz
                 </Link>
@@ -146,7 +147,7 @@ export function MobileNav() {
                 <Link
                   href="/faq"
                   onClick={() => setOpen(false)}
-                  className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                  className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                 >
                   FAQ
                 </Link>
@@ -155,7 +156,7 @@ export function MobileNav() {
                 <Link
                   href="/about"
                   onClick={() => setOpen(false)}
-                  className="text-foreground hover:bg-muted block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                  className="text-foreground hover:bg-muted block px-2 py-3 text-sm font-semibold transition-colors"
                 >
                   About
                 </Link>
@@ -169,25 +170,22 @@ export function MobileNav() {
               setOpen(false);
               openSchoolPicker();
             }}
-            className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring focus-visible:ring-offset-background mt-auto flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="border-border bg-card hover:border-primary focus-visible:ring-ring focus-visible:ring-offset-background mt-6 flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <GraduationCap aria-hidden="true" className="text-primary size-4 shrink-0" />
             <span className="min-w-0 flex-1">
-              <span className="text-muted-foreground block text-[10px] font-medium tracking-[0.14em] uppercase">
-                School
-              </span>
-              <span className="mt-0.5 block truncate text-sm font-medium">
+              <span className="block truncate text-sm font-semibold">
                 {school
                   ? `${school.shortName ?? school.name} · ${school.place}`
                   : "Choose your school"}
               </span>
             </span>
-            <span className="text-muted-foreground text-xs">
-              {school ? "Change" : "Choose"}
+            <span className="text-primary font-mono text-xs font-semibold">
+              {school ? "CHANGE" : "SET"}
             </span>
           </button>
 
-          <div className="border-border bg-card text-muted-foreground mt-3 rounded-xl border p-4 text-xs leading-relaxed">
+          <div className="border-border bg-muted text-muted-foreground mt-3 rounded-lg border p-3.5 text-xs leading-relaxed">
             Unofficial student resource. Always follow your official capstone handbook and
             adviser.
           </div>

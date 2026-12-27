@@ -2,13 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import {
-  ArrowRight,
-  Bookmark,
-  CalendarDays,
-  GraduationCap,
-  UserRound,
-} from "lucide-react";
+import { ArrowRight, Bookmark, CalendarDays, GraduationCap } from "lucide-react";
 
 import { AccountSignOut } from "@/components/auth/account-sign-out";
 import { SupabaseSetupNotice } from "@/components/auth/setup-notice";
@@ -42,16 +36,12 @@ function formatMemberSince(value: string) {
 export default function AccountPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <Badge variant="outline" className="gap-1.5">
-        <UserRound aria-hidden="true" className="size-3" />
-        Profile
-      </Badge>
-      <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight">
-        Your profile
-      </h1>
-      <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-        Your account, school, and saved guides in one place.
-      </p>
+      <div className="border-border-strong border-b-2 pb-6">
+        <h1 className="font-display text-4xl font-black tracking-tight">Your profile</h1>
+        <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
+          Your account, school edition, and saved bindery guides in one place.
+        </p>
+      </div>
 
       <div className="mt-8">
         {isSupabaseConfigured ? (
@@ -107,35 +97,34 @@ async function ProfileContent() {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="space-y-6">
-        <div className="border-border bg-card rounded-3xl border p-6 shadow-sm">
+        <div className="border-t-primary border-border bg-card border border-t-4 p-6">
           <div className="flex items-start gap-3">
             <UserAvatar
               src={avatarUrl}
               fallback={displayName.charAt(0).toUpperCase()}
-              className="bg-primary/10 text-primary size-12 rounded-2xl font-serif text-xl font-semibold"
+              className="bg-secondary text-primary size-12 rounded-lg font-display text-xl font-extrabold"
             />
             <div className="min-w-0">
-              <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-                Signed in as
-              </p>
-              <h2 className="mt-0.5 truncate font-serif text-2xl font-semibold">
+              <h2 className="truncate font-display text-2xl font-extrabold">
                 {displayName}
               </h2>
-              <p className="text-muted-foreground mt-0.5 truncate text-sm">{email}</p>
+              <p className="text-muted-foreground mt-0.5 truncate font-mono text-xs">
+                {email}
+              </p>
             </div>
           </div>
 
-          <dl className="border-border mt-5 space-y-3 border-t pt-5 text-sm">
+          <dl className="border-border mt-5 space-y-3 border-t border-dashed pt-5 text-sm">
             <div className="flex items-start gap-2">
               <GraduationCap
                 aria-hidden="true"
-                className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                className="text-primary mt-0.5 size-4 shrink-0"
               />
               <div>
-                <dt className="text-muted-foreground text-[10px] font-semibold tracking-[0.12em] uppercase">
+                <dt className="text-muted-foreground font-mono text-[10px] font-bold tracking-[0.1em] uppercase">
                   School
                 </dt>
-                <dd className="mt-0.5">
+                <dd className="mt-0.5 font-medium">
                   {school && place
                     ? `${school} · ${place}`
                     : school || place || "Not set"}
@@ -145,13 +134,13 @@ async function ProfileContent() {
             <div className="flex items-start gap-2">
               <Bookmark
                 aria-hidden="true"
-                className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                className="text-coral mt-0.5 size-4 shrink-0"
               />
               <div>
-                <dt className="text-muted-foreground text-[10px] font-semibold tracking-[0.12em] uppercase">
+                <dt className="text-muted-foreground font-mono text-[10px] font-bold tracking-[0.1em] uppercase">
                   Saved guides
                 </dt>
-                <dd className="mt-0.5">{savedGuides.length}</dd>
+                <dd className="mt-0.5 font-mono font-semibold">{savedGuides.length}</dd>
               </div>
             </div>
             <div className="flex items-start gap-2">
@@ -160,7 +149,7 @@ async function ProfileContent() {
                 className="text-muted-foreground mt-0.5 size-4 shrink-0"
               />
               <div>
-                <dt className="text-muted-foreground text-[10px] font-semibold tracking-[0.12em] uppercase">
+                <dt className="text-muted-foreground font-mono text-[10px] font-bold tracking-[0.1em] uppercase">
                   Member since
                 </dt>
                 <dd className="mt-0.5">{memberSince}</dd>
@@ -169,7 +158,7 @@ async function ProfileContent() {
           </dl>
 
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button asChild className="rounded-full">
+            <Button asChild>
               <Link href="/roadmap">
                 Continue the roadmap
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -189,20 +178,12 @@ async function ProfileContent() {
       </div>
 
       <section aria-labelledby="saved-guides-heading">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-[0.14em] uppercase">
-              Saved guides
-            </p>
-            <h2
-              id="saved-guides-heading"
-              className="mt-1 font-serif text-2xl font-semibold"
-            >
-              Your bookmarks
-            </h2>
-          </div>
-          <span className="text-muted-foreground text-xs">
-            {savedGuides.length} saved
+        <div className="border-border flex items-baseline justify-between gap-3 border-b pb-3">
+          <h2 id="saved-guides-heading" className="font-display text-2xl font-extrabold">
+            Your bookmarks
+          </h2>
+          <span className="text-muted-foreground font-mono text-xs font-semibold">
+            {savedGuides.length} SAVED
           </span>
         </div>
 
@@ -211,16 +192,16 @@ async function ProfileContent() {
             <ProfileSetupNotice />
           </div>
         ) : savedGuides.length === 0 ? (
-          <div className="border-border bg-card mt-4 rounded-2xl border border-dashed p-6 text-center">
+          <div className="border-border bg-card mt-4 rounded-xl border border-dashed p-6 text-center">
             <Bookmark
               aria-hidden="true"
               className="text-muted-foreground mx-auto size-5"
             />
-            <p className="mt-3 font-medium">No saved guides yet</p>
+            <p className="mt-3 font-bold">No saved guides yet</p>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
               Open any guide and press Save to keep it here.
             </p>
-            <Button asChild variant="outline" className="mt-4 rounded-full">
+            <Button asChild variant="outline" className="mt-4">
               <Link href="/guides">Browse guides</Link>
             </Button>
           </div>
@@ -229,19 +210,19 @@ async function ProfileContent() {
             {savedGuides.map((guide) => (
               <li
                 key={guide.slug}
-                className="border-border bg-card rounded-2xl border p-4"
+                className="border-border bg-card rounded-xl border p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant={guide.phase}>{phaseMeta[guide.phase].name}</Badge>
-                      <span className="text-muted-foreground text-[11px]">
+                      <span className="text-muted-foreground font-mono text-[11px]">
                         {guide.readingTime} min read
                       </span>
                     </div>
                     <Link
                       href={`/guides/${guide.slug}`}
-                      className="hover:text-primary mt-2 block font-serif text-lg leading-snug font-semibold"
+                      className="hover:text-primary mt-2 block font-display text-lg leading-snug font-bold"
                     >
                       {guide.title}
                     </Link>
@@ -265,11 +246,11 @@ function ProfileSkeleton() {
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div
         aria-hidden="true"
-        className="border-border bg-card h-80 animate-pulse rounded-3xl border"
+        className="border-border bg-card h-80 animate-pulse rounded-xl border"
       />
       <div
         aria-hidden="true"
-        className="border-border bg-card h-80 animate-pulse rounded-3xl border"
+        className="border-border bg-card h-80 animate-pulse rounded-xl border"
       />
     </div>
   );
